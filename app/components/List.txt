@@ -1,0 +1,236 @@
+import { useState, useEffect, useRef } from "react";
+import { formatDistanceToNow } from "date-fns";
+import { adjustDate } from "./utils/adjustDate";
+import { CommentForm } from "./CommentForm";
+import { useSession } from "next-auth/react";
+import graphqlRequest from "./graphqlRequest";
+
+const getDeletedComments = () => {
+  const deleted = localStorage.getItem("deletedComments");
+  return deleted ? JSON.parse(deleted) : [];
+};
+
+const addDeletedComment = (commentId) => {
+  const deleted = getDeletedComments();
+  deleted.push(commentId);
+  localStorage.setItem("deletedComments", JSON.stringify(deleted));
+};
+
+const getHiddenComments = () => {
+  const hidden = localStorage.getItem("hiddenComments");
+  return hidden ? JSON.parse(hidden) : [];
+};
+
+const addHiddenComment = (commentId) => {
+  const hidden = getHiddenComments();
+  hidden.push(commentId);
+  localStorage.setItem("hiddenComments", JSON.stringify(hidden));
+};
+
+function Comment({ comment, children, postId, onCommentAdded, onDelete }) {
+  const { name, email, avatar } = comment.author.node;
+  const adjustedDate = adjustDate(comment.date, 5);
+  const formattedDate = formatDistanceToNow(adjustedDate, { addSuffix: true });
+  const [showReplyForm, setShowReplyForm] = useState(false);
+  const commentFormRef = useRef(null);
+  const { data: session } = useSession();
+
+  useEffect(() => {
+    if (showReplyForm && commentFormRef.current) {
+      commentFormRef.current.focusTextarea();
+    }
+  }, [showReplyForm]);
+
+  const handleReplyClick = () => {
+    setShowReplyForm(!showReplyForm);
+  };
+
+  const handleFormClose = () => {
+    setShowReplyForm(false);
+  };
+
+  const handleDelete = async () => {
+    if (session) {
+      await onDelete(comment.id, session.user.email === email);
+    }
+  };
+
+  return (
+    <div className="comment">
+      <div className="comment-header">
+        {avatar ? (
+          <img src={avatar.url} alt={name} className="comment-avatar" />
+        ) : (
+          <div className="avatar-placeholder">{name[0]}</div>
+        )}
+        <div>
+          <p>
+            <strong>{name}</strong>
+            <span> {formattedDate}</span>
+          </p>
+          {email && <p>{email}</p>}
+        </div>
+      </div>
+      <div dangerouslySetInnerHTML={{ __html: comment.content }} />
+      <div className="btn-cmnt">
+        {session && (
+          <>
+            <button onClick={handleReplyClick} className="btn-reply">
+              {showReplyForm ? "Cancel" : "Reply"}
+            </button>
+            <button onClick={handleDelete}>Delete</button>
+          </>
+        )}
+      </div>
+      {showReplyForm && (
+        <CommentForm
+          ref={commentFormRef}
+          postUri={postId}
+          parentId={comment.id}
+          onCommentAdded={onCommentAdded}
+          onFormClose={handleFormClose}
+        />
+      )}
+      {children && <div className="comment-replies">{children}</div>}
+    </div>
+  );
+}
+
+export default function CommentList({ comments, postId, onCommentAdded }) {
+  const [hiddenComments, setHiddenComments] = useState(getHiddenComments());
+  const [deletedComments, setDeletedComments] = useState(getDeletedComments());
+  const { data: session } = useSession();
+
+  const nestComments = (commentList) => {
+    const commentMap = {};
+
+    commentList.forEach((comment) => {
+      commentMap[comment.id] = { ...comment, children: [] };
+    });
+
+    const nestedComments = [];
+    commentList.forEach((comment) => {
+      if (comment.parentId && commentMap[comment.parentId]) {
+        commentMap[comment.parentId].children.push(commentMap[comment.id]);
+      } else {
+        nestedComments.push(commentMap[comment.id]);
+      }
+    });
+
+    return nestedComments;
+  };
+
+  const renderComments = (comments) => {
+    return comments
+      .filter(
+        (comment) =>
+          !hiddenComments.includes(comment.id) &&
+          !deletedComments.includes(comment.id)
+      )
+      .map((comment) => (
+        <Comment
+          key={comment.id}
+          comment={comment}
+          postId={postId}
+          onCommentAdded={onCommentAdded}
+          onDelete={handleDelete}
+        >
+          {comment.children &&
+            comment.children.length > 0 &&
+            renderComments(comment.children)}
+        </Comment>
+      ));
+  };
+
+  const handleDelete = async (commentId, isOwner) => {
+    if (isOwner) {
+      await deleteComment(commentId);
+      setDeletedComments((prev) => [...prev, commentId]);
+      addDeletedComment(commentId);
+    } else {
+      await hideComment(commentId);
+      setHiddenComments((prev) => [...prev, commentId]);
+      addHiddenComment(commentId);
+    }
+  };
+
+  const deleteComment = async (commentId) => {
+    const mutation = {
+      query: `
+        mutation deleteComment($id: ID!) {
+          deleteComment(input: { id: $id }) {
+            success
+          }
+        }
+      `,
+      variables: { id: commentId },
+    };
+
+    try {
+      const response = await graphqlRequest(mutation);
+      if (!response.data.deleteComment.success) {
+        console.error("Failed to delete comment:", response);
+      }
+    } catch (error) {
+      console.error("Error deleting comment:", error);
+    }
+  };
+
+  const hideComment = async (commentId) => {
+    const mutation = {
+      query: `
+        mutation hideComment($userId: ID!, $commentId: ID!) {
+          hideComment(input: { userId: $userId, commentId: $commentId }) {
+            success
+          }
+        }
+      `,
+      variables: { userId: session.user.id, commentId },
+    };
+
+    try {
+      const response = await graphqlRequest(mutation);
+      if (!response.data.hideComment.success) {
+        console.error("Failed to hide comment:", response);
+      }
+    } catch (error) {
+      console.error("Error hiding comment:", error);
+    }
+  };
+
+  useEffect(() => {
+    if (session) {
+      fetchHiddenComments();
+    }
+  }, [session]);
+
+  const fetchHiddenComments = async () => {
+    const query = {
+      query: `
+        query getHiddenComments($userId: ID!) {
+          hiddenComments(userId: $userId) {
+            commentId
+          }
+        }
+      `,
+      variables: { userId: session.user.id },
+    };
+
+    try {
+      const response = await graphqlRequest(query);
+      if (response.data && response.data.hiddenComments) {
+        const hiddenCommentIds = response.data.hiddenComments.map((c) => c.commentId);
+        setHiddenComments((prev) => [...new Set([...prev, ...hiddenCommentIds])]);
+        localStorage.setItem("hiddenComments", JSON.stringify(hiddenCommentIds));
+      } else {
+        console.error("Failed to fetch hidden comments:", response);
+      }
+    } catch (error) {
+      console.error("Error fetching hidden comments:", error);
+    }
+  };
+
+  const nestedComments = nestComments(comments);
+
+  return <div className="comment-list">{renderComments(nestedComments)}</div>;
+}
