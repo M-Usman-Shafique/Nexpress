@@ -133,7 +133,13 @@ export default function Post({ params }) {
         <CommentList
           comments={comments}
           postId={post.id}
-          onCommentAdded={() => {}}
+          onCommentAdded={() => {
+            // Re-fetch comments after adding a new comment
+            getPostWithComments(postUri).then((fetchedPost) => {
+              setComments(fetchedPost.comments.nodes);
+              setPageInfo(fetchedPost.comments.pageInfo);
+            });
+          }}
         />
         <div className="loadMore">
           {pageInfo.hasNextPage && (

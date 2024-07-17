@@ -1,6 +1,6 @@
 // app/post/[uri]/fetch.jsx
 export async function getPostWithComments(uri, commentsAfter = null) {
-    const query = `
+  const query = `
       query GetPostByUri($uri: ID!, $commentsFirst: Int, $commentsAfter: String) {
         post(id: $uri, idType: URI) {
           id
@@ -20,6 +20,7 @@ export async function getPostWithComments(uri, commentsAfter = null) {
               parentId
               author {
                 node {
+                  id
                   name
                   email
                   avatar {
@@ -36,23 +37,23 @@ export async function getPostWithComments(uri, commentsAfter = null) {
         }
       }
     `;
-  
-    const variables = { uri, commentsFirst: 10, commentsAfter };
-  
-    const res = await fetch(process.env.NEXT_PUBLIC_GRAPHQL_ENDPOINT, {
-      method: "POST",
-      headers: {
-        "Content-Type": "application/json",
-      },
-      body: JSON.stringify({ query, variables }),
-    });
-  
-    const responseBody = await res.json();
-    // console.log('GraphQL Response:', responseBody); // Log the response
-  
-    if (responseBody && responseBody.data && responseBody.data.post) {
-      return responseBody.data.post;
-    } else {
-      throw new Error("Failed to fetch the post");
-    }
+
+  const variables = { uri, commentsFirst: 10, commentsAfter };
+
+  const res = await fetch(process.env.NEXT_PUBLIC_GRAPHQL_ENDPOINT, {
+    method: "POST",
+    headers: {
+      "Content-Type": "application/json",
+    },
+    body: JSON.stringify({ query, variables }),
+  });
+
+  const responseBody = await res.json();
+  // console.log('GraphQL Response:', responseBody); // Log the response
+
+  if (responseBody && responseBody.data && responseBody.data.post) {
+    return responseBody.data.post;
+  } else {
+    throw new Error("Failed to fetch the post");
   }
+}
