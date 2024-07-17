@@ -7,27 +7,36 @@ function CommentList({ comments, postId, onCommentAdded }) {
 
   const [deletedComments, setDeletedComments] = useState(() => {
     const storedDeletedComments = localStorage.getItem("deletedComments");
-    return storedDeletedComments ? JSON.parse(storedDeletedComments) : {};
+    return Array.isArray(JSON.parse(storedDeletedComments)) ? JSON.parse(storedDeletedComments) : [];
+  });
+
+  const [userDeletedComments, setUserDeletedComments] = useState(() => {
+    const storedUserDeletedComments = sessionStorage.getItem("userDeletedComments");
+    return Array.isArray(JSON.parse(storedUserDeletedComments)) ? JSON.parse(storedUserDeletedComments) : [];
   });
 
   useEffect(() => {
     localStorage.setItem("deletedComments", JSON.stringify(deletedComments));
   }, [deletedComments]);
 
+  useEffect(() => {
+    sessionStorage.setItem("userDeletedComments", JSON.stringify(userDeletedComments));
+  }, [userDeletedComments]);
+
   const handleDelete = (commentId, isOwner) => {
     if (isOwner) {
-      setDeletedComments((prev) => ({
-        ...prev,
-        global: [...(prev.global || []), commentId],
-      }));
+      setDeletedComments((prev) => [...prev, commentId]);
     } else {
-      setDeletedComments((prev) => ({
-        ...prev,
-        [session.user.email]: [
-          ...(prev[session.user.email] || []),
-          commentId,
-        ],
-      }));
+      setUserDeletedComments((prev) => [...prev, commentId]);
+    }
+    console.log("Deleting comment locally:", commentId);
+  };
+
+  const isCommentDeleted = (commentId, isOwner) => {
+    if (isOwner) {
+      return deletedComments.includes(commentId);
+    } else {
+      return userDeletedComments.includes(commentId);
     }
   };
 
@@ -35,22 +44,19 @@ function CommentList({ comments, postId, onCommentAdded }) {
     const commentMap = {};
 
     commentList.forEach((comment) => {
-      const isDeletedGlobally = deletedComments.global && deletedComments.global.includes(comment.id);
-      const isDeletedLocally = deletedComments[session?.user.email] && deletedComments[session.user.email].includes(comment.id);
-
-      if (!isDeletedGlobally && !isDeletedLocally) {
+      if (!isCommentDeleted(comment.id, session && session.user.name === comment.author.node.name)) {
         commentMap[comment.id] = { ...comment, children: [] };
       }
     });
 
     const nestedComments = [];
     commentList.forEach((comment) => {
-      if (!commentMap[comment.id]) return;
-
-      if (comment.parentId && commentMap[comment.parentId]) {
-        commentMap[comment.parentId].children.push(commentMap[comment.id]);
-      } else {
-        nestedComments.push(commentMap[comment.id]);
+      if (!isCommentDeleted(comment.id, session && session.user.name === comment.author.node.name)) {
+        if (comment.parentId && commentMap[comment.parentId]) {
+          commentMap[comment.parentId].children.push(commentMap[comment.id]);
+        } else {
+          nestedComments.push(commentMap[comment.id]);
+        }
       }
     });
 

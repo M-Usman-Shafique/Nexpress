@@ -3,7 +3,6 @@ import { useSession } from "next-auth/react";
 import { formatDistanceToNow } from "date-fns";
 import { adjustDate } from "./utils/adjustDate";
 import CommentForm from "./CommentForm";
-import { deleteCommentMutation } from "./graphqlRequest";
 
 function Comment({ comment, postId, onDelete, children, isOwner }) {
   const { name, avatar } = comment.author.node;
@@ -27,14 +26,8 @@ function Comment({ comment, postId, onDelete, children, isOwner }) {
     setShowReplyForm(false);
   };
 
-  const handleDelete = async () => {
-    if (isOwner) {
-      const deletedFromBackend = await deleteCommentMutation(comment.id);
-      if (!deletedFromBackend) {
-        alert("Failed to delete comment from backend.");
-      }
-      onDelete(comment.id, isOwner);
-    } else if (onDelete) {
+  const handleDelete = () => {
+    if (onDelete) {
       onDelete(comment.id, isOwner);
     }
   };
