@@ -1,4 +1,3 @@
-// app/components/graphqlRequest.js
 export async function graphqlRequest(query) {
   const url = process.env.NEXT_PUBLIC_GRAPHQL_ENDPOINT;
   const headers = { 'Content-Type': 'application/json' };
@@ -65,6 +64,22 @@ export async function createCommentMutation(
       content: content.replace(/\n/g, '\\n'),
       parent: parentId,
     },
+  };
+
+  return await graphqlRequest(mutation);
+}
+
+export async function deleteCommentMutation(commentId) {
+  const mutation = {
+    query: `
+      mutation deleteComment($id: ID!) {
+        deleteComment(input: { id: $id }) {
+          clientMutationId
+          deletedId
+        }
+      }
+    `,
+    variables: { id: commentId },
   };
 
   return await graphqlRequest(mutation);

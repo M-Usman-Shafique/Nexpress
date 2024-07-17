@@ -1,12 +1,12 @@
-// app/components/Comment.jsx
 import { useState, useRef, useEffect } from "react";
 import { useSession } from "next-auth/react";
 import { formatDistanceToNow } from "date-fns";
 import { adjustDate } from "./utils/adjustDate";
 import CommentForm from "./CommentForm";
+import { deleteCommentMutation } from "./graphqlRequest";
 
-function Comment({ comment, postId, onDelete, isOwner, children }) {
-  const { name, email, avatar } = comment.author.node;
+function Comment({ comment, postId, onDelete, children, isOwner }) {
+  const { name, avatar } = comment.author.node;
   const adjustedDate = adjustDate(comment.date, 5);
   const formattedDate = formatDistanceToNow(adjustedDate, { addSuffix: true });
   const [showReplyForm, setShowReplyForm] = useState(false);
@@ -27,8 +27,14 @@ function Comment({ comment, postId, onDelete, isOwner, children }) {
     setShowReplyForm(false);
   };
 
-  const handleDelete = () => {
-    if (onDelete) {
+  const handleDelete = async () => {
+    if (isOwner) {
+      const deletedFromBackend = await deleteCommentMutation(comment.id);
+      if (!deletedFromBackend) {
+        alert("Failed to delete comment from backend.");
+      }
+      onDelete(comment.id, isOwner);
+    } else if (onDelete) {
       onDelete(comment.id, isOwner);
     }
   };
@@ -46,7 +52,6 @@ function Comment({ comment, postId, onDelete, isOwner, children }) {
             <strong>{name}</strong>
             <span> {formattedDate}</span>
           </p>
-          {email && <p>{email}</p>}
         </div>
       </div>
       <div dangerouslySetInnerHTML={{ __html: comment.content }} />

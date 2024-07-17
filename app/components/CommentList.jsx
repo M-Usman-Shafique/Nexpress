@@ -1,10 +1,8 @@
-// app/components/CommentList.jsx
 import { useState, useEffect } from "react";
 import Comment from "./Comment";
 import { useSession } from "next-auth/react";
 
 function CommentList({ comments, postId, onCommentAdded }) {
-
   const { data: session } = useSession();
 
   const [deletedComments, setDeletedComments] = useState(() => {
@@ -17,13 +15,20 @@ function CommentList({ comments, postId, onCommentAdded }) {
   }, [deletedComments]);
 
   const handleDelete = (commentId, isOwner) => {
-    setDeletedComments((prev) => ({
-      ...prev,
-      [isOwner ? 'global' : session.user.email]: [
-        ...(prev[isOwner ? 'global' : session.user.email] || []),
-        commentId,
-      ],
-    }));
+    if (isOwner) {
+      setDeletedComments((prev) => ({
+        ...prev,
+        global: [...(prev.global || []), commentId],
+      }));
+    } else {
+      setDeletedComments((prev) => ({
+        ...prev,
+        [session.user.email]: [
+          ...(prev[session.user.email] || []),
+          commentId,
+        ],
+      }));
+    }
   };
 
   const nestComments = (commentList) => {
@@ -62,9 +67,7 @@ function CommentList({ comments, postId, onCommentAdded }) {
         onDelete={handleDelete}
         isOwner={session && session.user.name === comment.author.node.name}
       >
-        {comment.children &&
-          comment.children.length > 0 &&
-          renderComments(comment.children)}
+        {comment.children && comment.children.length > 0 && renderComments(comment.children)}
       </Comment>
     ));
   };
