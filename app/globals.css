@@ -310,8 +310,8 @@
   
   .comment-avatar {
     border-radius: 50%;
-    width: 40px;
-    height: 40px;
+    width: auto;
+    height: 35px;
     margin-right: 10px;
   }
   
