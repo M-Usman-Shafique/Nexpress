@@ -1,4 +1,4 @@
-// app/components/CommentList.js
+// app/components/CommentList.jsx
 import Comment from "./Comment";
 
 function CommentList({ comments, postId, onCommentAdded }) {

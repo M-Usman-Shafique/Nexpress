@@ -5,7 +5,7 @@ import { formatDistanceToNow } from "date-fns";
 import { adjustDate } from "./utils/adjustDate";
 import CommentForm from "./CommentForm";
 
-function Comment({ comment, postId, onCommentAdded, children }) {
+function Comment({ comment, postId, onCommentDeleted, children }) {
   const { name, email, avatar } = comment.author.node;
   const adjustedDate = adjustDate(comment.date, 5);
   const formattedDate = formatDistanceToNow(adjustedDate, { addSuffix: true });
@@ -58,7 +58,7 @@ function Comment({ comment, postId, onCommentAdded, children }) {
           ref={commentFormRef}
           postUri={postId}
           parentId={comment.id}
-          onCommentAdded={onCommentAdded}
+          onCommentAdded={() => {}}
           onFormClose={handleFormClose}
         />
       )}

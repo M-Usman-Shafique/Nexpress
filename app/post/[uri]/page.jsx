@@ -130,7 +130,11 @@ export default function Post({ params }) {
             }}
           />
         ) : null}
-        <CommentList comments={comments} postId={post.id} onCommentAdded={() => {}} />
+        <CommentList
+          comments={comments}
+          postId={post.id}
+          onCommentAdded={() => {}}
+        />
         <div className="loadMore">
           {pageInfo.hasNextPage && (
             <button onClick={loadMoreComments} disabled={loading}>
