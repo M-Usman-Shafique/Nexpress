@@ -1,10 +1,10 @@
 // app/post/[uri]/page.jsx
 "use client"
 import { useEffect, useState, useRef } from "react";
-import { CommentForm } from "@/app/components/CommentForm.jsx";
-import CommentList from "@/app/components/CommentList.jsx";
+import CommentForm from "@/app/components/CommentForm";
+import CommentList from "@/app/components/CommentList";
 import { useSession } from "next-auth/react";
-import { getPostWithComments } from "./fetch.jsx";
+import { getPostWithComments } from "./fetch";
 
 export default function Post({ params }) {
   const postUri = params.uri;
@@ -60,20 +60,20 @@ export default function Post({ params }) {
   if (!post) {
     return (
       <div className="h-full">
-      <div className="lds-spinner">
-        <div></div>
-        <div></div>
-        <div></div>
-        <div></div>
-        <div></div>
-        <div></div>
-        <div></div>
-        <div></div>
-        <div></div>
-        <div></div>
-        <div></div>
+        <div className="lds-spinner">
+          <div></div>
+          <div></div>
+          <div></div>
+          <div></div>
+          <div></div>
+          <div></div>
+          <div></div>
+          <div></div>
+          <div></div>
+          <div></div>
+          <div></div>
+        </div>
       </div>
-    </div>
     );
   }
 
@@ -130,7 +130,7 @@ export default function Post({ params }) {
             }}
           />
         ) : null}
-        <CommentList comments={comments} postId={post.id} />
+        <CommentList comments={comments} postId={post.id} onCommentAdded={() => {}} />
         <div className="loadMore">
           {pageInfo.hasNextPage && (
             <button onClick={loadMoreComments} disabled={loading}>
