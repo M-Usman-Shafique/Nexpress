@@ -11,6 +11,8 @@ function Comment({ comment, postId, onDelete, children }) {
   const [showReplyForm, setShowReplyForm] = useState(false);
   const commentFormRef = useRef(null);
   const { data: session } = useSession();
+  const isOwner = session && session.user.name === name;
+
 
   useEffect(() => {
     if (showReplyForm && commentFormRef.current) {
@@ -27,7 +29,6 @@ function Comment({ comment, postId, onDelete, children }) {
   };
 
   const handleDelete = () => {
-    const isOwner = session && session.user.name === name;
     onDelete(comment.id, isOwner);
   };
 
@@ -53,9 +54,11 @@ function Comment({ comment, postId, onDelete, children }) {
             <button onClick={handleReplyClick} className="btn-reply">
               {showReplyForm ? "Cancel" : "Reply"}
             </button>
+            {isOwner && (
             <button onClick={handleDelete} className="btn-delete">
               Delete
             </button>
+            )}
           </>
         )}
       </div>
