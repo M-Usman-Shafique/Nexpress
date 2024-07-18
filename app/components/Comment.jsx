@@ -4,7 +4,7 @@ import { formatDistanceToNow } from "date-fns";
 import { adjustDate } from "./utils/adjustDate";
 import CommentForm from "./CommentForm";
 
-function Comment({ comment, postId, onDelete, children, isOwner }) {
+function Comment({ comment, postId, onDelete, children }) {
   const { name, avatar } = comment.author.node;
   const adjustedDate = adjustDate(comment.date, 5);
   const formattedDate = formatDistanceToNow(adjustedDate, { addSuffix: true });
@@ -27,9 +27,8 @@ function Comment({ comment, postId, onDelete, children, isOwner }) {
   };
 
   const handleDelete = () => {
-    if (onDelete) {
-      onDelete(comment.id, isOwner);
-    }
+    const isOwner = session && session.user.name === name;
+    onDelete(comment.id, isOwner);
   };
 
   return (

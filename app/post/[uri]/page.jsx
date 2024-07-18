@@ -14,7 +14,7 @@ export default function Post({ params }) {
   const [loading, setLoading] = useState(false);
   const commentFormRef = useRef(null);
   const { data: session } = useSession();
-  const pollInterval = 10000; // 10 seconds
+  const pollInterval = 90000; // 10 seconds
 
   useEffect(() => {
     const fetchPostAndComments = async () => {

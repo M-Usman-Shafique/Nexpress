@@ -1,42 +1,34 @@
 import { useState, useEffect } from "react";
 import Comment from "./Comment";
 import { useSession } from "next-auth/react";
+import { getDeletedComments, deleteCommentGlobally, deleteCommentLocally } from "@/services/commentsService";
 
 function CommentList({ comments, postId, onCommentAdded }) {
   const { data: session } = useSession();
-
-  const [deletedComments, setDeletedComments] = useState(() => {
-    const storedDeletedComments = localStorage.getItem("deletedComments");
-    return Array.isArray(JSON.parse(storedDeletedComments)) ? JSON.parse(storedDeletedComments) : [];
-  });
-
-  const [userDeletedComments, setUserDeletedComments] = useState(() => {
-    const storedUserDeletedComments = sessionStorage.getItem("userDeletedComments");
-    return Array.isArray(JSON.parse(storedUserDeletedComments)) ? JSON.parse(storedUserDeletedComments) : [];
-  });
+  const [globalDeletedComments, setGlobalDeletedComments] = useState([]);
+  const [localDeletedComments, setLocalDeletedComments] = useState([]);
 
   useEffect(() => {
-    localStorage.setItem("deletedComments", JSON.stringify(deletedComments));
-  }, [deletedComments]);
+    const fetchDeletedComments = async () => {
+      const globalData = await getDeletedComments("global");
+      const localData = await getDeletedComments("local");
+      setGlobalDeletedComments(globalData || []);
+      setLocalDeletedComments(localData || []);
+    };
 
-  useEffect(() => {
-    sessionStorage.setItem("userDeletedComments", JSON.stringify(userDeletedComments));
-  }, [userDeletedComments]);
+    fetchDeletedComments();
+  }, []);
 
-  const handleDelete = (commentId, isOwner) => {
+  const handleDelete = async (commentId, isOwner) => {
+    console.log("Deleted Comment:", commentId, isOwner)
     if (isOwner) {
-      setDeletedComments((prev) => [...prev, commentId]);
+      // Globally delete the comment if it belongs to the user
+      setGlobalDeletedComments((prev) => [...prev, commentId]);
+      await deleteCommentGlobally(commentId);
     } else {
-      setUserDeletedComments((prev) => [...prev, commentId]);
-    }
-    console.log("Deleting comment locally:", commentId);
-  };
-
-  const isCommentDeleted = (commentId, isOwner) => {
-    if (isOwner) {
-      return deletedComments.includes(commentId);
-    } else {
-      return userDeletedComments.includes(commentId);
+      // Locally delete the comment if it doesn't belong to the user
+      setLocalDeletedComments((prev) => [...prev, commentId]);
+      await deleteCommentLocally(commentId, session.user.name);
     }
   };
 
@@ -44,14 +36,28 @@ function CommentList({ comments, postId, onCommentAdded }) {
     const commentMap = {};
 
     commentList.forEach((comment) => {
-      if (!isCommentDeleted(comment.id, session && session.user.name === comment.author.node.name)) {
+      if (
+        !globalDeletedComments.includes(comment.id) &&
+        !(
+          localDeletedComments.includes(comment.id) &&
+          session &&
+          session.user.name === comment.author.node.name
+        )
+      ) {
         commentMap[comment.id] = { ...comment, children: [] };
       }
     });
 
     const nestedComments = [];
     commentList.forEach((comment) => {
-      if (!isCommentDeleted(comment.id, session && session.user.name === comment.author.node.name)) {
+      if (
+        !globalDeletedComments.includes(comment.id) &&
+        !(
+          localDeletedComments.includes(comment.id) &&
+          session &&
+          session.user.name === comment.author.node.name
+        )
+      ) {
         if (comment.parentId && commentMap[comment.parentId]) {
           commentMap[comment.parentId].children.push(commentMap[comment.id]);
         } else {
@@ -71,9 +77,10 @@ function CommentList({ comments, postId, onCommentAdded }) {
         postId={postId}
         onCommentAdded={onCommentAdded}
         onDelete={handleDelete}
-        isOwner={session && session.user.name === comment.author.node.name}
       >
-        {comment.children && comment.children.length > 0 && renderComments(comment.children)}
+        {comment.children &&
+          comment.children.length > 0 &&
+          renderComments(comment.children)}
       </Comment>
     ));
   };
