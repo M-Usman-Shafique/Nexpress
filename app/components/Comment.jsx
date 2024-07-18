@@ -1,3 +1,4 @@
+// app/components/Comment.jsx
 import { useState, useRef, useEffect } from "react";
 import { useSession } from "next-auth/react";
 import { formatDistanceToNow } from "date-fns";
@@ -12,7 +13,6 @@ function Comment({ comment, postId, onDelete, children }) {
   const commentFormRef = useRef(null);
   const { data: session } = useSession();
   const isOwner = session && session.user.name === name;
-
 
   useEffect(() => {
     if (showReplyForm && commentFormRef.current) {
@@ -54,11 +54,9 @@ function Comment({ comment, postId, onDelete, children }) {
             <button onClick={handleReplyClick} className="btn-reply">
               {showReplyForm ? "Cancel" : "Reply"}
             </button>
-            {isOwner && (
             <button onClick={handleDelete} className="btn-delete">
               Delete
             </button>
-            )}
           </>
         )}
       </div>

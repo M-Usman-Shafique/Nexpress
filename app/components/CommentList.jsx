@@ -1,3 +1,5 @@
+
+// app/components/CommentList.jsx
 import { useState, useEffect } from "react";
 import Comment from "./Comment";
 import { useSession } from "next-auth/react";
@@ -11,13 +13,13 @@ function CommentList({ comments, postId, onCommentAdded }) {
   useEffect(() => {
     const fetchDeletedComments = async () => {
       const globalData = await getDeletedComments("global");
-      const localData = await getDeletedComments("local");
+      const localData = await getDeletedComments("local", session?.user?.name);
       setGlobalDeletedComments(globalData || []);
       setLocalDeletedComments(localData || []);
     };
 
     fetchDeletedComments();
-  }, []);
+  }, [session]);
 
   const handleDelete = async (commentId, isOwner) => {
     console.log("Deleted Comment:", commentId, isOwner)
@@ -41,7 +43,7 @@ function CommentList({ comments, postId, onCommentAdded }) {
         !(
           localDeletedComments.includes(comment.id) &&
           session &&
-          session.user.name === comment.author.node.name
+          session.user.name !== comment.author.node.name
         )
       ) {
         commentMap[comment.id] = { ...comment, children: [] };
@@ -55,7 +57,7 @@ function CommentList({ comments, postId, onCommentAdded }) {
         !(
           localDeletedComments.includes(comment.id) &&
           session &&
-          session.user.name === comment.author.node.name
+          session.user.name !== comment.author.node.name
         )
       ) {
         if (comment.parentId && commentMap[comment.parentId]) {

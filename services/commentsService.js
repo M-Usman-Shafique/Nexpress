@@ -1,6 +1,6 @@
+// services/delete-comment.js
 const FIREBASE_URL = 'https://database-3fa17-default-rtdb.asia-southeast1.firebasedatabase.app/';
 
-// Fetch deleted comments from either "global" or "local" database
 export const getDeletedComments = async (type, userName = null) => {
   try {
     const url = type === "local" && userName 
@@ -16,7 +16,6 @@ export const getDeletedComments = async (type, userName = null) => {
   }
 };
 
-// Globally delete a comment
 export const deleteCommentGlobally = async (commentId) => {
   try {
     await fetch(`${FIREBASE_URL}/deletedComments/global/${commentId}.json`, {
@@ -28,7 +27,6 @@ export const deleteCommentGlobally = async (commentId) => {
   }
 };
 
-// Locally delete a comment for a specific user
 export const deleteCommentLocally = async (commentId, userName) => {
   try {
     await fetch(`${FIREBASE_URL}/deletedComments/local/${userName}/${commentId}.json`, {
