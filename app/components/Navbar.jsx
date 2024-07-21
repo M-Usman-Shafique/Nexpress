@@ -90,15 +90,15 @@ export default function Navbar() {
             )}
           </button>
           {dropdownOpen && (
-            <div className="absolute top-full right-0 bg-[#161b22] shadow-lg rounded-lg z-10 hover:rounded-lg">
-              <button onClick={handleProfileClick} className="block w-full px-4 py-2 text-left text-lg text-[#c9d1d9] bg-none border-none cursor-pointer hover:bg-[#30363d] hover:rounded-t-lg">Profile</button>
-              <button onClick={handleSignOut} className="block w-full px-4 py-2 text-left text-lg text-[#c9d1d9] bg-none border-none cursor-pointer hover:bg-red-600 hover:rounded-b-lg">Sign out</button>
-            </div>
-          )}
-        </div>
-      ) : (
-        <button onClick={handleSignIn} className="btn-signin px-5 pb-2 pt-1 rounded-sm text-white text-sm font-normal transition duration-300 ease-in-out bg-slate-800 hover:bg-slate-700 border-none">Sign in</button>
-      )}
+              <div className="absolute top-full right-0 bg-[#161b22] shadow-lg rounded-lg z-10 min-w-[180px] max-w-[300px]">
+                <button onClick={handleProfileClick} className="block w-full px-6 py-3 text-left text-lg text-[#c9d1d9] bg-none border-none cursor-pointer hover:bg-[#30363d] hover:rounded-t-lg">Profile</button>
+                <button onClick={handleSignOut} className="block w-full px-6 py-3 text-left text-lg text-[#c9d1d9] bg-none border-none cursor-pointer hover:bg-red-600 hover:rounded-b-lg">Sign out</button>
+              </div>
+            )}
+          </div>
+        ) : (
+          <button onClick={handleSignIn} className="btn-signin px-5 pb-2 pt-1 rounded-sm text-white text-sm font-normal transition duration-300 ease-in-out bg-slate-800 hover:bg-slate-700 border-none">Sign in</button>
+        )}
     </div>
   </nav>
   );
