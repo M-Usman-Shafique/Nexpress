@@ -8,7 +8,7 @@ export default function ClientLayout({ children }) {
   return (
     <SessionProvider>
       <Navbar />
-      {children}
+        {children}
       {/* <Footer /> */}
     </SessionProvider>
   );

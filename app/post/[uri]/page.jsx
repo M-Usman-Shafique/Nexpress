@@ -1,28 +1,38 @@
 // app/post/[uri]/page.jsx
-"use client"
+"use client";
 import { useEffect, useState, useRef } from "react";
 import CommentForm from "@/app/components/CommentForm";
 import CommentList from "@/app/components/CommentList";
 import { useSession } from "next-auth/react";
-import { getPostWithComments } from "./fetch";
+import { getPostWithCommentsAndAllPosts } from "./fetch";
+import Loading from "@/app/components/Loading";
+import Link from "next/link";
+import { FontAwesomeIcon } from "@fortawesome/react-fontawesome";
+import { faComment, faThumbsUp } from "@fortawesome/free-solid-svg-icons";
 
 export default function Post({ params }) {
   const postUri = params.uri;
   const [post, setPost] = useState(null);
   const [comments, setComments] = useState([]);
+  const [allPosts, setAllPosts] = useState([]);
   const [pageInfo, setPageInfo] = useState({});
   const [loading, setLoading] = useState(false);
   const commentFormRef = useRef(null);
   const { data: session } = useSession();
   const pollInterval = 90000; // 10 seconds
+  const [liked, setLiked] = useState(false);
+
 
   useEffect(() => {
     const fetchPostAndComments = async () => {
       try {
-        const fetchedPost = await getPostWithComments(postUri);
-        setPost(fetchedPost);
-        setComments(fetchedPost.comments.nodes);
-        setPageInfo(fetchedPost.comments.pageInfo);
+        const { post, allPosts } = await getPostWithCommentsAndAllPosts(
+          postUri
+        );
+        setPost(post);
+        setComments(post.comments.nodes);
+        setPageInfo(post.comments.pageInfo);
+        setAllPosts(allPosts.filter((p) => p.uri !== post.uri));
       } catch (error) {
         console.error("Error fetching post:", error);
       }
@@ -35,21 +45,23 @@ export default function Post({ params }) {
     return () => clearInterval(intervalId); // Cleanup on unmount
   }, [postUri]);
 
+  // Scroll to top when postUri changes
+  useEffect(() => {
+    window.scrollTo(0, 0);
+  }, [postUri]);
+
   const loadMoreComments = async () => {
     if (loading || !pageInfo.hasNextPage) return;
 
     setLoading(true);
 
     try {
-      const fetchedPost = await getPostWithComments(
+      const { post } = await getPostWithCommentsAndAllPosts(
         postUri,
         pageInfo.endCursor
       );
-      setComments((prevComments) => [
-        ...prevComments,
-        ...fetchedPost.comments.nodes,
-      ]);
-      setPageInfo(fetchedPost.comments.pageInfo);
+      setComments((prevComments) => [...prevComments, ...post.comments.nodes]);
+      setPageInfo(post.comments.pageInfo);
     } catch (error) {
       console.error("Error fetching more comments:", error);
     } finally {
@@ -58,33 +70,17 @@ export default function Post({ params }) {
   };
 
   if (!post) {
-    return (
-      <div className="h-full">
-        <div className="lds-spinner">
-          <div></div>
-          <div></div>
-          <div></div>
-          <div></div>
-          <div></div>
-          <div></div>
-          <div></div>
-          <div></div>
-          <div></div>
-          <div></div>
-          <div></div>
-        </div>
-      </div>
-    );
+    return <Loading />;
   }
 
   const handleLike = () => {
     if (!session) {
       window.scrollTo({
         top: 0,
-        behavior: "smooth",
+        behavior: 'smooth',
       });
     } else {
-      // Handle like functionality
+      setLiked(!liked);
     }
   };
 
@@ -101,52 +97,101 @@ export default function Post({ params }) {
 
   return (
     <main>
-      <nav></nav>
-      <div className="post-details">
-        <div className="card">
+      <div className="max-w-[70%] mx-auto p-5">
+        <div className="border border-[#30363d] rounded-md overflow-hidden shadow-md p-5 mb-5 bg-[#0D1117]">
           {post.featuredImage && post.featuredImage.node && (
             <img
               src={post.featuredImage.node.sourceUrl}
               alt={post.featuredImage.node.altText}
+              className="w-full h-auto object-cover"
             />
           )}
-          <h1>{post.title}</h1>
+          <h1 className="text-2xl font-bold my-3">{post.title}</h1>
           <div dangerouslySetInnerHTML={{ __html: post.content }} />
         </div>
-        <div className="comment-btn">
-          <button onClick={handleLike}>Like</button>
-          <button onClick={handleComment}>Comment</button>
+        <div className="flex justify-between">
+        <button
+      onClick={handleLike}
+      className={`btn-cmnt px-4 py-3 rounded-full text-xl font-semibold bg-gray-900 ${
+        liked ? 'text-royalblue' : 'text-white'
+      }`}
+    >
+      {liked ? 'Liked' : 'Like'}{' '}
+      <FontAwesomeIcon
+        icon={faThumbsUp}
+        className={`${
+          liked ? 'text-royalblue' : 'text-white'
+        } hover:text-royalblue`}
+      />
+    </button>
+          <button
+            onClick={handleComment}
+            className="btn-cmnt px-4 py-3 rounded-full text-white text-xl font-semibold bg-gray-900"
+          >
+            Comment <FontAwesomeIcon icon={faComment} />
+          </button>
         </div>
-        {session ? (
+        {session && (
           <CommentForm
             postUri={post.id}
             ref={commentFormRef}
             onCommentAdded={() => {
-              // Re-fetch comments after adding a new comment
-              getPostWithComments(postUri).then((fetchedPost) => {
-                setComments(fetchedPost.comments.nodes);
-                setPageInfo(fetchedPost.comments.pageInfo);
+              getPostWithCommentsAndAllPosts(post.uri).then(({ post }) => {
+                setComments(post.comments.nodes);
+                setPageInfo(post.comments.pageInfo);
               });
             }}
           />
-        ) : null}
+        )}
         <CommentList
           comments={comments}
           postId={post.id}
           onCommentAdded={() => {
-            // Re-fetch comments after adding a new comment
-            getPostWithComments(postUri).then((fetchedPost) => {
-              setComments(fetchedPost.comments.nodes);
-              setPageInfo(fetchedPost.comments.pageInfo);
+            getPostWithCommentsAndAllPosts(post.uri).then(({ post }) => {
+              setComments(post.comments.nodes);
+              setPageInfo(post.comments.pageInfo);
             });
           }}
         />
-        <div className="loadMore">
+        <div className="text-center mt-5">
           {pageInfo.hasNextPage && (
-            <button onClick={loadMoreComments} disabled={loading}>
+            <button
+              onClick={loadMoreComments}
+              disabled={loading}
+              className="px-3 py-1 text-lg font-semibold border-none rounded-full bg-slate-300 text-slate-900 cursor-pointer"
+            >
               {loading ? "Loading..." : "Show More"}
             </button>
           )}
+        </div>
+      </div>
+      <div className="max-w-[70%] mx-auto p-5">
+        <h2 className="text-2xl font-bold mb-5">Other Posts</h2>
+        <div className="grid gap-5 mt-5 grid-cols-[repeat(auto-fit,minmax(250px,1fr))]">
+          {allPosts.map((post) => (
+            <div
+              key={post.uri}
+              className="border border-[#30363d] rounded-md pb-2 overflow-hidden shadow-md bg-gray-900"
+            >
+              <Link
+                href={`/post/${post.uri}`}
+                className="no-underline text-[#E6EDF3]"
+              >
+                <div className="post-image">
+                  {post.featuredImage && post.featuredImage.node && (
+                    <img
+                      src={post.featuredImage.node.sourceUrl}
+                      alt={post.featuredImage.node.altText}
+                      className="w-full h-auto object-cover"
+                    />
+                  )}
+                </div>
+                <div className="px-4 py-3">
+                  <h3 className="text-xl font-bold">{post.title}</h3>
+                </div>
+              </Link>
+            </div>
+          ))}
         </div>
       </div>
     </main>

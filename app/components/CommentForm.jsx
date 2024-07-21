@@ -9,6 +9,8 @@ import {
 import { createCommentMutation } from "./graphqlRequest";
 import { decodeBase64Id } from "./utils/decodeUtils";
 import { useSession } from "next-auth/react";
+import { FontAwesomeIcon } from "@fortawesome/react-fontawesome";
+import { faPaperPlane, faSpinner } from "@fortawesome/free-solid-svg-icons";
 
 const CommentForm = forwardRef(
   ({ postUri, parentId = null, onCommentAdded, onFormClose }, ref) => {
@@ -90,20 +92,34 @@ const CommentForm = forwardRef(
     };
 
     return (
-      <form onSubmit={handleSubmit} className="comment-form">
-        {message && <p className="success">{message}</p>}
-        {error && <p className="error">{error}</p>}
-        <textarea
-          ref={textareaRef}
-          value={comment}
-          onChange={(e) => setComment(e.target.value)}
-          placeholder="Write a comment..."
-          required
+      <form
+        onSubmit={handleSubmit}
+        className="flex flex-col mt-8 w-full h-auto"
+      >
+        {message && <p className="text-green-500">{message}</p>}
+        {error && <p className="text-red-500">{error}</p>}
+        <div className="relative w-full">
+          <textarea
+            ref={textareaRef}
+            value={comment}
+            onChange={(e) => setComment(e.target.value)}
+            placeholder="Write a comment..."
+            required
+            disabled={loading}
+            className="w-full h-20 p-6 border border-gray-700 bg-gray-900 rounded-full text-white text-xl resize-none outline-none focus:border-blue-400"
+          />
+         <button
+          type="submit"
           disabled={loading}
-        />
-        <button type="submit" disabled={loading}>
-          {loading ? "Submitting..." : "Submit"}
+          className="btn-send absolute top-10 right-6 transform -translate-y-1/2 h-11 w-11 flex text-center items-center justify-center rounded-full bg-none text-slate-400 text-xl transition duration-300 ease-in-out font-bold hover:text-slate-300"
+        >
+          {loading ? (
+            <FontAwesomeIcon icon={faSpinner} spin />
+          ) : (
+            <FontAwesomeIcon icon={faPaperPlane} />
+          )}
         </button>
+        </div>
       </form>
     );
   }

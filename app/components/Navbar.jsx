@@ -28,7 +28,11 @@ export default function Navbar() {
 
   const handleProfileClick = () => {
     setDropdownOpen(false);
-    router.push("/profile");
+    if (session) {
+      router.push("/profile");
+    } else {
+      signIn();
+    }
   };
 
   useEffect(() => {
@@ -46,60 +50,56 @@ export default function Navbar() {
   }, []);
 
   return (
-    <nav className="navbar">
-      <Link href="/" className="logo-link">
-        <div className="nav-logo">
-          <Image
-            src={Logo}
-            alt="nexpress logo"
-            width={75}
-            height={75}
-            placeholder="blur"
-            quality={100}
-            className="logo"
-          />
-          <h3>NexPress</h3>
-        </div>
-      </Link>
-      <div className="nav-links-div">
-        <div className="navbar-links">
-          <Link href="/" className="nav-links">
-            <span className="navLinks-box">Home</span>
-          </Link>
-          <Link href="/posts" className="nav-links">
-            <span className="navLinks-box">Blog</span>
-          </Link>
-        </div>
-        {session ? (
-          <div className="profile-dropdown" ref={dropdownRef}>
-            <button onClick={toggleDropdown} className="profile-avatar">
-              {session.user.image ? (
-                <img
-                  src={session.user.image}
-                  alt="Profile Avatar"
-                  className="avatar"
-                />
-              ) : (
-                <div className="avatar-placeholder">{session.user.name[0]}</div>
-              )}
-            </button>
-            {dropdownOpen && (
-              <div className="dropdown-content">
-                <button onClick={handleProfileClick} className="dropdown-item">
-                  Profile
-                </button>
-                <button onClick={handleSignOut} className="dropdown-item">
-                  Signout
-                </button>
+    <nav className="flex justify-between items-center bg-[#010409] h-15 py-3 px-8 border-b border-[#30363d]">
+    <Link href="/" className="no-underline">
+      <div className="flex justify-center items-center gap-1.5">
+        <Image
+          src={Logo}
+          alt="nexpress logo"
+          width={75}
+          height={75}
+          placeholder="blur"
+          quality={100}
+          className="h-9 w-auto"
+        />
+        <h3 className="text-[#E6EDF3] text-lg font-bold">NexPress</h3>
+      </div>
+    </Link>
+    <div className="flex items-center gap-6">
+      <div className="flex justify-center items-center gap-3">
+        <Link href="/" className="no-underline text-[#E6EDF3] text-lg font-semibold transition-colors duration-300 ease">
+          <span className="flex items-center justify-center px-3 py-1 transition-all duration-200 ease-in-out rounded hover:bg-[#30363d]">Home</span>
+        </Link>
+        <Link href="/posts" className="no-underline text-[#E6EDF3] text-lg font-semibold transition-colors duration-300 ease">
+          <span className="flex items-center justify-center px-3 py-1 transition-all duration-200 ease-in-out rounded hover:bg-[#30363d]">Blog</span>
+        </Link>
+      </div>
+      {session ? (
+        <div className="relative" ref={dropdownRef}>
+          <button onClick={toggleDropdown} className="flex items-center cursor-pointer border-none bg-none">
+            {session.user.image ? (
+              <img
+                src={session.user.image}
+                alt="Profile Avatar"
+                className="w-auto h-10 rounded-full mr-2"
+              />
+            ) : (
+              <div className="w-10 h-10 rounded-full bg-[#30363d] flex justify-center items-center text-xl text-[#c9d1d9]">
+                {session.user.name[0]}
               </div>
             )}
-          </div>
-        ) : (
-          <button onClick={handleSignIn} className="btn-sign">
-            Signin
           </button>
-        )}
-      </div>
-    </nav>
+          {dropdownOpen && (
+            <div className="absolute top-full right-0 bg-[#161b22] shadow-lg rounded-lg z-10 hover:rounded-lg">
+              <button onClick={handleProfileClick} className="block w-full px-4 py-2 text-left text-lg text-[#c9d1d9] bg-none border-none cursor-pointer hover:bg-[#30363d] hover:rounded-t-lg">Profile</button>
+              <button onClick={handleSignOut} className="block w-full px-4 py-2 text-left text-lg text-[#c9d1d9] bg-none border-none cursor-pointer hover:bg-red-600 hover:rounded-b-lg">Signout</button>
+            </div>
+          )}
+        </div>
+      ) : (
+        <button onClick={handleSignIn} className="btn-signin px-5 pb-2 pt-1 rounded-sm text-white text-sm font-normal transition duration-300 ease-in-out bg-slate-800 hover:bg-slate-700 border-none">Sign in</button>
+      )}
+    </div>
+  </nav>
   );
 }

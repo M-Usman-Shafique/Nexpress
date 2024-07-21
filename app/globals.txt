@@ -9,7 +9,6 @@
     margin: 0;
     padding: 0;
   }
-  
   /* Navbar Styles */
   .navbar {
     display: flex;
@@ -151,7 +150,7 @@
     font-weight: light;
   }
   
-  /* Welcome Section */
+    /* Welcome Section */
   .welcome {
     display: flex;
     flex-direction: column;
@@ -202,7 +201,7 @@
     justify-content: center;
     align-items: center;
   }
-  
+
   /* All Posts */
   .post-list {
     display: grid;
@@ -309,8 +308,8 @@
   
   .comment-avatar {
     border-radius: 50%;
-    width: 40px;
-    height: 40px;
+    width: auto;
+    height: 35px;
     margin-right: 10px;
   }
   
@@ -521,6 +520,7 @@
     }
   }
 
+ /* Profile Page */
   .profile-info {
     display: flex;
     flex-direction: column;

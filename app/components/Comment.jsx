@@ -33,28 +33,38 @@ function Comment({ comment, postId, onDelete, children }) {
   };
 
   return (
-    <div className="comment">
-      <div className="comment-header">
+    <div className="border border-gray-700 rounded-lg p-5 mb-5 shadow-sm bg-gray-900 break-words">
+      <div className="flex items-center mb-2">
         {avatar ? (
-          <img src={avatar.url} alt={name} className="comment-avatar" />
+          <img
+            src={avatar.url}
+            alt={name}
+            className="rounded-full w-auto h-9 mr-2"
+          />
         ) : (
           <div className="avatar-placeholder">{name[0]}</div>
         )}
         <div>
           <p>
             <strong>{name}</strong>
-            <span> {formattedDate}</span>
+            <span className="text-gray-400 text-sm"> {formattedDate}</span>
           </p>
         </div>
       </div>
       <div dangerouslySetInnerHTML={{ __html: comment.content }} />
-      <div className="btn-cmnt">
+      <div className="flex gap-2 mt-3">
         {session && (
           <>
-            <button onClick={handleReplyClick} className="btn-reply">
+            <button
+              onClick={handleReplyClick}
+              className="text-blue-400 hover:text-blue-500"
+            >
               {showReplyForm ? "Cancel" : "Reply"}
             </button>
-            <button onClick={handleDelete} className="btn-delete">
+            <button
+              onClick={handleDelete}
+              className="text-red-400 hover:text-red-500"
+            >
               Delete
             </button>
           </>
@@ -69,7 +79,7 @@ function Comment({ comment, postId, onDelete, children }) {
           onFormClose={handleFormClose}
         />
       )}
-      {children && <div className="comment-replies">{children}</div>}
+      {children && <div className="ml-5 pl-5 mt-5">{children}</div>}
     </div>
   );
 }

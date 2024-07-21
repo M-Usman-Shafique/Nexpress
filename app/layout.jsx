@@ -1,5 +1,7 @@
-// app/layout.jsx
 import "./globals.css";
+import "@fortawesome/fontawesome-svg-core/styles.css";
+import { config } from "@fortawesome/fontawesome-svg-core";
+config.autoAddCss = false;
 import ClientLayout from "./clientLayout";
 
 export const metadata = {
@@ -7,13 +9,12 @@ export const metadata = {
   description: "Decoupled Architecture: Next.JS with Headless CMS (WordPress)",
 };
 
-export default function RootLayout({ children, session }) {
+export default function RootLayout({ children }) {
   return (
     <html lang="en">
+      <head />
       <body>
-        <ClientLayout>
-          {children}
-        </ClientLayout>
+        <ClientLayout>{children}</ClientLayout>
       </body>
     </html>
   );

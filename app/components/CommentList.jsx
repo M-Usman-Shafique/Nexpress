@@ -89,7 +89,7 @@ function CommentList({ comments, postId, onCommentAdded }) {
 
   const nestedComments = nestComments(comments);
 
-  return <div className="comment-list">{renderComments(nestedComments)}</div>;
+  return <div className="mt-10 flex flex-col gap-2">{renderComments(nestedComments)}</div>;
 }
 
 export default CommentList;
