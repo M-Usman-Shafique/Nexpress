@@ -92,7 +92,7 @@ export default function Navbar() {
           {dropdownOpen && (
             <div className="absolute top-full right-0 bg-[#161b22] shadow-lg rounded-lg z-10 hover:rounded-lg">
               <button onClick={handleProfileClick} className="block w-full px-4 py-2 text-left text-lg text-[#c9d1d9] bg-none border-none cursor-pointer hover:bg-[#30363d] hover:rounded-t-lg">Profile</button>
-              <button onClick={handleSignOut} className="block w-full px-4 py-2 text-left text-lg text-[#c9d1d9] bg-none border-none cursor-pointer hover:bg-red-600 hover:rounded-b-lg">Signout</button>
+              <button onClick={handleSignOut} className="block w-full px-4 py-2 text-left text-lg text-[#c9d1d9] bg-none border-none cursor-pointer hover:bg-red-600 hover:rounded-b-lg">Sign out</button>
             </div>
           )}
         </div>

@@ -1,3 +1,4 @@
+// app/utils/grapgqlRequest.js
 export async function graphqlRequest(query) {
   const url = process.env.NEXT_PUBLIC_GRAPHQL_ENDPOINT;
   const headers = { "Content-Type": "application/json" };
