@@ -2,7 +2,7 @@
 import { useState, useRef, useEffect } from "react";
 import { useSession } from "next-auth/react";
 import { formatDistanceToNow } from "date-fns";
-import { adjustDate } from "./utils/adjustDate";
+import { adjustDate } from "@/app/utils/adjustDate";
 import CommentForm from "./CommentForm";
 
 function Comment({ comment, postId, onDelete, children }) {

@@ -4,7 +4,7 @@ import { useEffect, useState, useRef } from "react";
 import CommentForm from "@/app/components/CommentForm";
 import CommentList from "@/app/components/CommentList";
 import { useSession } from "next-auth/react";
-import { getPostWithCommentsAndAllPosts } from "./fetch";
+import { getPostWithCommentsAndAllPosts } from "@/app/utils/graphqlRequest";
 import Loading from "@/app/components/Loading";
 import Link from "next/link";
 import { FontAwesomeIcon } from "@fortawesome/react-fontawesome";

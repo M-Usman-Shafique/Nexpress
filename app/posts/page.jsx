@@ -1,7 +1,7 @@
 // app/posts/page.jsx
 import Link from "next/link";
 import { Suspense } from "react";
-import { getPosts } from '../components/graphqlRequest';
+import { getPosts } from '@/app/utils/graphqlRequest';
 import Loading from '../components/Loading';
 
 async function fetchPosts() {

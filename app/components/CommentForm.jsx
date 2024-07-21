@@ -6,8 +6,8 @@ import {
   useImperativeHandle,
   useRef,
 } from "react";
-import { createCommentMutation } from "./graphqlRequest";
-import { decodeBase64Id } from "./utils/decodeUtils";
+import { createCommentMutation } from "@/app/utils/graphqlRequest";
+import { decodeBase64Id } from "@/app/utils/decodeUtils";
 import { useSession } from "next-auth/react";
 import { FontAwesomeIcon } from "@fortawesome/react-fontawesome";
 import { faPaperPlane, faSpinner } from "@fortawesome/free-solid-svg-icons";

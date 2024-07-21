@@ -1,9 +1,6 @@
 // app/components/OtherPosts.jsx
-
 import Link from "next/link";
-import { Suspense } from "react";
 import { getPosts } from './graphqlRequest';
-import Loading from './Loading';
 
 async function fetchOtherPosts(excludeUri) {
   const { data } = await getPosts();
