@@ -1,3 +1,4 @@
+// app/post/[uri]/page.jsx
 "use client";
 import { useEffect, useState, useRef } from "react";
 import CommentForm from "@/app/components/CommentForm";
@@ -95,7 +96,7 @@ export default function Post({ params }) {
   return (
     <main>
       <div className="max-w-[70%] mx-auto p-5">
-        <div className="border border-[#30363d] rounded-md overflow-hidden shadow-md p-5 mb-5 bg-[#0D1117]">
+        <div className="border border-[#30363d] rounded-lg overflow-hidden shadow-md p-5 mb-5 bg-slate-950">
           {post.featuredImage && post.featuredImage.node && (
             <img
               src={post.featuredImage.node.sourceUrl}
@@ -121,15 +122,15 @@ export default function Post({ params }) {
           <button
             onClick={handleLike}
             className={`btn-cmnt sm:px-4 sm:py-3 rounded-full text-base sm:text-lg font-semibold bg-gray-900 ${
-              liked ? "text-royalblue" : "text-white"
+              liked ? "text-blue-500" : "text-white"
             }`}
           >
             {liked ? "Liked" : "Like"}{" "}
             <FontAwesomeIcon
               icon={faThumbsUp}
               className={`${
-                liked ? "text-royalblue" : "text-white"
-              } hover:text-royalblue`}
+                liked ? "text-blue-500" : "text-white"
+              } hover:text-blue-500`}
             />
           </button>
           <button
