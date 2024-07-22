@@ -83,3 +83,12 @@ comment.js
 graphqlRequest.js
 commentForm.js
 parentIn: null
+
+ROUTING:
+1. Linking: <Link href="/about">About</Link>
+2. Navigation:
+const router = useRouter();
+const handleNavigation = (route) => {
+router.push(route);
+}
+<button onClick={()=> handleNavigation("/about")}>About</button>
