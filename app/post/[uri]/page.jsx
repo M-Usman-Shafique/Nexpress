@@ -1,4 +1,3 @@
-// // // app/post/[uri]/page.jsx
 "use client";
 import { useEffect, useState, useRef } from "react";
 import CommentForm from "@/app/components/CommentForm";
@@ -9,7 +8,8 @@ import Loading from "@/app/components/Loading";
 import Link from "next/link";
 import { FontAwesomeIcon } from "@fortawesome/react-fontawesome";
 import { faComment, faThumbsUp } from "@fortawesome/free-solid-svg-icons";
-import { getLikeState, setLikeState } from "@/services/commentsService";
+import { getLikeState, setLikeState, getLikeCount } from "@/services/commentsService";
+import { FIREBASE_URL } from "@/services/commentsService";
 
 export default function Post({ params }) {
   const postUri = params.uri;
@@ -18,9 +18,8 @@ export default function Post({ params }) {
   const [allPosts, setAllPosts] = useState([]);
   const { data: session } = useSession();
   const [liked, setLiked] = useState(false);
-  const [likeCount, setLikeCount] = useState(0);
-  const [commentCount, setCommentCount] = useState(0);
   const commentFormRef = useRef(null);
+  const [likeCount, setLikeCount] = useState(0);
 
   useEffect(() => {
     const fetchPostAndComments = async () => {
@@ -34,6 +33,9 @@ export default function Post({ params }) {
           const likedPosts = await getLikeState(session.user.id);
           setLiked(likedPosts.includes(post.id));
         }
+
+        const likeCount = await getLikeCount(post.id);
+        setLikeCount(likeCount);
       } catch (error) {
         console.error("Error fetching post:", error);
       }
@@ -53,7 +55,28 @@ export default function Post({ params }) {
       const newLikedState = !liked;
       setLiked(newLikedState);
 
-      await setLikeState(session.user.id, post.id, newLikedState);
+      const url = `${FIREBASE_URL}/likedPosts/${session.user.id}/${post.id}.json`;
+      const postLikesUrl = `${FIREBASE_URL}/postLikes/${post.id}/${session.user.id}.json`;
+
+      if (newLikedState) {
+        await fetch(url, {
+          method: "PUT",
+          body: JSON.stringify(true),
+        });
+        await fetch(postLikesUrl, {
+          method: "PUT",
+          body: JSON.stringify(true),
+        });
+        setLikeCount(likeCount + 1);
+      } else {
+        await fetch(url, {
+          method: "DELETE",
+        });
+        await fetch(postLikesUrl, {
+          method: "DELETE",
+        });
+        setLikeCount(likeCount - 1);
+      }
     }
   };
 
@@ -91,7 +114,6 @@ export default function Post({ params }) {
             </div>
             <div className="flex items-center text-gray-500">
               <FontAwesomeIcon icon={faComment} className="mr-2" />
-              <span>{commentCount}</span>
             </div>
           </div>
         </div>
