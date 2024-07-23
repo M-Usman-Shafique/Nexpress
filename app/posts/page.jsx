@@ -4,6 +4,7 @@ import { Suspense } from "react";
 import { getPosts } from '@/app/utils/graphqlRequest';
 import Loading from '../components/Loading';
 
+
 async function fetchPosts() {
   const { data } = await getPosts();
   return data.posts.nodes;

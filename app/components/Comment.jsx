@@ -36,6 +36,10 @@ function Comment({ comment, postId, onDelete, onCommentAdded, children }) {
 
   const handleDeleteConfirm = () => {
     onDelete(comment.id, isOwner);
+
+    // toast.success(isOwner ? 'Comment deleted successfully' : 'Comment hidden successfully');
+
+    setIsDialogOpen(false)
   };
 
   const dialogMessage = isOwner

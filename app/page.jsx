@@ -5,6 +5,7 @@ import { FontAwesomeIcon } from "@fortawesome/react-fontawesome";
 import Link from "next/link";
 import { faArrowRight } from "@fortawesome/free-solid-svg-icons";
 
+
 export default function page() {
   const { data: session } = useSession();
 
@@ -14,7 +15,7 @@ export default function page() {
 
   return (
     <main className="flex flex-col justify-center items-center gap-20 h-[70vh]">
-       {session ? (
+      {session ? (
         <>
           <h1 className="text-3xl font-extrabold text-[#E6EDF3] font-cursive">
             Hi, {session.user.name}!
