@@ -4,7 +4,7 @@ import Comment from "./Comment";
 import { useSession } from "next-auth/react";
 import { getDeletedCommentsWithKeys, deleteCommentGlobally, deleteCommentLocally, removeObsoleteDeletedComments } from "@/services/commentsService";
 
-function CommentList({ comments, postId, onCommentAdded }) {
+function CommentList({ comments, postId, onCommentAdded, onCommentDeleted }) {
   const { data: session } = useSession();
   const [globalDeletedComments, setGlobalDeletedComments] = useState([]);
   const [localDeletedComments, setLocalDeletedComments] = useState([]);
@@ -43,6 +43,10 @@ function CommentList({ comments, postId, onCommentAdded }) {
     } else {
       setLocalDeletedComments((prev) => [...prev, commentId]);
       await deleteCommentLocally(commentId, session.user.name);
+    }
+
+    if (onCommentDeleted) {
+      await onCommentDeleted();
     }
   };
 

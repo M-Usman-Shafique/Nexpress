@@ -4,8 +4,9 @@ import { useSession } from "next-auth/react";
 import { formatDistanceToNow } from "date-fns";
 import { adjustDate } from "@/app/utils/adjustDate";
 import CommentForm from "./CommentForm";
+import ConfirmDialog from "@/app/components/ui/ConfirmDialog";
 
-function Comment({ comment, postId, onDelete, children }) {
+function Comment({ comment, postId, onDelete, onCommentAdded, children }) {
   const { name, avatar } = comment.author.node;
   const adjustedDate = adjustDate(comment.date, 5);
   const formattedDate = formatDistanceToNow(adjustedDate, { addSuffix: true });
@@ -13,6 +14,7 @@ function Comment({ comment, postId, onDelete, children }) {
   const commentFormRef = useRef(null);
   const { data: session } = useSession();
   const isOwner = session && session.user.name === name;
+  const [isDialogOpen, setIsDialogOpen] = useState(false);
 
   useEffect(() => {
     if (showReplyForm && commentFormRef.current) {
@@ -29,8 +31,26 @@ function Comment({ comment, postId, onDelete, children }) {
   };
 
   const handleDelete = () => {
+    setIsDialogOpen(true);
+  };
+
+  const handleDeleteConfirm = () => {
     onDelete(comment.id, isOwner);
   };
+
+  const dialogMessage = isOwner
+    ? {
+        title: "Delete Comment",
+        body: "Are you sure you want to delete this comment?",
+        confirmText: "Delete",
+        cancelText: "Cancel",
+      }
+    : {
+        title: "Hide Comment",
+        body: "Are you sure you want to hide this comment?",
+        confirmText: "Hide",
+        cancelText: "Cancel",
+      };
 
   return (
     <div className="border border-gray-700 rounded-lg p-5 mb-5 shadow-sm bg-gray-900 break-words">
@@ -75,11 +95,17 @@ function Comment({ comment, postId, onDelete, children }) {
           ref={commentFormRef}
           postUri={postId}
           parentId={comment.id}
-          onCommentAdded={() => {}}
+          onCommentAdded={onCommentAdded}
           onFormClose={handleFormClose}
         />
       )}
       {children && <div className="ml-5 pl-5 mt-5">{children}</div>}
+      <ConfirmDialog
+        isOpen={isDialogOpen}
+        onClose={() => setIsDialogOpen(false)}
+        onConfirm={handleDeleteConfirm}
+        message={dialogMessage}
+      />
     </div>
   );
 }

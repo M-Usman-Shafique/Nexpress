@@ -1,4 +1,3 @@
-// app/post/[uri]/page.jsx
 "use client";
 import { useEffect, useState, useRef } from "react";
 import CommentForm from "@/app/components/CommentForm";
@@ -9,7 +8,7 @@ import Loading from "@/app/components/Loading";
 import Link from "next/link";
 import { FontAwesomeIcon } from "@fortawesome/react-fontawesome";
 import { faComment, faThumbsUp } from "@fortawesome/free-solid-svg-icons";
-import { getLikeState, setLikeState, getLikeCount } from "@/services/commentsService";
+import { getLikeState, getLikeCount, getCommentCount, setCommentCount, incrementCommentCount, decrementCommentCount } from "@/services/commentsService";
 import { FIREBASE_URL } from "@/services/commentsService";
 
 export default function Post({ params }) {
@@ -21,6 +20,7 @@ export default function Post({ params }) {
   const [liked, setLiked] = useState(false);
   const commentFormRef = useRef(null);
   const [likeCount, setLikeCount] = useState(0);
+  const [commentCount, setCommentCountState] = useState(0);
 
   useEffect(() => {
     const fetchPostAndComments = async () => {
@@ -37,6 +37,10 @@ export default function Post({ params }) {
 
         const likeCount = await getLikeCount(post.id);
         setLikeCount(likeCount);
+
+        const commentCountFromBackend = post.comments.nodes.length;
+        await setCommentCount(post.id, commentCountFromBackend);
+        setCommentCountState(commentCountFromBackend);
       } catch (error) {
         console.error("Error fetching post:", error);
       }
@@ -81,6 +85,24 @@ export default function Post({ params }) {
     }
   };
 
+  const handleCommentAdded = async () => {
+    try {
+      const { post: updatedPost } = await getPostWithCommentsAndAllPosts(postUri);
+      setComments(updatedPost.comments.nodes);
+      await incrementCommentCount(post.id);
+      const updatedCommentCount = await getCommentCount(post.id);
+      setCommentCountState(updatedCommentCount);
+    } catch (error) {
+      console.error("Error adding comment:", error);
+    }
+  };
+
+  const handleCommentDeleted = async () => {
+    await decrementCommentCount(post.id);
+    const updatedCommentCount = await getCommentCount(post.id);
+    setCommentCountState(updatedCommentCount);
+  };
+
   const handleComment = () => {
     if (!session) {
       window.scrollTo({ top: 0, behavior: "smooth" });
@@ -115,6 +137,7 @@ export default function Post({ params }) {
             </div>
             <div className="flex items-center text-gray-500">
               <FontAwesomeIcon icon={faComment} className="mr-2" />
+              <span>{commentCount}</span>
             </div>
           </div>
         </div>
@@ -144,21 +167,14 @@ export default function Post({ params }) {
           <CommentForm
             postUri={post.id}
             ref={commentFormRef}
-            onCommentAdded={() => {
-              getPostWithCommentsAndAllPosts(post.uri).then(({ post }) => {
-                setComments(post.comments.nodes);
-              });
-            }}
+            onCommentAdded={handleCommentAdded}
           />
         )}
         <CommentList
           comments={comments}
           postId={post.id}
-          onCommentAdded={() => {
-            getPostWithCommentsAndAllPosts(post.uri).then(({ post }) => {
-              setComments(post.comments.nodes);
-            });
-          }}
+          onCommentAdded={handleCommentAdded}
+          onCommentDeleted={handleCommentDeleted}
         />
       </div>
       <div className="max-w-[70%] mx-auto p-5">
