@@ -11,6 +11,8 @@ import { decodeBase64Id } from "@/app/utils/decodeUtils";
 import { useSession } from "next-auth/react";
 import { FontAwesomeIcon } from "@fortawesome/react-fontawesome";
 import { faPaperPlane, faSpinner } from "@fortawesome/free-solid-svg-icons";
+import { useToast } from "@/app/components/ui/use-toast"
+
 
 const CommentForm = forwardRef(
   ({ postUri, parentId = null, onCommentAdded, onFormClose }, ref) => {
@@ -20,6 +22,7 @@ const CommentForm = forwardRef(
     const [error, setError] = useState(null);
     const textareaRef = useRef(null);
     const { data: session } = useSession();
+    const { toast } = useToast()
 
     useEffect(() => {
       if (error || message) {
@@ -49,6 +52,12 @@ const CommentForm = forwardRef(
 
       if (!postId) {
         setError("Invalid post ID.");
+        toast({
+          variant: "destructive",
+          title: "Something went wrong!",
+          description: error,
+          // description: "Invalid post ID.",
+        })
         setLoading(false);
         return;
       }
@@ -65,6 +74,11 @@ const CommentForm = forwardRef(
         if (response.errors) {
           console.error("GraphQL Errors:", response.errors);
           setError("Failed to create comment. Please try again!");
+          toast({
+            variant: "destructive",
+            title: "Something went wrong!",
+            description: "Failed to create comment. Please try again!",
+          })
         } else if (
           response.data &&
           response.data.createComment &&
@@ -72,6 +86,11 @@ const CommentForm = forwardRef(
         ) {
           setComment("");
           setMessage("Submission Successful!");
+          toast({
+            variant: "success",
+            title: "Congrats!",
+            description: "Submission Successful!",
+          })
           setError(null);
           if (onCommentAdded) {
             onCommentAdded();
@@ -82,10 +101,20 @@ const CommentForm = forwardRef(
         } else {
           console.error("Failed to create comment:", response);
           setError("Failed to create comment. Please try again!");
+          toast({
+            variant: "destructive",
+            title: "Something went wrong!",
+            description: "Failed to create comment. Please try again!",
+          })
         }
       } catch (error) {
         console.error("Error creating comment:", error);
         setError("Error creating comment. Please try again!");
+        toast({
+          variant: "destructive",
+          title: "Something went wrong!",
+          description: "Error creating comment. Please try again!",
+        })
       } finally {
         setLoading(false);
       }
@@ -96,8 +125,6 @@ const CommentForm = forwardRef(
         onSubmit={handleSubmit}
         className="flex flex-col mt-8 w-full h-auto"
       >
-        {/* {message && <p className="text-green-500">{message}</p>}
-        {error && <p className="text-red-500">{error}</p>} */}
         <div className="relative w-full">
           <textarea
             ref={textareaRef}
