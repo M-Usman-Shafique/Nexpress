@@ -15,6 +15,7 @@
     "@fortawesome/react-fontawesome": "^0.2.2",
     "@headlessui/react": "^2.1.2",
     "@heroicons/react": "^2.1.5",
+    "@nextui-org/react": "^2.4.6",
     "@radix-ui/react-toast": "^1.2.1",
     "@wpengine/atlas-next": "^1.1.0",
     "class-variance-authority": "^0.7.0",
@@ -27,7 +28,7 @@
     "mini-svg-data-uri": "^1.4.4",
     "next": "14.1.2",
     "next-auth": "^4.24.7",
-    "react": "18.2.0",
+    "react": "^18.2.0",
     "react-dom": "18.2.0",
     "tailwind-merge": "^2.4.0"
   },

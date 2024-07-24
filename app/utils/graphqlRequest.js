@@ -32,6 +32,17 @@ export async function getPosts() {
           title
           content
           uri
+          date
+          author {
+            node {
+              name
+            }
+          }
+          categories {
+            nodes {
+              name
+            }
+          }
           featuredImage {
             node {
               sourceUrl
@@ -47,7 +58,10 @@ export async function getPosts() {
   return await graphqlRequest(query);
 }
 
-export async function getPostWithCommentsAndAllPosts(uri, commentsAfter = null) {
+export async function getPostWithCommentsAndAllPosts(
+  uri,
+  commentsAfter = null
+) {
   const query = `
     query GetPostByUri($uri: ID!, $commentsFirst: Int, $commentsAfter: String) {
       post(id: $uri, idType: URI) {
@@ -55,6 +69,17 @@ export async function getPostWithCommentsAndAllPosts(uri, commentsAfter = null) 
         title
         content
         uri
+        date
+        author {
+          node {
+            name
+          }
+        }
+        categories {
+          nodes {
+            name
+          }
+        }
         featuredImage {
           node {
             sourceUrl
@@ -88,6 +113,17 @@ export async function getPostWithCommentsAndAllPosts(uri, commentsAfter = null) 
         nodes {
           title
           uri
+          date
+          author {
+            node {
+              name
+            }
+          }
+          categories {
+            nodes {
+              name
+            }
+          }
           featuredImage {
             node {
               sourceUrl

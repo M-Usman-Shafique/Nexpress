@@ -14,6 +14,11 @@
     margin: 0;
     padding: 0;
   }
+
+  .posts-card {
+    transform: scale(90%); 
+    transform-origin: top;
+  }
   
   
   /* Spinner */

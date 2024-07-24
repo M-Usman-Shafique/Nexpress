@@ -8,7 +8,16 @@ import Loading from "@/app/components/Loading";
 import Link from "next/link";
 import { FontAwesomeIcon } from "@fortawesome/react-fontawesome";
 import { faComment, faThumbsUp } from "@fortawesome/free-solid-svg-icons";
-import { getLikeState, getLikeCount, getCommentCount, setCommentCount, incrementCommentCount, decrementCommentCount } from "@/services/commentsService";
+import { format } from "date-fns";
+
+import {
+  getLikeState,
+  getLikeCount,
+  getCommentCount,
+  setCommentCount,
+  incrementCommentCount,
+  decrementCommentCount,
+} from "@/services/commentsService";
 import { FIREBASE_URL } from "@/services/commentsService";
 
 export default function Post({ params }) {
@@ -25,7 +34,9 @@ export default function Post({ params }) {
   useEffect(() => {
     const fetchPostAndComments = async () => {
       try {
-        const { post, allPosts } = await getPostWithCommentsAndAllPosts(postUri);
+        const { post, allPosts } = await getPostWithCommentsAndAllPosts(
+          postUri
+        );
         setPost(post);
         setComments(post.comments.nodes);
         setAllPosts(allPosts.filter((p) => p.uri !== post.uri));
@@ -87,7 +98,9 @@ export default function Post({ params }) {
 
   const handleCommentAdded = async () => {
     try {
-      const { post: updatedPost } = await getPostWithCommentsAndAllPosts(postUri);
+      const { post: updatedPost } = await getPostWithCommentsAndAllPosts(
+        postUri
+      );
       setComments(updatedPost.comments.nodes);
       await incrementCommentCount(post.id);
       const updatedCommentCount = await getCommentCount(post.id);
@@ -126,7 +139,12 @@ export default function Post({ params }) {
               className="w-full h-auto object-cover"
             />
           )}
-          <h1 className="text-2xl font-bold my-3">{post.title}</h1>
+          <h1 className="text-3xl font-bold mt-4">{post.title}</h1>
+          <div className="mt-2 mb-7 text-gray-400 text-base">
+            {format(new Date(post.date), "MMM d, yyyy")} — by{" "}
+            {post.author.node.name} in{" "}
+            {post.categories.nodes.map((category) => category.name).join(", ")}
+          </div>
           <div dangerouslySetInnerHTML={{ __html: post.content }} />
         </div>
         <div className="relative flex justify-between items-center">

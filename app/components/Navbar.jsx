@@ -52,9 +52,9 @@ export default function Navbar() {
   }, []);
 
   return (
-    <nav className="flex justify-between items-center bg-[#010409] h-15 py-3 px-8">
+    <nav className="flex justify-between items-center bg-[#010409] h-15 pt-4 pb-3 px-8">
       <Link href="/" className="no-underline">
-        <div className="flex justify-center items-center gap-1.5">
+        <div className="flex justify-center items-center gap-1">
           <Image
             src={Logo}
             alt="nexpress logo"
@@ -62,7 +62,7 @@ export default function Navbar() {
             height={75}
             // placeholder="blur"
             quality={100}
-            className="h-10 w-auto"
+            className="h-9 w-auto"
           />
           <h3 className="inline font-bold text-2xl">
             <span className="text-cyan-700">Nex</span>
