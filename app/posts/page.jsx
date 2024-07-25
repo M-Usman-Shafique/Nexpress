@@ -46,13 +46,13 @@ export default function Posts() {
     localStorage.setItem("postsViewPreference", view);
   };
 
-  // if (!posts.length) {
-  //   return (
-  //     <div className="flex justify-center items-center h-screen">
-  //       <div>No posts available!</div>
-  //     </div>
-  //   );
-  // }
+  if (!posts) {
+    return (
+      <div className="flex justify-center items-center h-screen">
+        <div>No posts available!</div>
+      </div>
+    );
+  }
 
   return (
     <Suspense fallback={<Loading />}>
@@ -134,7 +134,7 @@ function PostsContent({ posts, isGrid, handleViewChange }) {
             {posts.map((post) => (
               <div
                 key={post.uri}
-                className="card border border-[#30363d] rounded-md pb-2 overflow-hidden shadow-md transition-transform duration-250 bg-gray-900 hover:scale-105"
+                className="card border border-[#30363d] rounded-md pb-2 overflow-hidden shadow-md transition-transform duration-250 bg-gray-900 hover:-translate-x-7"
               >
                 <Link
                   href={`post${post.uri}`}
