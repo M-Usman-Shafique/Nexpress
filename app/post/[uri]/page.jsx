@@ -4,7 +4,7 @@ import CommentForm from "@/app/components/CommentForm";
 import CommentList from "@/app/components/CommentList";
 import { useSession } from "next-auth/react";
 import { getPostWithCommentsAndAllPosts } from "@/app/utils/graphqlRequest";
-import Loading from "@/app/components/Loading";
+import Loading from "@/app/Loading/page";
 import Link from "next/link";
 import { FontAwesomeIcon } from "@fortawesome/react-fontawesome";
 import { faComment, faThumbsUp } from "@fortawesome/free-solid-svg-icons";
@@ -19,6 +19,7 @@ import {
   decrementCommentCount,
 } from "@/services/commentsService";
 import { FIREBASE_URL } from "@/services/commentsService";
+import PostSkeleton from "@/app/components/PostSkeleton";
 
 export default function Post({ params }) {
   const postUri = params.uri;
@@ -125,7 +126,7 @@ export default function Post({ params }) {
   };
 
   if (!post) {
-    return <Loading />;
+    return <PostSkeleton />;
   }
 
   return (

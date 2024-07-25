@@ -1,24 +1,31 @@
-// components/PostsContent.tsx
+// app/posts/PostsContent.jsx
 "use client";
-import { useState, useEffect } from 'react';
-import { getPosts } from '@/app/utils/graphqlRequest';
+import { useState, useEffect } from "react";
+import { getPosts } from "@/app/utils/graphqlRequest";
 import { getLikeCount, getCommentCount } from "@/services/commentsService";
 import { FontAwesomeIcon } from "@fortawesome/react-fontawesome";
-import { faColumns, faComment, faList, faThumbsUp } from "@fortawesome/free-solid-svg-icons";
+import {
+  faColumns,
+  faComment,
+  faList,
+  faThumbsUp,
+} from "@fortawesome/free-solid-svg-icons";
 import { format } from "date-fns";
-import Loading from '@/app/components/Loading';
-import Link from 'next/link';
+import Link from "next/link";
+import Loading from "../loading/page";
 
 async function fetchDynamicPosts() {
   const { data } = await getPosts();
   const posts = data.posts.nodes;
 
   // Fetch like and comment counts for each post
-  const postsWithCounts = await Promise.all(posts.map(async (post) => {
-    const likeCount = await getLikeCount(post.id);
-    const commentCount = await getCommentCount(post.id);
-    return { ...post, likeCount, commentCount };
-  }));
+  const postsWithCounts = await Promise.all(
+    posts.map(async (post) => {
+      const likeCount = await getLikeCount(post.id);
+      const commentCount = await getCommentCount(post.id);
+      return { ...post, likeCount, commentCount };
+    })
+  );
 
   return postsWithCounts;
 }
@@ -37,11 +44,7 @@ export default function PostsContent({ posts: initialPosts }) {
   }, []);
 
   if (!posts) {
-    return (
-      <div className="flex justify-center items-center h-screen">
-        <Loading />
-      </div>
-    );
+    return <Loading />;
   }
 
   return (
@@ -49,12 +52,16 @@ export default function PostsContent({ posts: initialPosts }) {
       <div className="flex justify-center mb-4">
         <FontAwesomeIcon
           icon={faList}
-          className={`mr-2 cursor-pointer ${!isGrid ? "text-gray-300" : "text-gray-500"}`}
+          className={`mr-2 cursor-pointer ${
+            !isGrid ? "text-gray-300" : "text-gray-500"
+          }`}
           onClick={() => setIsGrid(false)}
         />
         <FontAwesomeIcon
           icon={faColumns}
-          className={`ml-2 cursor-pointer ${isGrid ? "text-gray-300" : "text-gray-500"}`}
+          className={`ml-2 cursor-pointer ${
+            isGrid ? "text-gray-300" : "text-gray-500"
+          }`}
           onClick={() => setIsGrid(true)}
         />
       </div>
