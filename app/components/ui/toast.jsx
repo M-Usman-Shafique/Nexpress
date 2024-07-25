@@ -1,3 +1,4 @@
+// app/components/ui/toast.js
 "use client";
 import * as React from "react"
 import * as ToastPrimitives from "@radix-ui/react-toast"
@@ -27,7 +28,7 @@ const toastVariants = cva(
         default: "border bg-background text-foreground",
         destructive: "border-none bg-red-800 text-white",
           // "destructive group border-destructive bg-destructive text-destructive-foreground",
-        success: "bg-black border-stone-700",
+        success: "bg-black border-stone-700 text-green-400",
       },
     },
     defaultVariants: {

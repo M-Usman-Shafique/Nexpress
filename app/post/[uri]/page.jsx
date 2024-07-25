@@ -4,11 +4,11 @@ import CommentForm from "@/app/components/CommentForm";
 import CommentList from "@/app/components/CommentList";
 import { useSession } from "next-auth/react";
 import { getPostWithCommentsAndAllPosts } from "@/app/utils/graphqlRequest";
-import Loading from "@/app/Loading/page";
 import Link from "next/link";
 import { FontAwesomeIcon } from "@fortawesome/react-fontawesome";
 import { faComment, faThumbsUp } from "@fortawesome/free-solid-svg-icons";
 import { format } from "date-fns";
+import { useToast } from "@/app/components/ui/use-toast"
 
 import {
   getLikeState,
@@ -31,6 +31,7 @@ export default function Post({ params }) {
   const commentFormRef = useRef(null);
   const [likeCount, setLikeCount] = useState(0);
   const [commentCount, setCommentCountState] = useState(0);
+  const { toast } = useToast()
 
   useEffect(() => {
     const fetchPostAndComments = async () => {
@@ -68,9 +69,15 @@ export default function Post({ params }) {
   const handleLike = async () => {
     if (!session) {
       window.scrollTo({ top: 0, behavior: "smooth" });
+      toast({
+        variant: "destructive",
+        title: "Oops!",
+        description: "Sign in first to like a post.",
+      });
     } else {
       const newLikedState = !liked;
       setLiked(newLikedState);
+
 
       const url = `${FIREBASE_URL}/likedPosts/${session.user.id}/${post.id}.json`;
       const postLikesUrl = `${FIREBASE_URL}/postLikes/${post.id}/${session.user.id}.json`;
@@ -85,6 +92,12 @@ export default function Post({ params }) {
           body: JSON.stringify(true),
         });
         setLikeCount(likeCount + 1);
+
+        toast({
+          variant: "success",
+          title: "Like:",
+          description: "You just liked a post.",
+        });
       } else {
         await fetch(url, {
           method: "DELETE",
@@ -93,6 +106,13 @@ export default function Post({ params }) {
           method: "DELETE",
         });
         setLikeCount(likeCount - 1);
+
+        toast({
+          variant: "success",
+          title: "Unlike:",
+          description: "You just unliked a post.",
+        });
+  
       }
     }
   };
@@ -120,6 +140,11 @@ export default function Post({ params }) {
   const handleComment = () => {
     if (!session) {
       window.scrollTo({ top: 0, behavior: "smooth" });
+      toast({
+        variant: "destructive",
+        title: "Oops!",
+        description: "Sign in first to comment on a post.",
+      });
     } else {
       commentFormRef.current.focusTextarea();
     }
@@ -132,13 +157,16 @@ export default function Post({ params }) {
   return (
     <main>
       <div className="max-w-[70%] mx-auto p-5">
-        <div className="border border-[#30363d] rounded-lg overflow-hidden shadow-md p-5 mb-5 bg-slate-950">
-          {post.featuredImage && post.featuredImage.node && (
-            <img
-              src={post.featuredImage.node.sourceUrl}
-              alt={post.featuredImage.node.altText}
-              className="w-full h-auto object-cover"
-            />
+        <div className="border border-[#30363d] rounded-b-none rounded-lg overflow-hidden shadow-md p-5 bg-slate-950">
+        {post.featuredImage && post.featuredImage.node && (
+            <div className="relative aspect-w-16 aspect-h-9">
+              <img
+                src={post.featuredImage.node.sourceUrl}
+                alt={post.featuredImage.node.altText}
+                loading="lazy"
+                className="object-cover w-full h-full"
+              />
+            </div>
           )}
           <h1 className="text-3xl font-bold mt-4">{post.title}</h1>
           <div className="mt-2 mb-7 text-gray-400 text-base">
@@ -147,39 +175,34 @@ export default function Post({ params }) {
             {post.categories.nodes.map((category) => category.name).join(", ")}
           </div>
           <div dangerouslySetInnerHTML={{ __html: post.content }} />
-        </div>
-        <div className="relative flex justify-between items-center">
-          <div className="post-info absolute bottom-7 right-4 text-white px-3 py-1 rounded-md flex items-center space-x-4">
+          <div className="flex gap-3 justify-end">
             <div className="flex items-center text-gray-500">
-              <FontAwesomeIcon icon={faThumbsUp} className="mr-2" />
+              <FontAwesomeIcon icon={faThumbsUp} className="mr-1" />
               <span>{likeCount}</span>
             </div>
             <div className="flex items-center text-gray-500">
-              <FontAwesomeIcon icon={faComment} className="mr-2" />
+              <FontAwesomeIcon icon={faComment} className="mr-1" />
               <span>{commentCount}</span>
             </div>
           </div>
         </div>
-        <div className="flex flex-col sm:flex-row justify-between">
+        <div className="flex flex-col sm:flex-row">
           <button
             onClick={handleLike}
-            className={`btn-cmnt sm:px-4 sm:py-3 rounded-full text-base sm:text-lg font-semibold bg-gray-900 ${
-              liked ? "text-blue-500" : "text-white"
-            }`}
+            className="btn-like rounded-bl-lg sm:px-4 sm:py-3 text-2xl font-semibold bg-slate-950 flex-1 hover:bg-slate-900"
           >
-            {liked ? "Liked" : "Like"}{" "}
             <FontAwesomeIcon
               icon={faThumbsUp}
               className={`${
-                liked ? "text-blue-500" : "text-white"
-              } hover:text-blue-500`}
+                liked ? "text-blue-500" : "text-gray-400"
+              }`}
             />
           </button>
           <button
             onClick={handleComment}
-            className="btn-cmnt sm:px-4 sm:py-3 rounded-full text-white text-base sm:text-lg font-semibold bg-gray-900 mt-2 sm:mt-0"
+            className="btn-cmnt rounded-br-lg flex-1 sm:px-4 sm:py-3 text-white text-2xl font-semibold bg-slate-950 hover:bg-slate-900 mt-2 sm:mt-0"
           >
-            Comment <FontAwesomeIcon icon={faComment} />
+            <FontAwesomeIcon icon={faComment} className="text-gray-400"/>
           </button>
         </div>
         {session && (

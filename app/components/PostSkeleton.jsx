@@ -8,9 +8,6 @@ const PostSkeleton = () => {
         <div className="h-4 bg-gray-700 animate-pulse mb-4"></div>
         <div className="h-4 bg-gray-700 animate-pulse mb-4"></div>
         <div className="h-4 bg-gray-700 animate-pulse mb-4"></div>
-        <div className="h-4 bg-gray-700 animate-pulse mb-4"></div>
-        <div className="h-4 bg-gray-700 animate-pulse mb-4"></div>
-        <div className="h-4 bg-gray-700 animate-pulse mb-4"></div>
       </div>
       <div className="relative flex justify-between items-center">
         <div className="post-info absolute bottom-7 right-4 text-white px-3 py-1 rounded-md flex items-center space-x-4">

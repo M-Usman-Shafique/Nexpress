@@ -1,8 +1,9 @@
+// app/components/ui/use-toast.js
 "use client";
 import * as React from "react"
 
-const TOAST_LIMIT = 15
-const TOAST_REMOVE_DELAY = 3000
+const TOAST_LIMIT = 10
+const TOAST_REMOVE_DELAY = 2000
 
 const actionTypes = {
   ADD_TOAST: "ADD_TOAST",
@@ -20,21 +21,38 @@ function genId() {
 
 const toastTimeouts = new Map()
 
+// const addToRemoveQueue = (toastId) => {
+//   if (toastTimeouts.has(toastId)) {
+//     return
+//   }
+
+//   const timeout = setTimeout(() => {
+//     toastTimeouts.delete(toastId)
+//     dispatch({
+//       type: "REMOVE_TOAST",
+//       toastId: toastId,
+//     })
+//   }, TOAST_REMOVE_DELAY)
+
+//   toastTimeouts.set(toastId, timeout)
+// }
+
 const addToRemoveQueue = (toastId) => {
   if (toastTimeouts.has(toastId)) {
-    return
+    // Clear existing timeout if it exists
+    clearTimeout(toastTimeouts.get(toastId));
   }
 
   const timeout = setTimeout(() => {
-    toastTimeouts.delete(toastId)
+    toastTimeouts.delete(toastId);
     dispatch({
       type: "REMOVE_TOAST",
       toastId: toastId,
-    })
-  }, TOAST_REMOVE_DELAY)
+    });
+  }, TOAST_REMOVE_DELAY);
 
-  toastTimeouts.set(toastId, timeout)
-}
+  toastTimeouts.set(toastId, timeout);
+};
 
 export const reducer = (state, action) => {
   switch (action.type) {
