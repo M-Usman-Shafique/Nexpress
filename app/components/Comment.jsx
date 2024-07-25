@@ -5,6 +5,7 @@ import { formatDistanceToNow } from "date-fns";
 import { adjustDate } from "@/app/utils/adjustDate";
 import CommentForm from "./CommentForm";
 import ConfirmDialog from "@/app/components/ui/ConfirmDialog";
+import { useToast } from "@/app/components/ui/use-toast"
 
 function Comment({ comment, postId, onDelete, onCommentAdded, children }) {
   const { name, avatar } = comment.author.node;
@@ -15,6 +16,7 @@ function Comment({ comment, postId, onDelete, onCommentAdded, children }) {
   const { data: session } = useSession();
   const isOwner = session && session.user.name === name;
   const [isDialogOpen, setIsDialogOpen] = useState(false);
+  const { toast } = useToast()
 
   useEffect(() => {
     if (showReplyForm && commentFormRef.current) {
@@ -37,7 +39,10 @@ function Comment({ comment, postId, onDelete, onCommentAdded, children }) {
   const handleDeleteConfirm = () => {
     onDelete(comment.id, isOwner);
 
-    // toast.success(isOwner ? 'Comment deleted successfully' : 'Comment hidden successfully');
+    toast({
+      variant: "success",
+      description: (isOwner ? "Comment deleted Successfully!" : "Comment hidden successfully") ,
+    })
 
     setIsDialogOpen(false)
   };
