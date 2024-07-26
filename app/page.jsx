@@ -5,7 +5,6 @@ import { FontAwesomeIcon } from "@fortawesome/react-fontawesome";
 import Link from "next/link";
 import { faArrowRight } from "@fortawesome/free-solid-svg-icons";
 
-
 export default function page() {
   const { data: session } = useSession();
 
@@ -41,6 +40,7 @@ export default function page() {
           </button>
         </>
       )}
+      <Link href="/land">Land</Link>
     </main>
   );
 }

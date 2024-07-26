@@ -1,4 +1,5 @@
 // app/components/CommentList.jsx
+"use client"
 import { useState, useEffect } from "react";
 import Comment from "./Comment";
 import { useSession } from "next-auth/react";

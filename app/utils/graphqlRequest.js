@@ -58,12 +58,108 @@ export async function getPosts() {
   return await graphqlRequest(query);
 }
 
-export async function getPostWithCommentsAndAllPosts(
-  uri,
-  commentsAfter = null
-) {
+// export async function getPostWithCommentsAndAllPosts(
+//   uri,
+//   commentsAfter = null
+// ) {
+//   const query = `
+//     query GetPostByUri($uri: ID!, $commentsFirst: Int, $commentsAfter: String) {
+//       post(id: $uri, idType: URI) {
+//         id
+//         title
+//         content
+//         uri
+//         date
+//         author {
+//           node {
+//             name
+//           }
+//         }
+//         categories {
+//           nodes {
+//             name
+//           }
+//         }
+//         featuredImage {
+//           node {
+//             sourceUrl
+//             altText
+//           }
+//         }
+//         comments(first: $commentsFirst, after: $commentsAfter) {
+//           nodes {
+//             id
+//             content
+//             date
+//             parentId
+//             author {
+//               node {
+//                 id
+//                 name
+//                 email
+//                 avatar {
+//                   url
+//                 }
+//               }
+//             }
+//           }
+//           pageInfo {
+//             endCursor
+//             hasNextPage
+//           }
+//         }
+//       }
+//       posts {
+//         nodes {
+//           title
+//           uri
+//           date
+//           author {
+//             node {
+//               name
+//             }
+//           }
+//           categories {
+//             nodes {
+//               name
+//             }
+//           }
+//           featuredImage {
+//             node {
+//               sourceUrl
+//               altText
+//             }
+//           }
+//         }
+//       }
+//     }
+//   `;
+
+//   const variables = { uri, commentsFirst: 10, commentsAfter };
+
+//   const res = await fetch(process.env.NEXT_PUBLIC_GRAPHQL_ENDPOINT, {
+//     method: "POST",
+//     headers: {
+//       "Content-Type": "application/json",
+//     },
+//     body: JSON.stringify({ query, variables }),
+//   });
+
+//   const responseBody = await res.json();
+
+//   if (responseBody && responseBody.data) {
+//     return {
+//       post: responseBody.data.post,
+//       allPosts: responseBody.data.posts.nodes,
+//     };
+//   } else {
+//     throw new Error("Failed to fetch the post");
+//   }
+// }
+
+export async function getPostWithCommentsAndAllPosts(uri, options = {}) {
   const query = `
-    query GetPostByUri($uri: ID!, $commentsFirst: Int, $commentsAfter: String) {
+    query GetPostByUri($uri: ID!, $commentsFirst: Int) {
       post(id: $uri, idType: URI) {
         id
         title
@@ -86,7 +182,7 @@ export async function getPostWithCommentsAndAllPosts(
             altText
           }
         }
-        comments(first: $commentsFirst, after: $commentsAfter) {
+        comments(first: $commentsFirst) {
           nodes {
             id
             content
@@ -102,10 +198,6 @@ export async function getPostWithCommentsAndAllPosts(
                 }
               }
             }
-          }
-          pageInfo {
-            endCursor
-            hasNextPage
           }
         }
       }
@@ -135,7 +227,7 @@ export async function getPostWithCommentsAndAllPosts(
     }
   `;
 
-  const variables = { uri, commentsFirst: 10, commentsAfter };
+  const variables = { uri, commentsFirst: 1000 };
 
   const res = await fetch(process.env.NEXT_PUBLIC_GRAPHQL_ENDPOINT, {
     method: "POST",
@@ -143,6 +235,7 @@ export async function getPostWithCommentsAndAllPosts(
       "Content-Type": "application/json",
     },
     body: JSON.stringify({ query, variables }),
+    ...options,
   });
 
   const responseBody = await res.json();

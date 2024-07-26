@@ -1,4 +1,4 @@
-// app/posts/page.tsx
+// app/posts/page.jsx (SSR)
 import { getPosts } from '@/app/utils/graphqlRequest';
 import { getLikeCount, getCommentCount } from "@/services/commentsService";
 import PostsContent from '@/app/posts/PostsContent';

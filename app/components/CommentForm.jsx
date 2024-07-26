@@ -1,4 +1,5 @@
 // app/components/CommentForm.js
+"use client"
 import {
   useState,
   useEffect,
