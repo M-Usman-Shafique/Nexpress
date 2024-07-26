@@ -4,23 +4,18 @@ import { useState, useEffect } from "react";
 import { getPosts } from "@/app/utils/graphqlRequest";
 import { getLikeCount, getCommentCount } from "@/services/commentsService";
 import { FontAwesomeIcon } from "@fortawesome/react-fontawesome";
-import {
-  faColumns,
-  faComment,
-  faList,
-  faThumbsUp,
-} from "@fortawesome/free-solid-svg-icons";
+import { faColumns, faComment, faList, faThumbsUp } from "@fortawesome/free-solid-svg-icons";
 import { format } from "date-fns";
 import Link from "next/link";
-import Loading from "../loading/page";
+import Loading from "@/app/components/Loading";
 
 async function fetchDynamicPosts() {
-  const { data } = await getPosts();
-  const posts = data.posts.nodes;
+  const { posts } = await getPosts();
+  const postNodes = posts.nodes;
 
   // Fetch like and comment counts for each post
   const postsWithCounts = await Promise.all(
-    posts.map(async (post) => {
+    postNodes.map(async (post) => {
       const likeCount = await getLikeCount(post.id);
       const commentCount = await getCommentCount(post.id);
       return { ...post, likeCount, commentCount };
@@ -52,16 +47,12 @@ export default function PostsContent({ posts: initialPosts }) {
       <div className="flex justify-center mb-4">
         <FontAwesomeIcon
           icon={faList}
-          className={`mr-2 cursor-pointer ${
-            !isGrid ? "text-gray-300" : "text-gray-500"
-          }`}
+          className={`mr-2 cursor-pointer ${!isGrid ? "text-gray-300" : "text-gray-500"}`}
           onClick={() => setIsGrid(false)}
         />
         <FontAwesomeIcon
           icon={faColumns}
-          className={`ml-2 cursor-pointer ${
-            isGrid ? "text-gray-300" : "text-gray-500"
-          }`}
+          className={`ml-2 cursor-pointer ${isGrid ? "text-gray-300" : "text-gray-500"}`}
           onClick={() => setIsGrid(true)}
         />
       </div>
@@ -73,10 +64,7 @@ export default function PostsContent({ posts: initialPosts }) {
                 key={post.uri}
                 className="border border-[#30363d] rounded-md overflow-hidden shadow-md transition-transform duration-300 bg-gray-900 hover:scale-105"
               >
-                <Link
-                  href={`post${post.uri}`}
-                  className="no-underline text-[#E6EDF3]"
-                >
+                <Link href={`/post/${post.uri}`} className="no-underline text-[#E6EDF3]">
                   <div className="post-image">
                     {post.featuredImage && post.featuredImage.node && (
                       <img
@@ -92,15 +80,11 @@ export default function PostsContent({ posts: initialPosts }) {
                   <div className="px-4 pb-3 pt-1 text-gray-400 text-base">
                     {format(new Date(post.date), "MMM d, yyyy")} — by{" "}
                     {post.author.node.name} in{" "}
-                    {post.categories.nodes
-                      .map((category) => category.name)
-                      .join(", ")}
+                    {post.categories.nodes.map((category) => category.name).join(", ")}
                   </div>
                   <div
                     className="px-4 text-base"
-                    dangerouslySetInnerHTML={{
-                      __html: post.content.slice(0, 200) + "...",
-                    }}
+                    dangerouslySetInnerHTML={{ __html: post.content.slice(0, 200) + "..." }}
                   />
                   <div className="flex justify-end gap-2 items-center text-gray-500 px-4 py-2">
                     <div className="flex items-center">
@@ -125,10 +109,7 @@ export default function PostsContent({ posts: initialPosts }) {
                 key={post.uri}
                 className="card border border-[#30363d] rounded-md pb-2 overflow-hidden shadow-md transition-transform duration-250 bg-gray-900 hover:-translate-x-7"
               >
-                <Link
-                  href={`post${post.uri}`}
-                  className="no-underline text-[#E6EDF3]"
-                >
+                <Link href={`/post/${post.uri}`} className="no-underline text-[#E6EDF3]">
                   <div className="flex flex-col md:flex-row">
                     <div className="md:w-1/5 flex">
                       {post.featuredImage && post.featuredImage.node && (
@@ -146,15 +127,11 @@ export default function PostsContent({ posts: initialPosts }) {
                       <div className="px-4 text-gray-400">
                         {format(new Date(post.date), "MMM d, yyyy")} — by{" "}
                         {post.author.node.name} in{" "}
-                        {post.categories.nodes
-                          .map((category) => category.name)
-                          .join(", ")}
+                        {post.categories.nodes.map((category) => category.name).join(", ")}
                       </div>
                       <div
                         className="px-4 pt-3 flex-grow"
-                        dangerouslySetInnerHTML={{
-                          __html: post.content.slice(0, 200) + "...",
-                        }}
+                        dangerouslySetInnerHTML={{ __html: post.content.slice(0, 200) + "..." }}
                       />
                       <div className="flex justify-start gap-3 items-center text-gray-500 px-4 py-2">
                         <div className="flex items-center">

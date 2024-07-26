@@ -1,14 +1,14 @@
-// app/posts/page.jsx (SSR)
+// app/posts/page.jsx (ISR)
 import { getPosts } from '@/app/utils/graphqlRequest';
 import { getLikeCount, getCommentCount } from "@/services/commentsService";
 import PostsContent from '@/app/posts/PostsContent';
 
 async function fetchInitialPosts() {
-  const { data } = await getPosts();
-  const posts = data.posts.nodes;
+  const { posts } = await getPosts();
+  const postNodes = posts.nodes;
 
   // Fetch like and comment counts for each post
-  const postsWithCounts = await Promise.all(posts.map(async (post) => {
+  const postsWithCounts = await Promise.all(postNodes.map(async (post) => {
     const likeCount = await getLikeCount(post.id);
     const commentCount = await getCommentCount(post.id);
     return { ...post, likeCount, commentCount };

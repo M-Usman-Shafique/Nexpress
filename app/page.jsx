@@ -4,6 +4,7 @@ import { useSession, signIn } from "next-auth/react";
 import { FontAwesomeIcon } from "@fortawesome/react-fontawesome";
 import Link from "next/link";
 import { faArrowRight } from "@fortawesome/free-solid-svg-icons";
+import { IconCloudDemo } from "./components/ui/IconCloudDemo";
 
 export default function page() {
   const { data: session } = useSession();
@@ -13,6 +14,7 @@ export default function page() {
   };
 
   return (
+    <div className="flex flex-col justify-center items-center">
     <main className="flex flex-col justify-center items-center gap-20 h-[70vh]">
       {session ? (
         <>
@@ -40,7 +42,8 @@ export default function page() {
           </button>
         </>
       )}
-      <Link href="/land">Land</Link>
     </main>
+    <IconCloudDemo />
+</div>
   );
 }

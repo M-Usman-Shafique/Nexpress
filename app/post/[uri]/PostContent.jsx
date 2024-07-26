@@ -14,20 +14,20 @@ import {
   getLikeState,
   getLikeCount,
   getCommentCount,
-  incrementCommentCount,
-  decrementCommentCount,
 } from "@/services/commentsService";
 import { FIREBASE_URL } from "@/services/commentsService";
 import Link from "next/link";
+import Loading from "@/app/components/Loading";
 
 export default function PostContent({ post, allPosts, postUri }) {
   const [comments, setComments] = useState(post.comments.nodes);
-  const { data: session } = useSession();
+  const { data: session, status } = useSession(); // Include status
   const [liked, setLiked] = useState(false);
   const commentFormRef = useRef(null);
   const [likeCount, setLikeCount] = useState(0);
   const [commentCount, setCommentCountState] = useState(comments.length);
   const { toast } = useToast();
+  const [loading, setLoading] = useState(true); // Loading state
 
   useEffect(() => {
     const fetchLikeData = async () => {
@@ -41,6 +41,7 @@ export default function PostContent({ post, allPosts, postUri }) {
     };
 
     fetchLikeData();
+    setLoading(false); // Set loading to false after data is fetched
   }, [session, post.id]);
 
   const handleLike = async () => {
@@ -96,7 +97,8 @@ export default function PostContent({ post, allPosts, postUri }) {
     try {
       const { post: updatedPost } = await getPostWithCommentsAndAllPosts(postUri, { next: { revalidate: 60 } });
       setComments(updatedPost.comments.nodes);
-      await incrementCommentCount(post.id);
+      
+      // Fetch the updated comment count
       const updatedCommentCount = await getCommentCount(post.id);
       setCommentCountState(updatedCommentCount);
     } catch (error) {
@@ -105,9 +107,16 @@ export default function PostContent({ post, allPosts, postUri }) {
   };
 
   const handleCommentDeleted = async () => {
-    await decrementCommentCount(post.id);
-    const updatedCommentCount = await getCommentCount(post.id);
-    setCommentCountState(updatedCommentCount);
+    try {
+      const { post: updatedPost } = await getPostWithCommentsAndAllPosts(postUri, { next: { revalidate: 60 } });
+      setComments(updatedPost.comments.nodes);
+      
+      // Fetch the updated comment count
+      const updatedCommentCount = await getCommentCount(post.id);
+      setCommentCountState(updatedCommentCount);
+    } catch (error) {
+      console.error("Error deleting comment:", error);
+    }
   };
 
   const handleComment = () => {
@@ -172,7 +181,11 @@ export default function PostContent({ post, allPosts, postUri }) {
             <FontAwesomeIcon icon={faComment} className="text-gray-400" />
           </button>
         </div>
-        {session && (
+        {status === "loading" ? (
+          <div className="text-center my-4">
+            <Loading />
+          </div>
+        ) : status === "authenticated" && (
           <CommentForm
             postUri={post.id}
             ref={commentFormRef}
