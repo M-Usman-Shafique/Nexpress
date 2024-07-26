@@ -18,7 +18,6 @@ import {
   decrementCommentCount,
 } from "@/services/commentsService";
 import { FIREBASE_URL } from "@/services/commentsService";
-import PostSkeleton from "@/app/components/PostSkeleton";
 import Link from "next/link";
 
 export default function PostContent({ post, allPosts, postUri }) {
