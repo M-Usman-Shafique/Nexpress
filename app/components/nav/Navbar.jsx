@@ -6,10 +6,10 @@ import {
   DropdownMenuContent,
   DropdownMenuSeparator,
   DropdownMenuItem,
-} from "@/components/ui/dropdown-menu";
-import { Button } from "@/components/ui/button";
-import { Avatar, AvatarFallback } from "@/components/ui/avatar";
-import { Sheet, SheetTrigger, SheetContent } from "@/components/ui/sheet";
+} from "@/app/components/nav/dropdown-menu";
+import { Button } from "@/app/components/nav/button";
+import { Avatar, AvatarFallback } from "@/app/components/nav/avatar";
+import { Sheet, SheetTrigger, SheetContent } from "@/app/components/nav/sheet";
 import { useSession, signOut, signIn } from "next-auth/react";
 import Logo from "@/app/components/nexlogo.png";
 import { FontAwesomeIcon } from "@fortawesome/react-fontawesome";
@@ -19,7 +19,6 @@ export default function Navbar() {
   const { data: session } = useSession();
 
   const handleSignOut = async () => {
-    setDropdownOpen(false);
     await signOut();
   };
 
@@ -38,7 +37,10 @@ export default function Navbar() {
           quality={100}
           className="h-8 w-auto"
         />
-        <span className="text-xl font-semibold">NexPress</span>
+        <h3 className="inline font-bold text-xl">
+          <span className="text-cyan-700">Nex</span>
+          <span className="text-slate-300">Press</span>
+        </h3>
       </Link>
       <nav className="hidden items-center gap-4 lg:flex">
         <Link
@@ -94,8 +96,12 @@ export default function Navbar() {
             </DropdownMenuContent>
           </DropdownMenu>
         ) : (
-          <Button onClick={handleSignIn} variant="outline">
-            Sign In
+          <Button
+            onClick={handleSignIn}
+            variant="outline"
+            className="btn-signin text-white glass-button px-4 py-2 rounded-full"
+          >
+            Sign in
           </Button>
         )}
       </nav>
@@ -148,10 +154,14 @@ export default function Navbar() {
                             src={session.user.image || "/placeholder-user.jpg"}
                             alt={session.user.name}
                           />
-                          <AvatarFallback>{session.user.name[0]}</AvatarFallback>
+                          <AvatarFallback>
+                            {session.user.name[0]}
+                          </AvatarFallback>
                         </Avatar>
                         <div className="grid gap-0.5 leading-none">
-                          <div className="font-semibold">{session.user.name}</div>
+                          <div className="font-semibold">
+                            {session.user.name}
+                          </div>
                           <div className="text-sm text-muted-foreground">
                             {session.user.email}
                           </div>

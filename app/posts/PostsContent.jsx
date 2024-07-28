@@ -12,7 +12,7 @@ async function fetchDynamicPosts() {
   const { posts } = await getPosts();
   const postNodes = posts.nodes;
 
-  // Fetch like and comment counts for each post
+  // Fetch like and comment counts for each post:
   const postsWithCounts = await Promise.all(
     postNodes.map(async (post) => {
       const likeCount = await getLikeCount(post.id);
@@ -29,7 +29,6 @@ export default function PostsContent({ posts: initialPosts }) {
   const [isGrid, setIsGrid] = useState(true);
 
   useEffect(() => {
-    // Retrieve the layout choice from localStorage
     const savedLayout = localStorage.getItem("layout");
     if (savedLayout) {
       setIsGrid(savedLayout === "grid");
@@ -45,7 +44,7 @@ export default function PostsContent({ posts: initialPosts }) {
 
   const handleLayoutChange = (layout) => {
     setIsGrid(layout === "grid");
-    localStorage.setItem("layout", layout); // Save the layout choice to localStorage
+    localStorage.setItem("layout", layout);
   };
 
   if (!posts) {
@@ -58,7 +57,7 @@ export default function PostsContent({ posts: initialPosts }) {
 
   return (
     <div>
-      <div className="flex justify-center mb-4">
+      <div className="list-view flex justify-center mb-4">
         <FontAwesomeIcon
           icon={faList}
           className={`mr-2 cursor-pointer ${!isGrid ? "text-gray-300" : "text-gray-500"}`}
@@ -116,7 +115,7 @@ export default function PostsContent({ posts: initialPosts }) {
           </div>
         </div>
       ) : (
-        <div className="container mx-auto sm:px-6 lg:pl-32 lg:pr-32">
+        <div className="list-view container mx-auto sm:px-6 lg:pl-32 lg:pr-32">
           <div className="grid gap-3 mt-5 grid-cols-1">
             {posts.map((post) => (
               <div

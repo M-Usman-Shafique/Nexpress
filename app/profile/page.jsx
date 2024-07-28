@@ -15,32 +15,16 @@ function Profile() {
     }
   }, [status, router]);
 
-  if (status === "loading") {
-    return <Loading />;
-  }
-
   if (!session || !session.user) {
     return (
-      <div className="h-full">
-        <div className="lds-spinner">
-          <div></div>
-          <div></div>
-          <div></div>
-          <div></div>
-          <div></div>
-          <div></div>
-          <div></div>
-          <div></div>
-          <div></div>
-          <div></div>
-          <div></div>
-        </div>
+      <div className="flex justify-center items-center">
+        <Loading />
       </div>
     );
   }
 
   return (
-    <div className="flex flex-col justify-center items-center mt-12">
+    <div className="flex flex-col justify-center items-center h-[50vh]">
       <>
         <div className="profile-avatar">
           <img

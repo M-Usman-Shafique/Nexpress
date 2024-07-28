@@ -8,7 +8,7 @@ import Link from "next/link";
 import { FontAwesomeIcon } from "@fortawesome/react-fontawesome";
 import { faComment, faThumbsUp } from "@fortawesome/free-solid-svg-icons";
 import { format } from "date-fns";
-import { useToast } from "@/app/components/ui/use-toast"
+import { useToast } from "@/app/components/ui/use-toast";
 
 import {
   getLikeState,
@@ -31,7 +31,7 @@ export default function Post({ params }) {
   const commentFormRef = useRef(null);
   const [likeCount, setLikeCount] = useState(0);
   const [commentCount, setCommentCountState] = useState(0);
-  const { toast } = useToast()
+  const { toast } = useToast();
 
   useEffect(() => {
     const fetchPostAndComments = async () => {
@@ -78,7 +78,6 @@ export default function Post({ params }) {
       const newLikedState = !liked;
       setLiked(newLikedState);
 
-
       const url = `${FIREBASE_URL}/likedPosts/${session.user.id}/${post.id}.json`;
       const postLikesUrl = `${FIREBASE_URL}/postLikes/${post.id}/${session.user.id}.json`;
 
@@ -112,7 +111,6 @@ export default function Post({ params }) {
           title: "Unlike:",
           description: "You just unliked a post.",
         });
-  
       }
     }
   };
@@ -156,9 +154,9 @@ export default function Post({ params }) {
 
   return (
     <main>
-      <div className="max-w-[70%] mx-auto p-5">
-        <div className="border border-[#30363d] rounded-b-none rounded-lg overflow-hidden shadow-md p-5 bg-slate-950">
-        {post.featuredImage && post.featuredImage.node && (
+      <div className="container max-w-[70%] mx-auto p-5">
+        <div className="post-container border border-[#30363d] rounded-b-none rounded-lg overflow-hidden shadow-md p-5 bg-gray-900">
+          {post.featuredImage && post.featuredImage.node && (
             <div className="relative aspect-w-16 aspect-h-9">
               <img
                 src={post.featuredImage.node.sourceUrl}
@@ -189,20 +187,18 @@ export default function Post({ params }) {
         <div className="flex flex-col sm:flex-row">
           <button
             onClick={handleLike}
-            className="btn-like rounded-bl-lg sm:px-4 sm:py-3 text-2xl font-semibold bg-slate-950 flex-1 hover:bg-slate-900"
+            className="btn-like flex-1 p-4 text-xl font-bold bg-gray-900 hover:bg-gray-800 rounded-bl-lg"
           >
             <FontAwesomeIcon
               icon={faThumbsUp}
-              className={`${
-                liked ? "text-blue-500" : "text-gray-400"
-              }`}
+              className={`${liked ? "text-blue-500" : "text-gray-400"}`}
             />
           </button>
           <button
             onClick={handleComment}
-            className="btn-cmnt rounded-br-lg flex-1 sm:px-4 sm:py-3 text-white text-2xl font-semibold bg-slate-950 hover:bg-slate-900 mt-2 sm:mt-0"
+            className="btn-cmnt flex-1 p-4 text-xl font-bold bg-gray-900 hover:bg-gray-800 rounded-br-lg"
           >
-            <FontAwesomeIcon icon={faComment} className="text-gray-400"/>
+            <FontAwesomeIcon icon={faComment} className="text-gray-400" />
           </button>
         </div>
         {session && (
@@ -219,7 +215,7 @@ export default function Post({ params }) {
           onCommentDeleted={handleCommentDeleted}
         />
       </div>
-      <div className="max-w-[70%] mx-auto p-5">
+      <div className="container mx-auto p-5 max-w-[70%]">
         <h2 className="text-2xl font-bold mb-5">Other Posts</h2>
         <div className="grid gap-5 mt-5 grid-cols-[repeat(auto-fit,minmax(250px,1fr))]">
           {allPosts.map((post) => (

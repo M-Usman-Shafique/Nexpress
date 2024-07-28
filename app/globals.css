@@ -179,6 +179,21 @@ body {
   border: 2px solid blue;
 }
 
+@media (max-width: 1024px) { /* Adjust the max-width as per your requirement */
+  .list-view { /* Add a class to identify the list view container */
+    display: none !important;
+  }
+}
+
+@media (max-width: 768px) {
+  .container {
+    max-width: 100%;
+  }
+  .post-container {
+    margin-bottom: 20px;
+  }
+}
+
 
 
 
