@@ -2,7 +2,7 @@
 "use client";
 import { SessionProvider } from "next-auth/react";
 import Navbar from "./components/Navbar";
-// import Footer from "./components/Footer";
+import Footer from "./components/Footer";
 import { Toaster } from "@/app/components/ui/toaster"
 
 export default function ClientLayout({ children }) {
@@ -11,7 +11,7 @@ export default function ClientLayout({ children }) {
       <Navbar />
       {children}
       <Toaster />
-      {/* <Footer /> */}
+      <Footer />
     </SessionProvider>
   );
 }

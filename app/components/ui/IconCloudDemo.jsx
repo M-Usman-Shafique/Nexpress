@@ -1,3 +1,4 @@
+// app/components/ui/IconCloudDemo.jsx
 import IconCloud from "@/app/components/ui/icon-cloud";
 
 const slugs = [
@@ -37,6 +38,7 @@ const slugs = [
   "postman",
   "bootstrap",
   "redux",
+  "nextdotjs",
 ];
 
 export function IconCloudDemo() {

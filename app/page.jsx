@@ -6,7 +6,7 @@ import Link from "next/link";
 import { faArrowRight } from "@fortawesome/free-solid-svg-icons";
 import { IconCloudDemo } from "./components/ui/IconCloudDemo";
 
-export default function page() {
+export default function Page() {
   const { data: session } = useSession();
 
   const handleSignIn = async () => {
@@ -14,36 +14,36 @@ export default function page() {
   };
 
   return (
-    <div className="flex flex-col justify-center items-center">
-    <main className="flex flex-col justify-center items-center gap-20 h-[70vh]">
-      {session ? (
-        <>
-          <h1 className="text-3xl font-extrabold text-[#E6EDF3] font-cursive">
-            Hi, {session.user.name}!
-          </h1>
-          <Link href="/posts">
-            <button className="glass-button px-6 py-3 rounded-lg text-white text-xl font-semibold transition duration-300 ease-in-out transform hover:scale-105 hover:bg-opacity-20">
-              Explore{" "}
-              <FontAwesomeIcon icon={faArrowRight} className="text-lg" />
+    <main className="flex flex-col max-w-full justify-center items-center min-h-screen p-4">
+      <div className="flex flex-col max-w-full px-4 justify-center items-center gap-10 md:gap-20 h-[70vh]">
+        {session ? (
+          <>
+            <h1 className="text-3xl sm:text-4xl md:text-5xl lg:text-6xl font-extrabold text-[#E6EDF3] font-cursive text-center">
+              Hi, {session.user.name}!
+            </h1>
+            <Link href="/posts">
+              <button className="glass-button px-4 py-2 rounded-lg text-white text-sm sm:text-base md:text-lg lg:text-xl font-semibold transition duration-300 ease-in-out transform hover:scale-105 hover:bg-opacity-20">
+                Explore{" "}
+                <FontAwesomeIcon icon={faArrowRight} className="text-sm" />
+              </button>
+            </Link>
+          </>
+        ) : (
+          <>
+            <p className="text-4xl sm:text-5xl md:text-6xl lg:text-7xl font-bold relative z-20 bg-clip-text text-transparent bg-gradient-to-b from-neutral-200 to-neutral-500 py-8 text-center">
+              NEXPRESS
+            </p>
+            <button
+              onClick={handleSignIn}
+              className="glass-button px-4 py-2 rounded-full text-white text-sm sm:text-base md:text-lg lg:text-xl font-semibold transition duration-300 ease-in-out transform hover:scale-105 hover:bg-opacity-20"
+            >
+              Get Started{" "}
+              <FontAwesomeIcon icon={faArrowRight} className="text-sm" />
             </button>
-          </Link>
-        </>
-      ) : (
-        <>
-          <p className="text-4xl sm:text-7xl font-bold relative z-20 bg-clip-text text-transparent bg-gradient-to-b from-neutral-200 to-neutral-500 py-8">
-            NEXPRESS
-          </p>
-          <button
-            onClick={handleSignIn}
-            className="glass-button px-6 py-3 rounded-full text-white text-xl font-semibold transition duration-300 ease-in-out transform hover:scale-105 hover:bg-opacity-20"
-          >
-            Get Started{" "}
-            <FontAwesomeIcon icon={faArrowRight} className="text-lg" />
-          </button>
-        </>
-      )}
+          </>
+        )}
+      </div>
+      <IconCloudDemo />
     </main>
-    <IconCloudDemo />
-</div>
   );
 }

@@ -1,6 +1,7 @@
+// layout.jsx
 import "./globals.css";
 import "@fortawesome/fontawesome-svg-core/styles.css";
-import { config } from "@fortawesome/fontawesome-svg-core";
+// import { config } from "@fortawesome/fontawesome-svg-core";
 import ClientLayout from "./clientLayout";
 
 export const metadata = {

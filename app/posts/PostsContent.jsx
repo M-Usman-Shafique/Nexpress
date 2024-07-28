@@ -1,4 +1,3 @@
-// app/posts/PostsContent.jsx
 "use client";
 import { useState, useEffect } from "react";
 import { getPosts } from "@/app/utils/graphqlRequest";
@@ -17,7 +16,7 @@ async function fetchDynamicPosts() {
   const postsWithCounts = await Promise.all(
     postNodes.map(async (post) => {
       const likeCount = await getLikeCount(post.id);
-      const commentCount = await getCommentCount(post.id);
+      const commentCount = await getCommentCount(post.id); // Fetch comment count from Firebase
       return { ...post, likeCount, commentCount };
     })
   );
@@ -30,6 +29,12 @@ export default function PostsContent({ posts: initialPosts }) {
   const [isGrid, setIsGrid] = useState(true);
 
   useEffect(() => {
+    // Retrieve the layout choice from localStorage
+    const savedLayout = localStorage.getItem("layout");
+    if (savedLayout) {
+      setIsGrid(savedLayout === "grid");
+    }
+
     const loadPosts = async () => {
       const postsData = await fetchDynamicPosts();
       setPosts(postsData);
@@ -38,8 +43,17 @@ export default function PostsContent({ posts: initialPosts }) {
     loadPosts();
   }, []);
 
+  const handleLayoutChange = (layout) => {
+    setIsGrid(layout === "grid");
+    localStorage.setItem("layout", layout); // Save the layout choice to localStorage
+  };
+
   if (!posts) {
-    return <Loading />;
+    return (
+      <div className="flex justify-center items-center h-full">
+        <Loading />
+      </div>
+    );
   }
 
   return (
@@ -48,12 +62,12 @@ export default function PostsContent({ posts: initialPosts }) {
         <FontAwesomeIcon
           icon={faList}
           className={`mr-2 cursor-pointer ${!isGrid ? "text-gray-300" : "text-gray-500"}`}
-          onClick={() => setIsGrid(false)}
+          onClick={() => handleLayoutChange("list")}
         />
         <FontAwesomeIcon
           icon={faColumns}
           className={`ml-2 cursor-pointer ${isGrid ? "text-gray-300" : "text-gray-500"}`}
-          onClick={() => setIsGrid(true)}
+          onClick={() => handleLayoutChange("grid")}
         />
       </div>
       {isGrid ? (
@@ -140,7 +154,7 @@ export default function PostsContent({ posts: initialPosts }) {
                         </div>
                         <div className="flex items-center">
                           <FontAwesomeIcon icon={faComment} className="mr-1" />
-                          <span>{post.commentCount || 0}</span>
+                          <span>{post.commentCount || 0}</span> {/* Display comment count */}
                         </div>
                       </div>
                     </div>

@@ -1,4 +1,4 @@
-// app/posts/page.jsx (ISR)
+// app/posts/page.jsx (SSR)
 import { getPosts } from '@/app/utils/graphqlRequest';
 import { getLikeCount, getCommentCount } from "@/services/commentsService";
 import PostsContent from '@/app/posts/PostsContent';
@@ -22,7 +22,7 @@ export default async function PostsPage() {
 
   return (
     <div>
-      <PostsContent posts={posts} />
+      <PostsContent initialPosts={posts} />
     </div>
   );
 }

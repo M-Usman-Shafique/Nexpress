@@ -127,7 +127,7 @@ const CommentForm = forwardRef(
         className="flex flex-col mt-8 w-full h-auto"
       >
         <div className="relative w-full">
-          <textarea
+          <input
             ref={textareaRef}
             value={comment}
             onChange={(e) => setComment(e.target.value)}

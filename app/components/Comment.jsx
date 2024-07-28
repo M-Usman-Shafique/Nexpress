@@ -41,6 +41,7 @@ function Comment({ comment, postId, onDelete, onCommentAdded, children }) {
 
     toast({
       variant: "success",
+      title: (isOwner ? "Deleted:" : "Hidden:"),
       description: (isOwner ? "Comment deleted Successfully!" : "Comment hidden successfully") ,
     })
 

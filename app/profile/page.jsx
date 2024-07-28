@@ -41,7 +41,6 @@ function Profile() {
 
   return (
     <div className="flex flex-col justify-center items-center mt-12">
-      {/* {session && ( */}
       <>
         <div className="profile-avatar">
           <img
@@ -54,7 +53,6 @@ function Profile() {
         <h1 className="text-2xl font-bold">{session.user.name}</h1>
         <p className="text-lg text-gray-500">{session.user.email}</p>
       </>
-      {/* )} */}
     </div>
   );
 }
