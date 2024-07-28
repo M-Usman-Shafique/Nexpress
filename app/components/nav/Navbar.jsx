@@ -27,7 +27,7 @@ export default function Navbar() {
   };
 
   return (
-    <header className="flex h-20 w-full items-center justify-between px-4 md:px-6 lg:px-8">
+    <header className="glass-navbar flex h-20 w-full items-center justify-between md:px-6 lg:px-3">
       <Link href="/" className="flex items-center gap-1" prefetch={false}>
         <Image
           src={Logo}
@@ -42,7 +42,7 @@ export default function Navbar() {
           <span className="text-slate-300">Press</span>
         </h3>
       </Link>
-      <nav className="hidden items-center gap-4 lg:flex">
+      <nav className="hidden items-center gap-2 lg:flex">
         <Link
           href="/"
           className="inline-flex h-9 items-center justify-center rounded-md bg-background px-4 py-2 text-lg font-medium transition-colors hover:bg-[#30363d] hover:text-accent-foreground focus:bg-accent focus:text-accent-foreground focus:outline-none disabled:pointer-events-none disabled:opacity-50 data-[active]:bg-accent/50 data-[state=open]:bg-accent/50"
