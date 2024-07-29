@@ -56,7 +56,7 @@ export default function PostsContent({ posts: initialPosts }) {
   }
 
   return (
-    <div>
+    <div className="mt-20">
       <div className="list-view flex justify-center mb-4">
         <FontAwesomeIcon
           icon={faList}
@@ -71,19 +71,19 @@ export default function PostsContent({ posts: initialPosts }) {
       </div>
       {isGrid ? (
         <div className="container posts-card mx-auto px-4 sm:px-6 lg:px-10">
-          <div className="grid gap-5 mt-5 grid-cols-[repeat(auto-fit,minmax(290px,1fr))]">
+          <div className="grid gap-7 mt-5 grid-cols-[repeat(auto-fit,minmax(290px,1fr))]">
             {posts.map((post) => (
               <div
                 key={post.uri}
-                className="border border-[#30363d] rounded-md overflow-hidden shadow-md transition-transform duration-300 bg-gray-900 hover:scale-105"
+                className="card border border-[#30363d] rounded-md overflow-hidden shadow-md bg-gray-900 group"
               >
                 <Link href={`/post/${post.uri}`} className="no-underline text-[#E6EDF3]">
-                  <div className="post-image">
+                  <div className="post-image relative overflow-hidden">
                     {post.featuredImage && post.featuredImage.node && (
                       <img
                         src={post.featuredImage.node.sourceUrl}
                         alt={post.featuredImage.node.altText}
-                        className="w-full h-auto object-cover"
+                        className="w-full h-auto object-cover transition-transform duration-500 transform group-hover:scale-110"
                       />
                     )}
                   </div>

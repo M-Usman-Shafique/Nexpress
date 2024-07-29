@@ -1,3 +1,4 @@
+// app/components/Navbar.jsx
 import Link from "next/link";
 import Image from "next/image";
 import {
@@ -11,7 +12,7 @@ import { Button } from "@/app/components/nav/button";
 import { Avatar, AvatarFallback } from "@/app/components/nav/avatar";
 import { Sheet, SheetTrigger, SheetContent } from "@/app/components/nav/sheet";
 import { useSession, signOut, signIn } from "next-auth/react";
-import Logo from "@/app/components/nexlogo.png";
+import Logo from "@/public/logo.png";
 import { FontAwesomeIcon } from "@fortawesome/react-fontawesome";
 import { faPowerOff, faHome, faBlog } from "@fortawesome/free-solid-svg-icons";
 
@@ -27,11 +28,11 @@ export default function Navbar() {
   };
 
   return (
-    <header className="glass-navbar flex h-20 w-full items-center justify-between md:px-6 lg:px-3">
+    <header className="glass-navbar flex h-20 w-full items-center justify-between md:px-6 lg:px-3 sm:px-8">
       <Link href="/" className="flex items-center gap-1" prefetch={false}>
         <Image
           src={Logo}
-          alt="nexpress logo"
+          alt="Logo"
           width={24}
           height={35}
           quality={100}
@@ -96,13 +97,14 @@ export default function Navbar() {
             </DropdownMenuContent>
           </DropdownMenu>
         ) : (
-          <Button
-            onClick={handleSignIn}
-            variant="outline"
-            className="btn-signin text-white glass-button px-4 py-2 rounded-full"
-          >
-            Sign in
-          </Button>
+<Button
+  onClick={handleSignIn}
+  variant="outline"
+  className="btn-signin text-white glass-button px-4 py-2 rounded-full transition-transform duration-150 ease-in-out active:scale-95 active:bg-gray-700"
+>
+  Sign in
+</Button>
+
         )}
       </nav>
       <Sheet>
@@ -113,84 +115,88 @@ export default function Navbar() {
           </Button>
         </SheetTrigger>
         <SheetContent side="right">
-          <div className="grid gap-4 p-6">
-            <Link
-              href="/"
-              className="inline-flex h-9 items-center justify-center rounded-md bg-background px-5 py-5 text-base font-medium transition-colors hover:bg-[#30363d] hover:text-accent-foreground focus:bg-accent focus:text-accent-foreground focus:outline-none disabled:pointer-events-none disabled:opacity-50 data-[active]:bg-accent/50 data-[state=open]:bg-accent/50"
-              prefetch={false}
-            >
-              <FontAwesomeIcon icon={faHome} className="text-lg mr-1" /> Home
-            </Link>
-            <Link
-              href="/posts"
-              className="inline-flex h-9 items-center justify-center rounded-md bg-background px-5 py-5 text-base font-medium transition-colors hover:bg-[#30363d] hover:text-accent-foreground focus:bg-accent focus:text-accent-foreground focus:outline-none disabled:pointer-events-none disabled:opacity-50 data-[active]:bg-accent/50 data-[state=open]:bg-accent/50"
-              prefetch={false}
-            >
-              <FontAwesomeIcon icon={faBlog} className="text-xl mr-1" /> Blog
-            </Link>
-            {session ? (
-              <DropdownMenu>
-                <DropdownMenuTrigger asChild>
-                  <div className="flex justify-center cursor-pointer">
-                    <Avatar className="h-9 w-auto">
-                      <img
-                        src={session.user.image || "/placeholder-user.jpg"}
-                        alt={session.user.name}
-                      />
-                      <AvatarFallback>{session.user.name[0]}</AvatarFallback>
-                    </Avatar>
-                  </div>
-                </DropdownMenuTrigger>
-                <DropdownMenuContent align="center">
-                  <div className="flex items-center gap-2 p-2 hover:bg-gray-600">
-                    <Link
-                      href="/profile"
-                      prefetch={false}
-                      className="cursor-pointer"
-                    >
-                      <div className="flex gap-2">
-                        <Avatar className="h-8 w-8">
-                          <img
-                            src={session.user.image || "/placeholder-user.jpg"}
-                            alt={session.user.name}
-                          />
-                          <AvatarFallback>
-                            {session.user.name[0]}
-                          </AvatarFallback>
-                        </Avatar>
-                        <div className="grid gap-0.5 leading-none">
-                          <div className="font-semibold">
-                            {session.user.name}
-                          </div>
-                          <div className="text-sm text-muted-foreground">
-                            {session.user.email}
+          <div className="w-full">
+            <div className="grid gap-5">
+              <Link
+                href="/"
+                className="inline-flex items-center justify-center rounded-md bg-background p-2 text-base font-medium transition-colors hover:bg-[#30363d] hover:text-accent-foreground focus:bg-accent focus:text-accent-foreground focus:outline-none disabled:pointer-events-none disabled:opacity-50 data-[active]:bg-accent/50 data-[state=open]:bg-accent/50"
+                prefetch={false}
+              >
+                <FontAwesomeIcon icon={faHome} className="text-lg mr-1" /> Home
+              </Link>
+              <Link
+                href="/posts"
+                className="inline-flex items-center justify-center rounded-md bg-background p-2 text-base font-medium transition-colors hover:bg-[#30363d] hover:text-accent-foreground focus:bg-accent focus:text-accent-foreground focus:outline-none disabled:pointer-events-none disabled:opacity-50 data-[active]:bg-accent/50 data-[state=open]:bg-accent/50"
+                prefetch={false}
+              >
+                <FontAwesomeIcon icon={faBlog} className="text-xl mr-1" /> Blog
+              </Link>
+              {session ? (
+                <DropdownMenu>
+                  <DropdownMenuTrigger asChild>
+                    <div className="flex justify-center cursor-pointer">
+                      <Avatar className="h-9 w-auto">
+                        <img
+                          src={session.user.image || "/placeholder-user.jpg"}
+                          alt={session.user.name}
+                        />
+                        <AvatarFallback>{session.user.name[0]}</AvatarFallback>
+                      </Avatar>
+                    </div>
+                  </DropdownMenuTrigger>
+                  <DropdownMenuContent align="center">
+                    <div className="flex items-center gap-2 p-2 hover:bg-gray-600">
+                      <Link
+                        href="/profile"
+                        prefetch={false}
+                        className="cursor-pointer"
+                      >
+                        <div className="flex gap-2">
+                          <Avatar className="h-8 w-8">
+                            <img
+                              src={
+                                session.user.image || "/placeholder-user.jpg"
+                              }
+                              alt={session.user.name}
+                            />
+                            <AvatarFallback>
+                              {session.user.name[0]}
+                            </AvatarFallback>
+                          </Avatar>
+                          <div className="grid gap-0.5 leading-none">
+                            <div className="font-semibold">
+                              {session.user.name}
+                            </div>
+                            <div className="text-sm text-muted-foreground">
+                              {session.user.email}
+                            </div>
                           </div>
                         </div>
-                      </div>
-                    </Link>
-                  </div>
-                  <DropdownMenuSeparator />
-                  <DropdownMenuItem
-                    onClick={handleSignOut}
-                    className="cursor-pointer hover:bg-red-600"
-                  >
-                    <FontAwesomeIcon
-                      icon={faPowerOff}
-                      className="text-base mr-2"
-                    />{" "}
-                    Sign Out
-                  </DropdownMenuItem>
-                </DropdownMenuContent>
-              </DropdownMenu>
-            ) : (
-              <Button
-                onClick={handleSignIn}
-                variant="outline"
-                className="w-full"
-              >
-                Sign in
-              </Button>
-            )}
+                      </Link>
+                    </div>
+                    <DropdownMenuSeparator />
+                    <DropdownMenuItem
+                      onClick={handleSignOut}
+                      className="cursor-pointer hover:bg-red-600"
+                    >
+                      <FontAwesomeIcon
+                        icon={faPowerOff}
+                        className="text-base mr-2"
+                      />{" "}
+                      Sign Out
+                    </DropdownMenuItem>
+                  </DropdownMenuContent>
+                </DropdownMenu>
+              ) : (
+                <Button
+                  onClick={handleSignIn}
+                  variant="outline"
+                  className="bg-slate-100 text-black"
+                >
+                  Sign in
+                </Button>
+              )}
+            </div>
           </div>
         </SheetContent>
       </Sheet>

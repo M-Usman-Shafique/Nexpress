@@ -21,7 +21,7 @@ body {
   right: 0;
   z-index: 1000;
   backdrop-filter: blur(5px);
-  background: rgba(20, 20, 20, 0.099);    /* adjust here */  
+  background: rgba(20, 20, 20, 0.09);    /* adjust here */  
   box-shadow: 0 4px 30px rgba(0, 0, 0, 0.1);
 }
 
@@ -172,34 +172,8 @@ body {
   border-bottom: 1px solid rgba(255, 255, 255, 0.18);
 }
 
-.main-box {
-  display: flex;
-  height: 30vh;
-  width: 80%;
-  border: 2px solid white;
-  justify-content: center;
-  align-items: center;
-  gap: 10px;
-}
-.img-box {
-  height: 90%;
-  width: 50%;
-  border: 2px solid red;
-  margin-left: 10px;
-}
-.img-dmy {
-  background-color: #fff;
-  height: 100%;
-  width: 100%
-}
-.content-box {
-  height: 90%;
-  width: calc(100%-35%);
-  border: 2px solid blue;
-}
-
-@media (max-width: 1024px) { /* Adjust the max-width as per your requirement */
-  .list-view { /* Add a class to identify the list view container */
+@media (max-width: 1024px) {
+  .list-view {
     display: none !important;
   }
 }
@@ -212,6 +186,44 @@ body {
     margin-bottom: 20px;
   }
 }
+
+@keyframes slide-in-from-right {
+  from {
+    transform: translateX(100%);
+  }
+  to {
+    transform: translateX(0);
+  }
+}
+
+@keyframes slide-out-to-right {
+  from {
+    transform: translateX(0);
+  }
+  to {
+    transform: translateX(100%);
+  }
+}
+
+@keyframes slide-in-from-top {
+  from {
+    transform: translateY(-100%);
+  }
+  to {
+    transform: translateY(0);
+  }
+}
+
+@keyframes slide-out-to-top {
+  from {
+    transform: translateY(0);
+  }
+  to {
+    transform: translateY(-100%);
+  }
+}
+
+
 
 
 

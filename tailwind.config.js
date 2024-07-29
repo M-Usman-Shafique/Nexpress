@@ -17,6 +17,30 @@ module.exports = {
 
   theme: {
     extend: {
+      animation: {
+        'slide-in-from-right': 'slide-in-from-right 0.9s ease-in-out',
+        'slide-out-to-right': 'slide-out-to-right 0.9s ease-in-out',
+        'slide-in-from-top': 'slide-in-from-top 0.9s ease-in-out',
+        'slide-out-to-top': 'slide-out-to-top 0.9s ease-in-out',
+      },
+      keyframes: {
+        'slide-in-from-right': {
+          '0%': { transform: 'translateX(100%)' },
+          '100%': { transform: 'translateX(0)' },
+        },
+        'slide-out-to-right': {
+          '0%': { transform: 'translateX(0)' },
+          '100%': { transform: 'translateX(100%)' },
+        },
+        'slide-in-from-top': {
+          '0%': { transform: 'translateY(-100%)' },
+          '100%': { transform: 'translateY(0)' },
+        },
+        'slide-out-to-top': {
+          '0%': { transform: 'translateY(0)' },
+          '100%': { transform: 'translateY(-100%)' },
+        },
+      },
       colors: {
         primary: "#002c3e",
         royalblue: "#4169e1",

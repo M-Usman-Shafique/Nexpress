@@ -15,14 +15,14 @@ export default function Page() {
 
   return (
     <main className="flex flex-col max-w-full justify-center items-center min-h-screen p-4">
-      <div className="flex flex-col max-w-full px-4 justify-center items-center gap-10 md:gap-20 h-[70vh]">
+      <div className="flex flex-col max-w-full px-4 justify-center items-center gap-10 md:gap-20 h-full">
         {session ? (
           <>
             <h1 className="text-3xl sm:text-4xl md:text-5xl lg:text-6xl font-extrabold text-[#E6EDF3] font-cursive text-center">
               Hi, {session.user.name}!
             </h1>
             <Link href="/posts">
-              <button className="glass-button px-4 py-2 rounded-lg text-white text-sm sm:text-base md:text-lg lg:text-xl font-semibold transition duration-300 ease-in-out transform hover:scale-105 hover:bg-opacity-20">
+              <button className="glass-button lg:px-5 lg:py-3 sm:px-4 sm:py-3 md:px-4 md:py-3 rounded-full text-white text-sm sm:text-base md:text-lg lg:text-xl font-semibold transform transition-transform duration-150 ease-in-out active:scale-95">
                 Explore{" "}
                 <FontAwesomeIcon icon={faArrowRight} className="text-sm" />
               </button>
@@ -35,7 +35,7 @@ export default function Page() {
             </p>
             <button
               onClick={handleSignIn}
-              className="glass-button px-4 py-2 rounded-full text-white text-sm sm:text-base md:text-lg lg:text-xl font-semibold transition duration-300 ease-in-out transform hover:scale-105 hover:bg-opacity-20"
+              className="glass-button lg:px-5 lg:py-3 sm:px-4 sm:py-3 md:px-4 md:py-3 rounded-full text-white text-sm sm:text-base md:text-lg lg:text-xl font-semibold transform transition-transform duration-150 ease-in-out active:scale-95"
             >
               Get Started{" "}
               <FontAwesomeIcon icon={faArrowRight} className="text-sm" />
