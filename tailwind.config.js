@@ -46,8 +46,6 @@ module.exports = {
         'slide-out-to-right': 'slide-out-to-right 0.9s ease-in-out',
         'slide-in-from-top': 'slide-in-from-top 0.9s ease-in-out',
         'slide-out-to-top': 'slide-out-to-top 0.9s ease-in-out',
-        scroll:
-        "scroll var(--animation-duration, 40s) var(--animation-direction, forwards) linear infinite",
       },
       keyframes: {
         'slide-in-from-right': {
@@ -66,20 +64,11 @@ module.exports = {
           '0%': { transform: 'translateY(0)' },
           '100%': { transform: 'translateY(-100%)' },
         },
-        scroll: {
-          to: {
-            transform: "translate(calc(-50% - 0.5rem))",
-          },
-        },
       },
-      // colors: {
-      //   primary: "#002c3e",
-      //   royalblue: "#4169e1",
-      // },
       fontFamily: {
         cursive: ["cursive"],
       },
     },
   },
-  plugins: [addSvgPatterns,  ],
+  plugins: [ addSvgPatterns ],
 };

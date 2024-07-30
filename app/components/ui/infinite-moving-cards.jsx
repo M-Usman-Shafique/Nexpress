@@ -1,7 +1,7 @@
-// app/components/ui/infinite-moving-cards.jsx
 "use client";
+import React, { useEffect, useState, useRef } from "react";
+import Link from "next/link";
 import { cn } from "@/lib/utils";
-import React, { useEffect, useState } from "react";
 
 export const InfiniteMovingCards = ({
   items,
@@ -10,14 +10,14 @@ export const InfiniteMovingCards = ({
   pauseOnHover = false,
   className,
 }) => {
-  const containerRef = React.useRef(null);
-  const scrollerRef = React.useRef(null);
+  const containerRef = useRef(null);
+  const scrollerRef = useRef(null);
 
   const [start, setStart] = useState(false);
 
   useEffect(() => {
     addAnimation();
-  }, []);
+  }, [items]);
 
   function addAnimation() {
     if (containerRef.current && scrollerRef.current) {
@@ -25,9 +25,7 @@ export const InfiniteMovingCards = ({
 
       scrollerContent.forEach((item) => {
         const duplicatedItem = item.cloneNode(true);
-        if (scrollerRef.current) {
-          scrollerRef.current.appendChild(duplicatedItem);
-        }
+        scrollerRef.current.appendChild(duplicatedItem);
       });
 
       getDirection();
@@ -47,7 +45,7 @@ export const InfiniteMovingCards = ({
 
   const getSpeed = () => {
     if (containerRef.current) {
-      const duration = speed === "fast" ? "20s" : speed === "normal" ? "40s" : "80s";
+      const duration = speed === "fast" ? "10s" : speed === "normal" ? "40s" : "80s";
       containerRef.current.style.setProperty("--animation-duration", duration);
     }
   };
@@ -68,36 +66,31 @@ export const InfiniteMovingCards = ({
           pauseOnHover && "hover:[animation-play-state:paused]"
         )}
       >
- {items.map((item, idx) => (
-  <li
-    className="moving-cards w-[350px] max-w-full relative rounded-2xl border border-b-0 flex-shrink-0 border-slate-700 px-6 py-16 md:w-[450px] bg-white bg-opacity-10 backdrop-filter backdrop-blur-lg shadow-lg"
-    style={{
-      background: "linear-gradient(180deg, rgba(75,85,99,0.7), rgba(17,24,39,0.7))",
-    }}
-    key={idx}
-  >
-    <blockquote>
-      <div
-        aria-hidden="true"
-        className="user-select-none -z-1 pointer-events-none absolute -left-0.5 -top-0.5 h-[calc(100%_+_4px)] w-[calc(100%_+_4px)]"
-      ></div>
-      <span className="relative z-20 text-sm leading-[1.6] text-gray-100 font-normal">
-        {item.quote}
-      </span>
-      <div className="relative z-20 mt-6 flex flex-row items-center">
-        <span className="flex flex-col gap-1">
-          <span className="text-sm leading-[1.6] text-gray-400 font-normal">
-            {item.name}
-          </span>
-          <span className="text-sm leading-[1.6] text-gray-400 font-normal">
-            {item.title}
-          </span>
-        </span>
-      </div>
-    </blockquote>
-  </li>
-))}
-
+        {items.map((item) => (
+          <li
+            className="moving-cards w-[350px] max-w-full relative rounded-2xl border border-b-0 flex-shrink-0 border-slate-700 px-6 py-16 md:w-[450px] bg-white bg-opacity-10 backdrop-filter backdrop-blur-lg shadow-lg"
+            style={{
+              background: "linear-gradient(180deg, rgba(75,85,99,0.7), rgba(17,24,39,0.7))",
+            }}
+            key={item.id}
+          >
+            <Link href={`/post/${item.uri}`} className="no-underline text-[#E6EDF3]">
+              {item.featuredImage?.node?.sourceUrl && (
+                <img
+                  src={item.featuredImage.node.sourceUrl}
+                  alt={item.featuredImage.node.altText}
+                  className="w-96 h-auto object-cover "
+                />
+              )}
+              <div className="px-4 py-3">
+                <h3 className="text-lg font-bold truncate">{item.title}</h3>
+                <div className="text-gray-400">
+                  {new Date(item.date).toLocaleDateString()} — by {item.author.node.name}
+                </div>
+              </div>
+            </Link>
+          </li>
+        ))}
       </ul>
     </div>
   );

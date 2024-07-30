@@ -21,7 +21,7 @@ body {
   right: 0;
   z-index: 1000;
   backdrop-filter: blur(5px);
-  background: rgba(20, 20, 20, 0.09);    /* adjust here */  
+  background: rgba(20, 20, 20, 0.09); /* adjust here */
   box-shadow: 0 4px 30px rgba(0, 0, 0, 0.1);
 }
 
@@ -34,10 +34,9 @@ body {
 
 .glass-input {
   backdrop-filter: blur(5px);
-  background: rgba(20, 20, 20, 0.09);    /* adjust here */  
+  background: rgba(20, 20, 20, 0.09); /* adjust here */
   box-shadow: 0 4px 30px rgba(0, 0, 0, 0.1);
 }
-
 
 .posts-card {
   transform: scale(90%);
@@ -213,9 +212,22 @@ body {
     box-shadow: 0 -210px inset;
   }
 }
-    
 
+.scroller {
+  overflow: hidden;
+  position: relative;
+  width: 100%;
+}
 
+.animate-scroll {
+  animation: scroll var(--animation-duration) linear infinite;
+}
 
-
-
+@keyframes scroll {
+  0% {
+    transform: translateX(0);
+  }
+  100% {
+    transform: translateX(-50%);
+  }
+}
