@@ -1,3 +1,4 @@
+// app/components/ui/Carousel.jsx
 import { InfiniteMovingCards } from "./infinite-moving-cards";
 
 function Carousel() {
