@@ -38,7 +38,6 @@ const slugs = [
   "postman",
   "bootstrap",
   "redux",
-  "nextdotjs",
 ];
 
 export function IconCloudDemo() {

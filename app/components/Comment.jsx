@@ -5,7 +5,8 @@ import { formatDistanceToNow } from "date-fns";
 import { adjustDate } from "@/app/utils/adjustDate";
 import CommentForm from "./CommentForm";
 import ConfirmDialog from "@/app/components/ui/ConfirmDialog";
-import { useToast } from "@/app/components/ui/use-toast"
+import { useToast } from "@/app/components/ui/use-toast";
+import { BackgroundGradient } from "./ui/background-gradient";
 
 function Comment({ comment, postId, onDelete, onCommentAdded, children }) {
   const { name, avatar } = comment.author.node;
@@ -16,7 +17,7 @@ function Comment({ comment, postId, onDelete, onCommentAdded, children }) {
   const { data: session } = useSession();
   const isOwner = session && session.user.name === name;
   const [isDialogOpen, setIsDialogOpen] = useState(false);
-  const { toast } = useToast()
+  const { toast } = useToast();
 
   useEffect(() => {
     if (showReplyForm && commentFormRef.current) {
@@ -41,11 +42,13 @@ function Comment({ comment, postId, onDelete, onCommentAdded, children }) {
 
     toast({
       variant: "success",
-      title: (isOwner ? "Deleted:" : "Hidden:"),
-      description: (isOwner ? "Comment deleted Successfully!" : "Comment hidden successfully") ,
-    })
+      title: isOwner ? "Deleted:" : "Hidden:",
+      description: isOwner
+        ? "Comment deleted Successfully!"
+        : "Comment hidden successfully",
+    });
 
-    setIsDialogOpen(false)
+    setIsDialogOpen(false);
   };
 
   const dialogMessage = isOwner
@@ -62,62 +65,66 @@ function Comment({ comment, postId, onDelete, onCommentAdded, children }) {
         cancelText: "Cancel",
       };
 
-  return (
-    <div className="border border-gray-700 rounded-lg p-5 mb-5 shadow-sm bg-gray-900 break-words">
-      <div className="flex items-center mb-2">
-        {avatar ? (
-          <img
-            src={avatar.url}
-            alt={name}
-            className="rounded-full w-auto h-9 mr-2"
-          />
-        ) : (
-          <div className="avatar-placeholder">{name[0]}</div>
-        )}
-        <div>
-          <p>
-            <strong>{name}</strong>
-            <span className="text-gray-400 text-sm"> {formattedDate}</span>
-          </p>
+      return (
+        <div className="comment-card flex flex-col">
+            <BackgroundGradient>
+              <div className="border border-gray-700 rounded-lg p-5 shadow-sm bg-gray-900 break-words">
+                <div className="flex items-center mb-2">
+                  {avatar ? (
+                    <img
+                      src={avatar.url}
+                      alt={name}
+                      className="rounded-full w-auto h-9 mr-2"
+                    />
+                  ) : (
+                    <div className="avatar-placeholder">{name[0]}</div>
+                  )}
+                  <div>
+                    <p>
+                      <strong>{name}</strong>
+                      <span className="text-gray-400 text-sm"> {formattedDate}</span>
+                    </p>
+                  </div>
+                </div>
+                <div dangerouslySetInnerHTML={{ __html: comment.content }} />
+                <div className="flex gap-2 mt-3">
+                  {session && (
+                    <>
+                      <button
+                        onClick={handleReplyClick}
+                        className="text-blue-400 hover:text-blue-500"
+                      >
+                        {showReplyForm ? "Cancel" : "Reply"}
+                      </button>
+                      <button
+                        onClick={handleDelete}
+                        className="text-red-400 hover:text-red-500"
+                      >
+                        Delete
+                      </button>
+                    </>
+                  )}
+                </div>
+                {showReplyForm && (
+                  <CommentForm
+                    ref={commentFormRef}
+                    postUri={postId}
+                    parentId={comment.id}
+                    onCommentAdded={onCommentAdded}
+                    onFormClose={handleFormClose}
+                  />
+                )}
+                {children && <div className="ml-5 pl-5 mt-5">{children}</div>}
+                <ConfirmDialog
+                  isOpen={isDialogOpen}
+                  onClose={() => setIsDialogOpen(false)}
+                  onConfirm={handleDeleteConfirm}
+                  message={dialogMessage}
+                />
+              </div>
+            </BackgroundGradient>
         </div>
-      </div>
-      <div dangerouslySetInnerHTML={{ __html: comment.content }} />
-      <div className="flex gap-2 mt-3">
-        {session && (
-          <>
-            <button
-              onClick={handleReplyClick}
-              className="text-blue-400 hover:text-blue-500"
-            >
-              {showReplyForm ? "Cancel" : "Reply"}
-            </button>
-            <button
-              onClick={handleDelete}
-              className="text-red-400 hover:text-red-500"
-            >
-              Delete
-            </button>
-          </>
-        )}
-      </div>
-      {showReplyForm && (
-        <CommentForm
-          ref={commentFormRef}
-          postUri={postId}
-          parentId={comment.id}
-          onCommentAdded={onCommentAdded}
-          onFormClose={handleFormClose}
-        />
-      )}
-      {children && <div className="ml-5 pl-5 mt-5">{children}</div>}
-      <ConfirmDialog
-        isOpen={isDialogOpen}
-        onClose={() => setIsDialogOpen(false)}
-        onConfirm={handleDeleteConfirm}
-        message={dialogMessage}
-      />
-    </div>
-  );
+      );
 }
 
 export default Comment;

@@ -13,7 +13,6 @@ export default function RootLayout({ children }) {
   return (
     <html lang="en">
       <head />
-      <link rel="icon" href="/favicon.png" />
       <body>
         <ClientLayout>{children}</ClientLayout>
       </body>

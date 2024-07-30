@@ -8,7 +8,7 @@
 }
 
 body {
-  background-color: #010409;
+  /* background-color: #010409; */
   color: #c9d1d9;
   margin: 0;
   padding: 0;
@@ -32,6 +32,12 @@ body {
   box-shadow: 0 4px 30px rgba(0, 0, 0, 0.1);
 }
 
+.glass-input {
+  backdrop-filter: blur(5px);
+  background: rgba(20, 20, 20, 0.09);    /* adjust here */  
+  box-shadow: 0 4px 30px rgba(0, 0, 0, 0.1);
+}
+
 
 .posts-card {
   transform: scale(90%);
@@ -39,7 +45,7 @@ body {
 }
 
 /* Spinner */
-.h-full {
+/* .h-full {
   display: flex;
   justify-content: center;
   align-items: center;
@@ -144,7 +150,7 @@ body {
   100% {
     opacity: 0;
   }
-}
+} */
 
 .glass-button {
   backdrop-filter: blur(10px);
@@ -187,43 +193,27 @@ body {
   }
 }
 
-@keyframes slide-in-from-right {
-  from {
-    transform: translateX(100%);
-  }
-  to {
-    transform: translateX(0);
-  }
+.loader {
+  width: 100px;
+  height: 100px;
+  display: inline-block;
+  position: relative;
+  color: royalblue;
+  border-radius: 100%;
+  background-color: #363434;
+  box-sizing: border-box;
+  animation: fill 2s linear infinite alternate;
 }
 
-@keyframes slide-out-to-right {
-  from {
-    transform: translateX(0);
+@keyframes fill {
+  0% {
+    box-shadow: 0 0 inset;
   }
-  to {
-    transform: translateX(100%);
-  }
-}
-
-@keyframes slide-in-from-top {
-  from {
-    transform: translateY(-100%);
-  }
-  to {
-    transform: translateY(0);
+  100% {
+    box-shadow: 0 -210px inset;
   }
 }
-
-@keyframes slide-out-to-top {
-  from {
-    transform: translateY(0);
-  }
-  to {
-    transform: translateY(-100%);
-  }
-}
-
-
+    
 
 
 

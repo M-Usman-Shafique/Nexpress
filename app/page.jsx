@@ -1,10 +1,11 @@
-// app/page.jsx [main "page.jsx" file]
+// app/page.jsx
 "use client";
 import { useSession, signIn } from "next-auth/react";
 import { FontAwesomeIcon } from "@fortawesome/react-fontawesome";
 import Link from "next/link";
 import { faArrowRight } from "@fortawesome/free-solid-svg-icons";
 import { IconCloudDemo } from "./components/ui/IconCloudDemo";
+import Carousel from "./components/ui/Carousel";
 
 export default function Page() {
   const { data: session } = useSession();
@@ -14,8 +15,8 @@ export default function Page() {
   };
 
   return (
-    <main className="flex flex-col max-w-full justify-center items-center min-h-screen p-4">
-      <div className="flex flex-col max-w-full px-4 justify-center items-center gap-10 md:gap-20 h-full">
+    <main className="flex flex-col justify-center items-center min-h-screen p-4">
+      <div className="hero flex flex-col justify-center items-center gap-10 md:gap-20 w-full" style={{ height: 'calc(100vh - 9.5rem)' }}>
         {session ? (
           <>
             <h1 className="text-3xl sm:text-4xl md:text-5xl lg:text-6xl font-extrabold text-[#E6EDF3] font-cursive text-center">
@@ -44,6 +45,7 @@ export default function Page() {
         )}
       </div>
       <IconCloudDemo />
+      <Carousel />
     </main>
   );
 }

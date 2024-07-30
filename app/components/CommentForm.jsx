@@ -124,7 +124,7 @@ const CommentForm = forwardRef(
     return (
       <form
         onSubmit={handleSubmit}
-        className="flex flex-col mt-8 w-full h-auto"
+        className="flex flex-col w-full h-auto"
       >
         <div className="relative w-full">
           <input

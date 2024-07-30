@@ -20,6 +20,7 @@ import {
 } from "@/services/commentsService";
 import { FIREBASE_URL } from "@/services/commentsService";
 import PostSkeleton from "@/app/components/PostSkeleton";
+import { BackgroundGradient } from "@/app/components/ui/background-gradient";
 
 export default function Post({ params }) {
   const postUri = params.uri;
@@ -155,6 +156,8 @@ export default function Post({ params }) {
   return (
     <main>
       <div className="container max-w-[70%] mx-auto p-5">
+        <div className="mb-5">
+        <BackgroundGradient>
         <div className="post-container border border-[#30363d] rounded-b-none rounded-lg overflow-hidden shadow-md p-5 bg-gray-900">
           {post.featuredImage && post.featuredImage.node && (
             <div className="relative aspect-w-16 aspect-h-9">
@@ -200,6 +203,8 @@ export default function Post({ params }) {
           >
             <FontAwesomeIcon icon={faComment} className="text-gray-400" />
           </button>
+        </div>
+        </BackgroundGradient>
         </div>
         {session && (
           <CommentForm
