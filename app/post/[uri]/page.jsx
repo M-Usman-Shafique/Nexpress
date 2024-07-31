@@ -4,7 +4,6 @@ import CommentForm from "@/app/components/CommentForm";
 import CommentList from "@/app/components/CommentList";
 import { useSession } from "next-auth/react";
 import { getPostWithCommentsAndAllPosts } from "@/app/utils/graphqlRequest";
-import Link from "next/link";
 import { FontAwesomeIcon } from "@fortawesome/react-fontawesome";
 import { faComment, faThumbsUp } from "@fortawesome/free-solid-svg-icons";
 import { format } from "date-fns";

@@ -1,10 +1,11 @@
+// app/components/ui/infinite-moving-cards.jsx
 "use client";
 import React, { useEffect, useState, useRef } from "react";
 import Link from "next/link";
 import { cn } from "@/lib/utils";
 
 export const InfiniteMovingCards = ({
-  items,
+  items = [],
   direction = "left",
   speed = "fast",
   pauseOnHover = false,
@@ -12,7 +13,6 @@ export const InfiniteMovingCards = ({
 }) => {
   const containerRef = useRef(null);
   const scrollerRef = useRef(null);
-
   const [start, setStart] = useState(false);
 
   useEffect(() => {
@@ -66,14 +66,14 @@ export const InfiniteMovingCards = ({
           pauseOnHover && "hover:[animation-play-state:paused]"
         )}
       >
-        {items.map((item) => (
-     <li
-     className="moving-cards w-[200px] sm:w-[300px] md:w-[300px] lg:w-[300px] xl:w-[350px] max-w-full relative rounded-2xl border border-b-0 flex-shrink-0 border-gray-900 px-6 py-10 bg-white bg-opacity-10 backdrop-filter backdrop-blur-lg shadow-lg"
-     style={{
-       background: "linear-gradient(180deg, rgba(75,85,99,0.7), rgba(17,24,39,0.7))",
-     }}
-     key={item.id}
-   >
+        {Array.isArray(items) && items.map((item) => (
+          <li
+            className="moving-cards w-[200px] sm:w-[300px] md:w-[300px] lg:w-[350px] xl:w-[350px] max-w-full relative rounded-2xl border border-b-0 flex-shrink-0 border-gray-900 px-6 py-10 bg-white bg-opacity-10 backdrop-filter backdrop-blur-lg shadow-lg"
+            style={{
+              background: "linear-gradient(180deg, rgba(75,85,99,0.7), rgba(17,24,39,0.7))",
+            }}
+            key={item.id}
+          >
             <Link href={`/post/${item.uri}`} className="no-underline text-[#E6EDF3]">
               {item.featuredImage?.node?.sourceUrl && (
                 <img

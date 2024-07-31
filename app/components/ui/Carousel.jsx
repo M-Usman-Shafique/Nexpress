@@ -1,14 +1,15 @@
+// app/components/ui/Carousel.jsx
 "use client";
 import { InfiniteMovingCards } from "./infinite-moving-cards";
 import { useEffect, useState } from "react";
-import { getPosts } from "../../api/getPosts";
+import { getPosts } from "@/app/utils/graphqlRequest.js";
 
-function Carousel() {
+export default function Carousel() {
   const [posts, setPosts] = useState([]);
 
   useEffect(() => {
     getPosts()
-      .then((data) => setPosts(data.posts || []))
+      .then((data) => setPosts(data.posts.nodes || []))
       .catch(console.error);
   }, []);
 
@@ -18,5 +19,3 @@ function Carousel() {
     </div>
   );
 }
-
-export default Carousel;
