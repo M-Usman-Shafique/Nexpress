@@ -104,7 +104,7 @@ export default function Navbar() {
           <Button
             onClick={handleSignIn}
             variant="outline"
-            className="btn-signin text-white glass-button px-4 py-2 rounded-full transition-transform duration-150 ease-in-out active:scale-95 active:bg-gray-300 active:text-black"
+            className="btn-signin text-white glass-button px-4 py-2 rounded-full transition-transform duration-150 ease-in-out active:scale-95"
           >
             Sign in
           </Button>
@@ -195,7 +195,7 @@ export default function Navbar() {
                 <Button
                   onClick={handleSignIn}
                   variant="outline"
-                  className="bg-slate-100 text-black"
+                  className="bg-slate-100 text-black transition-transform duration-700 ease-in-out active:scale-95"
                 >
                   Sign in
                 </Button>

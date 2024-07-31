@@ -28,7 +28,7 @@ export async function getPosts() {
   try {
     const response = await graphqlRequest({ query });
     return {
-      posts: response.data.posts.nodes || [],  // Ensure it's an array
+      posts: response.data.posts.nodes || [],
     };
   } catch (error) {
     console.error("Failed to fetch posts:", error);

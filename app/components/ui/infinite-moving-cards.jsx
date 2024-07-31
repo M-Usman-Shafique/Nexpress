@@ -67,19 +67,19 @@ export const InfiniteMovingCards = ({
         )}
       >
         {items.map((item) => (
-          <li
-            className="moving-cards w-[350px] max-w-full relative rounded-2xl border border-b-0 flex-shrink-0 border-slate-700 px-6 py-16 md:w-[450px] bg-white bg-opacity-10 backdrop-filter backdrop-blur-lg shadow-lg"
-            style={{
-              background: "linear-gradient(180deg, rgba(75,85,99,0.7), rgba(17,24,39,0.7))",
-            }}
-            key={item.id}
-          >
+     <li
+     className="moving-cards w-[200px] sm:w-[300px] md:w-[300px] lg:w-[300px] xl:w-[350px] max-w-full relative rounded-2xl border border-b-0 flex-shrink-0 border-gray-900 px-6 py-10 bg-white bg-opacity-10 backdrop-filter backdrop-blur-lg shadow-lg"
+     style={{
+       background: "linear-gradient(180deg, rgba(75,85,99,0.7), rgba(17,24,39,0.7))",
+     }}
+     key={item.id}
+   >
             <Link href={`/post/${item.uri}`} className="no-underline text-[#E6EDF3]">
               {item.featuredImage?.node?.sourceUrl && (
                 <img
                   src={item.featuredImage.node.sourceUrl}
                   alt={item.featuredImage.node.altText}
-                  className="w-96 h-auto object-cover "
+                  className="w-full h-auto object-cover "
                 />
               )}
               <div className="px-4 py-3">

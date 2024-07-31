@@ -8,7 +8,7 @@ function Carousel() {
 
   useEffect(() => {
     getPosts()
-      .then((data) => setPosts(data.posts || []))  // Ensure posts is an array
+      .then((data) => setPosts(data.posts || []))
       .catch(console.error);
   }, []);
 

@@ -5,13 +5,13 @@ function Footer() {
     <footer className="footer bg-base-200 text-base-content p-10 flex flex-col items-center">
       <nav className="flex justify-center space-x-4 mb-4">
         <Link className="link link-hover" href="#">
-          About us
+          About
         </Link>
         <Link className="link link-hover" href="#">
-          Contact
+          Contact us
         </Link>
         <Link className="link link-hover" href="#">
-          Terms & Policy
+          Privacy Policy
         </Link>
         <Link className="link link-hover" href="#">
           Feedback
@@ -54,7 +54,8 @@ function Footer() {
       </nav>
       <aside className="text-center text-gray-400">
         <p>
-          Copyright © {new Date().getFullYear()} - NexPress Decoupled Architecture
+          Copyright © {new Date().getFullYear()} — Decoupled Architecture:
+          Next.JS & WordPress
         </p>
       </aside>
     </footer>

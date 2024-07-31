@@ -1,4 +1,3 @@
-// app/page.jsx
 "use client";
 import { useSession, signIn } from "next-auth/react";
 import { FontAwesomeIcon } from "@fortawesome/react-fontawesome";
@@ -15,7 +14,7 @@ export default function Page() {
   };
 
   return (
-    <main className="flex flex-col justify-center items-center min-h-screen p-4">
+    <main className="flex flex-col justify-center items-center min-h-screen p-4 overflow-hidden">
       <div className="hero flex flex-col justify-center items-center gap-10 md:gap-20 w-full" style={{ height: 'calc(100vh - 9.5rem)' }}>
         {session ? (
           <>
@@ -44,8 +43,12 @@ export default function Page() {
           </>
         )}
       </div>
-      <IconCloudDemo />
-      <Carousel />
+      <div className="w-full flex justify-center overflow-hidden">
+        <IconCloudDemo />
+      </div>
+      <div className="w-full overflow-hidden">
+        <Carousel />
+      </div>
     </main>
   );
 }
