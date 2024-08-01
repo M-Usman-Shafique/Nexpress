@@ -5,6 +5,7 @@ import Link from "next/link";
 import { faArrowRight } from "@fortawesome/free-solid-svg-icons";
 import { IconCloudDemo } from "./components/ui/IconCloudDemo";
 import Carousel from "./components/ui/Carousel";
+import Menu from "./components/Menu";
 
 export default function Page() {
   const { data: session } = useSession();
@@ -15,7 +16,8 @@ export default function Page() {
 
   return (
     <main className="flex flex-col justify-center items-center min-h-screen p-4 overflow-hidden">
-      <div className="hero flex flex-col justify-center items-center gap-10 md:gap-20 w-full" style={{ height: 'calc(100vh - 9.5rem)' }}>
+      <Menu />
+      <div id="hero" className="flex flex-col justify-center items-center gap-10 md:gap-20 w-full" style={{ height: 'calc(100vh - 9.5rem)' }}>
         {session ? (
           <>
             <h1 className="text-3xl sm:text-4xl md:text-5xl lg:text-6xl font-extrabold text-[#E6EDF3] font-cursive text-center">
@@ -43,11 +45,11 @@ export default function Page() {
           </>
         )}
       </div>
-      <div className="w-full flex justify-center overflow-hidden">
+      <div id="cloud" className="w-full flex justify-center overflow-hidden">
         <IconCloudDemo />
       </div>
-      <div className="w-full overflow-hidden">
-        <Carousel />
+      <div id="card" className="w-full overflow-hidden">
+        <Carousel/>
       </div>
     </main>
   );

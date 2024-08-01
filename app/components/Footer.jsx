@@ -1,8 +1,19 @@
+import { ArrowUp } from "lucide-react";
 import Link from "next/link";
 
 function Footer() {
+  const handleScrollTop = () => {
+    window.scroll({
+      top: 0,
+      behavior: "smooth",
+    });
+  };
+
   return (
-    <footer className="footer bg-base-200 text-base-content p-10 flex flex-col items-center">
+    <footer
+      id="foot"
+      className="footer bg-base-200 text-base-content p-10 flex flex-col items-center"
+    >
       <nav className="flex justify-center space-x-4 mb-4">
         <Link className="link link-hover" href="#">
           About
@@ -58,6 +69,9 @@ function Footer() {
           Next.JS & WordPress
         </p>
       </aside>
+      <button onClick={handleScrollTop} smooth={true} duration={900} className="bg-slate-300 rounded-full text-black absolute right-4">
+        <ArrowUp width={40} height={40} />
+      </button>
     </footer>
   );
 }

@@ -1,5 +1,6 @@
 // app/components/Navbar.jsx
 import Link from "next/link";
+// import {Link} from "react-scroll"
 import Image from "next/image";
 import {
   DropdownMenu,
@@ -29,7 +30,7 @@ export default function Navbar() {
   };
 
   return (
-        <header className="glass-navbar fixed top-0 left-0 right-0 z-50 flex h-16 w-full items-center justify-between md:px-6 lg:px-6 sm:px-8">
+    <header className="glass-navbar fixed top-0 left-0 right-0 z-50 flex h-16 w-full items-center justify-between md:px-6 lg:px-6 sm:px-8">
       <Link href="/" className="flex items-center gap-1" prefetch={false}>
         <Image
           src={Logo}
@@ -38,9 +39,8 @@ export default function Navbar() {
           height={35}
           quality={100}
           className="h-8 w-auto"
-          
         />
-        <h3 className="inline font-bold text-2xl" >
+        <h3 className="inline font-bold text-2xl">
           <span className="text-cyan-700">Nex</span>
           <span className="text-slate-300">Press</span>
         </h3>
@@ -50,7 +50,6 @@ export default function Navbar() {
           href="/"
           className="inline-flex h-9 items-center justify-center rounded-md bg-background px-4 py-2 text-lg font-medium transition-colors hover:bg-[#30363d] hover:text-accent-foreground focus:bg-accent focus:text-accent-foreground focus:outline-none disabled:pointer-events-none disabled:opacity-50 data-[active]:bg-accent/50 data-[state=open]:bg-accent/50"
           prefetch={false}
-          
         >
           Home
         </Link>
@@ -58,14 +57,13 @@ export default function Navbar() {
           href="/posts"
           className="inline-flex h-9 items-center justify-center rounded-md bg-background px-4 py-2 text-lg font-medium transition-colors hover:bg-[#30363d] hover:text-accent-foreground focus:bg-accent focus:text-accent-foreground focus:outline-none disabled:pointer-events-none disabled:opacity-50 data-[active]:bg-accent/50 data-[state=open]:bg-accent/50"
           prefetch={false}
-          
         >
           Blog
         </Link>
         {session ? (
           <DropdownMenu>
             <DropdownMenuTrigger asChild>
-              <Avatar className="h-9 w-auto cursor-pointer" >
+              <Avatar className="h-9 w-auto cursor-pointer">
                 <img
                   src={session.user.image || "/placeholder-user.jpg"}
                   alt={session.user.name}
@@ -125,7 +123,7 @@ export default function Navbar() {
                 className="inline-flex items-center justify-center rounded-md bg-background p-2 text-base font-medium transition-colors hover:bg-[#30363d] hover:text-accent-foreground focus:bg-accent focus:text-accent-foreground focus:outline-none disabled:pointer-events-none disabled:opacity-50 data-[active]:bg-accent/50 data-[state=open]:bg-accent/50"
                 prefetch={false}
               >
-                <Home height={22} width={22} className="mr-1"/>
+                <Home height={22} width={22} className="mr-1" />
                 Home
               </Link>
               <Link
