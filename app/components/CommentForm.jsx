@@ -153,4 +153,5 @@ const CommentForm = forwardRef(
   }
 );
 
+CommentForm.displayName = "CommentForm";
 export default CommentForm;
