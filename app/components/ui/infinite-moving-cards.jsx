@@ -82,7 +82,7 @@ export const InfiniteMovingCards = ({
           className="w-16 h-16 object-cover rounded-full mb-4"
         />
         <div>
-        <h3 className="text-lg font-bold text-center">"{item.quote}"</h3>
+        <h3 className="text-lg font-bold text-center">&quot;{item.quote}&quot;</h3>
         </div>
         <div className="text-gray-400 mt-2">
           — {item.author}
