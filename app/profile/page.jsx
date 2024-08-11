@@ -35,7 +35,7 @@ export default function Profile() {
             style={{ width: "auto", height: 250 }}
           />
         </div>
-        <h1 className="text-2xl font-bold text-yellow-400">{session.user.name}</h1>
+        <h1 className="text-4xl font-bold text-yellow-400">{session.user.name}</h1>
         <p className="text-lg text-gray-500">{session.user.email}</p>
     </div>
   );
