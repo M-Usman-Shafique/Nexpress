@@ -1,7 +1,7 @@
 "use client";
 import * as React from "react"
 import * as SheetPrimitive from "@radix-ui/react-dialog"
-import { X } from "lucide-react"
+import { RxCross2 } from "react-icons/rx";
 import { cn } from "@/lib/utils"
 import { cva } from "class-variance-authority"
 
@@ -49,7 +49,7 @@ const SheetContent = React.forwardRef(({ side = "right", className, children, ..
       {/* <SheetPrimitive.Close
         className="absolute right-4 top-1 rounded-sm opacity-70 ring-offset-background transition-opacity hover:opacity-100 focus:outline-none focus:ring-1 focus:ring-slate-100 disabled:pointer-events-none data-[state=open]:bg-secondary"
       >
-        <X className="h-4 w-4" />
+        <RxCross2 className="h-4 w-4" />
         <span className="sr-only">Close</span>
       </SheetPrimitive.Close> */}
     </SheetPrimitive.Content>

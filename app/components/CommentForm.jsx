@@ -10,8 +10,8 @@ import {
 import { createCommentMutation } from "@/app/utils/graphqlRequest";
 import { decodeBase64Id } from "@/app/utils/decodeUtils";
 import { useSession } from "next-auth/react";
-import { FontAwesomeIcon } from "@fortawesome/react-fontawesome";
-import { faPaperPlane, faSpinner } from "@fortawesome/free-solid-svg-icons";
+import { BiLoaderCircle } from "react-icons/bi";
+import { FaPaperPlane } from "react-icons/fa6";
 import { useToast } from "@/app/components/ui/use-toast"
 
 
@@ -142,9 +142,9 @@ const CommentForm = forwardRef(
           className="btn-send absolute top-10 right-6 transform -translate-y-1/2 h-11 w-11 flex text-center items-center justify-center rounded-full bg-none text-slate-400 text-xl transition duration-300 ease-in-out font-bold hover:text-slate-300"
         >
           {loading ? (
-            <FontAwesomeIcon icon={faSpinner} spin />
+            <BiLoaderCircle spin />
           ) : (
-            <FontAwesomeIcon icon={faPaperPlane} />
+            <FaPaperPlane />
           )}
         </button>
         </div>

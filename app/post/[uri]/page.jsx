@@ -4,9 +4,11 @@ import CommentForm from "@/app/components/CommentForm";
 import CommentList from "@/app/components/CommentList";
 import { useSession } from "next-auth/react";
 import { getPostWithCommentsAndAllPosts } from "@/app/utils/graphqlRequest";
-import { FontAwesomeIcon } from "@fortawesome/react-fontawesome";
-import { faComment, faThumbsUp } from "@fortawesome/free-solid-svg-icons";
+import { FaRegComment } from "react-icons/fa";
 import { format } from "date-fns";
+import { FaComment } from "react-icons/fa";
+import { FaThumbsUp } from "react-icons/fa6";
+import { FaRegThumbsUp } from "react-icons/fa";
 import { useToast } from "@/app/components/ui/use-toast";
 
 import {
@@ -158,54 +160,61 @@ export default function Post({ params }) {
     <main>
       <div className="container max-w-[70%] mx-auto p-5">
         <div className="mb-5">
-        <BackgroundGradient>
-        <div className="post-container border border-[#30363d] rounded-b-none rounded-lg overflow-hidden shadow-md p-5 bg-gray-900">
-          {post.featuredImage && post.featuredImage.node && (
-            <div className="relative aspect-w-16 aspect-h-9">
-              <img
-                src={post.featuredImage.node.sourceUrl}
-                alt={post.featuredImage.node.altText}
-                loading="lazy"
-                className="object-cover w-full h-full"
-              />
+          <BackgroundGradient>
+            <div className="post-container border border-[#30363d] rounded-b-none rounded-lg overflow-hidden shadow-md p-5 bg-gray-900">
+              {post.featuredImage && post.featuredImage.node && (
+                <div className="relative aspect-w-16 aspect-h-9">
+                  <img
+                    src={post.featuredImage.node.sourceUrl}
+                    alt={post.featuredImage.node.altText}
+                    loading="lazy"
+                    className="object-cover w-full h-full"
+                  />
+                </div>
+              )}
+              <h1 className="text-3xl font-bold mt-4">{post.title}</h1>
+              <div className="mt-2 mb-7 text-gray-400 text-base">
+                {format(new Date(post.date), "MMM d, yyyy")} — by{" "}
+                {post.author.node.name} in{" "}
+                {post.categories.nodes
+                  .map((category) => category.name)
+                  .join(", ")}
+              </div>
+              <div dangerouslySetInnerHTML={{ __html: post.content }} />
+              <div className="flex gap-3 justify-end">
+                <div className="flex items-center text-gray-500">
+                  <FaThumbsUp className="mr-1" />
+                  <span>{likeCount}</span>
+                </div>
+                <div className="flex items-center text-gray-500">
+                  <FaComment className="mr-1" />
+                  <span>{commentCount}</span>
+                </div>
+              </div>
             </div>
-          )}
-          <h1 className="text-3xl font-bold mt-4">{post.title}</h1>
-          <div className="mt-2 mb-7 text-gray-400 text-base">
-            {format(new Date(post.date), "MMM d, yyyy")} — by{" "}
-            {post.author.node.name} in{" "}
-            {post.categories.nodes.map((category) => category.name).join(", ")}
-          </div>
-          <div dangerouslySetInnerHTML={{ __html: post.content }} />
-          <div className="flex gap-3 justify-end">
-            <div className="flex items-center text-gray-500">
-              <FontAwesomeIcon icon={faThumbsUp} className="mr-1" />
-              <span>{likeCount}</span>
+            <div className="flex flex-col sm:flex-row">
+              <button
+                onClick={handleLike}
+                className="btn-like flex flex-1 justify-center items-center p-4 text-xl font-bold bg-gray-900 hover:bg-gray-800 rounded-bl-lg"
+              >
+                {liked ? (
+                  <FaThumbsUp
+                    className="text-blue-500"
+                  />
+                ) : (
+                  <FaRegThumbsUp
+                    className="text-gray-400"
+                  />
+                )}
+              </button>
+              <button
+                onClick={handleComment}
+                className="btn-cmnt flex flex-1 justify-center items-center p-4 text-xl font-bold bg-gray-900 hover:bg-gray-800 rounded-br-lg"
+              >
+                <FaRegComment className="text-gray-400" />
+              </button>
             </div>
-            <div className="flex items-center text-gray-500">
-              <FontAwesomeIcon icon={faComment} className="mr-1" />
-              <span>{commentCount}</span>
-            </div>
-          </div>
-        </div>
-        <div className="flex flex-col sm:flex-row">
-          <button
-            onClick={handleLike}
-            className="btn-like flex-1 p-4 text-xl font-bold bg-gray-900 hover:bg-gray-800 rounded-bl-lg"
-          >
-            <FontAwesomeIcon
-              icon={faThumbsUp}
-              className={`${liked ? "text-blue-500" : "text-gray-400"}`}
-            />
-          </button>
-          <button
-            onClick={handleComment}
-            className="btn-cmnt flex-1 p-4 text-xl font-bold bg-gray-900 hover:bg-gray-800 rounded-br-lg"
-          >
-            <FontAwesomeIcon icon={faComment} className="text-gray-400" />
-          </button>
-        </div>
-        </BackgroundGradient>
+          </BackgroundGradient>
         </div>
         {session && (
           <CommentForm
@@ -221,8 +230,7 @@ export default function Post({ params }) {
           onCommentDeleted={handleCommentDeleted}
         />
       </div>
-      {/* <OtherPosts posts={allPosts} /> */}
-      <Carousel />
+      <OtherPosts posts={allPosts} />
     </main>
   );
 }

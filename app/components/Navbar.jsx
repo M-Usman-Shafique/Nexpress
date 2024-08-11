@@ -1,6 +1,6 @@
 // app/components/Navbar.jsx
 import Link from "next/link";
-// import {Link} from "react-scroll"
+import { RiLogoutCircleLine } from "react-icons/ri";
 import Image from "next/image";
 import {
   DropdownMenu,
@@ -14,12 +14,14 @@ import { Avatar, AvatarFallback } from "@/app/components/nav/avatar";
 import { Sheet, SheetTrigger, SheetContent } from "@/app/components/nav/sheet";
 import { useSession, signOut, signIn } from "next-auth/react";
 import Logo from "@/public/logo.png";
-import { FontAwesomeIcon } from "@fortawesome/react-fontawesome";
-import { faPowerOff, faBlog } from "@fortawesome/free-solid-svg-icons";
-import { Home } from "lucide-react";
+import { RiBloggerLine } from "react-icons/ri";
+import { AiOutlineHome } from "react-icons/ai";
+import Menu from "./Menu";
+import { usePathname } from "next/navigation";
 
 export default function Navbar() {
   const { data: session } = useSession();
+  const pathname = usePathname();
 
   const handleSignOut = async () => {
     await signOut();
@@ -30,7 +32,7 @@ export default function Navbar() {
   };
 
   return (
-    <header className="glass-navbar fixed top-0 left-0 right-0 z-50 flex h-16 w-full items-center justify-between md:px-6 lg:px-6 sm:px-8">
+    <header id="navi" className="glass-navbar fixed top-0 left-0 right-0 z-50 flex h-16 w-full items-center justify-between md:px-6 lg:px-6 sm:px-8">
       <Link href="/" className="flex items-center gap-1" prefetch={false}>
         <Image
           src={Logo}
@@ -45,21 +47,26 @@ export default function Navbar() {
           <span className="text-slate-300">Press</span>
         </h3>
       </Link>
-      <nav className="hidden items-center gap-2 lg:flex">
-        <Link
-          href="/"
-          className="inline-flex h-9 items-center justify-center rounded-md bg-background px-4 py-2 text-lg font-medium transition-colors hover:bg-[#30363d] hover:text-accent-foreground focus:bg-accent focus:text-accent-foreground focus:outline-none disabled:pointer-events-none disabled:opacity-50 data-[active]:bg-accent/50 data-[state=open]:bg-accent/50"
-          prefetch={false}
-        >
-          Home
-        </Link>
-        <Link
-          href="/posts"
-          className="inline-flex h-9 items-center justify-center rounded-md bg-background px-4 py-2 text-lg font-medium transition-colors hover:bg-[#30363d] hover:text-accent-foreground focus:bg-accent focus:text-accent-foreground focus:outline-none disabled:pointer-events-none disabled:opacity-50 data-[active]:bg-accent/50 data-[state=open]:bg-accent/50"
-          prefetch={false}
-        >
-          Blog
-        </Link>
+      {pathname === "/" && <Menu />}
+      <nav className="hidden items-center gap-5 lg:flex">
+        {/* {pathname !== "/" && (
+          <> */}
+            <Link
+              href="/"
+              className="inline-flex h-9 items-center justify-center rounded-md bg-background py-2 text-lg font-medium transition-colors hover:bg-[#30363d] hover:text-accent-foreground focus:bg-accent focus:text-accent-foreground focus:outline-none disabled:pointer-events-none disabled:opacity-50 data-[active]:bg-accent/50 data-[state=open]:bg-accent/50"
+              prefetch={false}
+            >
+              Home
+            </Link>
+            <Link
+              href="/posts"
+              className="inline-flex h-9 items-center justify-center rounded-md bg-background py-2 text-lg font-medium transition-colors hover:bg-[#30363d] hover:text-accent-foreground focus:bg-accent focus:text-accent-foreground focus:outline-none disabled:pointer-events-none disabled:opacity-50 data-[active]:bg-accent/50 data-[state=open]:bg-accent/50"
+              prefetch={false}
+            >
+              Blog
+            </Link>
+          {/* </>
+        )} */}
         {session ? (
           <DropdownMenu>
             <DropdownMenuTrigger asChild>
@@ -92,9 +99,9 @@ export default function Navbar() {
               <DropdownMenuSeparator />
               <DropdownMenuItem
                 onClick={handleSignOut}
-                className="cursor-pointer hover:bg-red-600 text-base"
+                className="flex items-center cursor-pointer hover:bg-red-600 text-base"
               >
-                <FontAwesomeIcon icon={faPowerOff} className="mr-2" /> Sign out
+                <RiLogoutCircleLine className="mr-2" /> Sign out
               </DropdownMenuItem>
             </DropdownMenuContent>
           </DropdownMenu>
@@ -123,7 +130,7 @@ export default function Navbar() {
                 className="inline-flex items-center justify-center rounded-md bg-background p-2 text-base font-medium transition-colors hover:bg-[#30363d] hover:text-accent-foreground focus:bg-accent focus:text-accent-foreground focus:outline-none disabled:pointer-events-none disabled:opacity-50 data-[active]:bg-accent/50 data-[state=open]:bg-accent/50"
                 prefetch={false}
               >
-                <Home height={22} width={22} className="mr-1" />
+                <AiOutlineHome className="text-xl mr-1" />
                 Home
               </Link>
               <Link
@@ -131,7 +138,7 @@ export default function Navbar() {
                 className="inline-flex items-center justify-center rounded-md bg-background p-2 text-base font-medium transition-colors hover:bg-[#30363d] hover:text-accent-foreground focus:bg-accent focus:text-accent-foreground focus:outline-none disabled:pointer-events-none disabled:opacity-50 data-[active]:bg-accent/50 data-[state=open]:bg-accent/50"
                 prefetch={false}
               >
-                <FontAwesomeIcon icon={faBlog} className="text-xl mr-1" /> Blog
+                <RiBloggerLine className="text-xl mr-1" /> Blog
               </Link>
               {session ? (
                 <DropdownMenu>
@@ -179,13 +186,9 @@ export default function Navbar() {
                     <DropdownMenuSeparator />
                     <DropdownMenuItem
                       onClick={handleSignOut}
-                      className="cursor-pointer hover:bg-red-600"
+                      className="flex items-center cursor-pointer text-base hover:bg-red-600"
                     >
-                      <FontAwesomeIcon
-                        icon={faPowerOff}
-                        className="text-base mr-2"
-                      />{" "}
-                      Sign Out
+                      <RiLogoutCircleLine className="mr-1" /> Sign Out
                     </DropdownMenuItem>
                   </DropdownMenuContent>
                 </DropdownMenu>

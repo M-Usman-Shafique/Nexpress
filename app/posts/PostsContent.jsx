@@ -2,13 +2,10 @@
 import { useState, useEffect } from "react";
 import { getPosts } from "@/app/utils/graphqlRequest";
 import { getLikeCount, getCommentCount } from "@/services/commentsService";
-import { FontAwesomeIcon } from "@fortawesome/react-fontawesome";
-import {
-  faColumns,
-  faComment,
-  faList,
-  faThumbsUp,
-} from "@fortawesome/free-solid-svg-icons";
+import { FaListAlt } from "react-icons/fa";
+import { IoGrid } from "react-icons/io5";
+import { FaComment } from "react-icons/fa";
+import { FaThumbsUp } from "react-icons/fa6";
 import { format } from "date-fns";
 import Link from "next/link";
 import Loading from "@/app/components/Loading";
@@ -55,7 +52,7 @@ export default function PostsContent({ posts: initialPosts }) {
 
   if (!posts) {
     return (
-      <div className="flex justify-center items-center min-h-screen">
+      <div>
         <Loading />
       </div>
     );
@@ -64,16 +61,14 @@ export default function PostsContent({ posts: initialPosts }) {
   return (
     <div className="">
       <div className="list-view flex justify-center mb-4">
-        <FontAwesomeIcon
-          icon={faList}
+        <FaListAlt
           className={`mr-2 cursor-pointer ${
             !isGrid ? "text-gray-300" : "text-gray-500"
           }`}
           onClick={() => handleLayoutChange("list")}
           title="List"
         />
-        <FontAwesomeIcon
-          icon={faColumns}
+        <IoGrid
           className={`ml-2 cursor-pointer ${
             isGrid ? "text-gray-300" : "text-gray-500"
           }`}
@@ -85,53 +80,53 @@ export default function PostsContent({ posts: initialPosts }) {
         <div className="container posts-card mx-auto px-4 sm:px-6 lg:px-10">
           <div className="grid gap-7 mt-5 grid-cols-[repeat(auto-fit,minmax(290px,1fr))]">
             {posts.map((post) => (
-                  <div
-                    key={post.uri}
-                    className="card rounded-md overflow-hidden shadow-md bg-gray-900 group"
-                  >
-                    <Link
-                      href={`/post/${post.uri}`}
-                      className="no-underline text-[#E6EDF3]"
-                    >
-                      <div className="post-image relative overflow-hidden">
-                        {post.featuredImage && post.featuredImage.node && (
-                          <img
-                            src={post.featuredImage.node.sourceUrl}
-                            alt={post.featuredImage.node.altText}
-                            className="w-full h-auto object-cover transition-transform duration-500 transform group-hover:scale-110"
-                          />
-                        )}
-                      </div>
-                      <div className="px-5">
-                        <div className="pt-4">
-                          <h3 className="text-lg font-bold">{post.title}</h3>
-                        </div>
-                        <div className="pb-3 pt-1 text-gray-400 text-base">
-                          {format(new Date(post.date), "MMM d, yyyy")} — by{" "}
-                          {post.author.node.name} in{" "}
-                          {post.categories.nodes
-                            .map((category) => category.name)
-                            .join(", ")}
-                        </div>
-                        <div
-                          className="text-base"
-                          dangerouslySetInnerHTML={{
-                            __html: post.content.slice(0, 200) + "...",
-                          }}
-                        />
-                      </div>
-                      <div className="flex justify-end gap-2 items-center text-gray-500 px-4 py-2">
-                        <div className="flex items-center">
-                          <FontAwesomeIcon icon={faThumbsUp} className="mr-1" />
-                          <span>{post.likeCount || 0}</span>
-                        </div>
-                        <div className="flex items-center">
-                          <FontAwesomeIcon icon={faComment} className="mr-1" />
-                          <span>{post.commentCount || 0}</span>
-                        </div>
-                      </div>
-                    </Link>
+              <div
+                key={post.uri}
+                className="card rounded-md overflow-hidden shadow-md bg-gray-900 group"
+              >
+                <Link
+                  href={`/post/${post.uri}`}
+                  className="no-underline text-[#E6EDF3]"
+                >
+                  <div className="post-image relative overflow-hidden">
+                    {post.featuredImage && post.featuredImage.node && (
+                      <img
+                        src={post.featuredImage.node.sourceUrl}
+                        alt={post.featuredImage.node.altText}
+                        className="w-full h-auto object-cover transition-transform duration-500 transform group-hover:scale-110"
+                      />
+                    )}
                   </div>
+                  <div className="px-5">
+                    <div className="pt-4">
+                      <h3 className="text-lg font-bold">{post.title}</h3>
+                    </div>
+                    <div className="pb-3 pt-1 text-gray-400 text-base">
+                      {format(new Date(post.date), "MMM d, yyyy")} — by{" "}
+                      {post.author.node.name} in{" "}
+                      {post.categories.nodes
+                        .map((category) => category.name)
+                        .join(", ")}
+                    </div>
+                    <div
+                      className="text-base"
+                      dangerouslySetInnerHTML={{
+                        __html: post.content.slice(0, 200) + "...",
+                      }}
+                    />
+                  </div>
+                  <div className="flex justify-end gap-3 items-center text-gray-500 px-4 py-2">
+                    <div className="flex items-center">
+                      <FaThumbsUp className="text-lg mr-1" />
+                      <span>{post.likeCount || 0}</span>
+                    </div>
+                    <div className="flex items-center">
+                      <FaComment className="mr-1" />
+                      <span>{post.commentCount || 0}</span>
+                    </div>
+                  </div>
+                </Link>
+              </div>
             ))}
           </div>
         </div>
@@ -173,15 +168,13 @@ export default function PostsContent({ posts: initialPosts }) {
                           />
                           <div className="flex justify-start gap-3 items-center text-gray-500 mt-4">
                             <div className="flex items-center">
-                              <FontAwesomeIcon
-                                icon={faThumbsUp}
+                              <FaThumbsUp
                                 className="mr-1"
                               />
                               <span>{post.likeCount || 0}</span>
                             </div>
                             <div className="flex items-center">
-                              <FontAwesomeIcon
-                                icon={faComment}
+                              <FaComment
                                 className="mr-1"
                               />
                               <span>{post.commentCount || 0}</span>
