@@ -4,8 +4,9 @@ import { useSession } from "next-auth/react";
 import { useRouter } from "next/navigation";
 import { useEffect } from "react";
 import Loading from "../components/Loading";
+import Particles from "../components/ui/Particles";
 
-function Profile() {
+export default function Profile() {
   const { data: session, status } = useSession();
   const router = useRouter();
 
@@ -24,21 +25,18 @@ function Profile() {
   }
 
   return (
-    <div className="flex flex-col justify-center items-center h-[50vh]">
-      <>
+    <div className="z-10 bg-[#000121] flex flex-col items-center h-screen">
+      <Particles />
         <div className="profile-avatar">
           <img
             src={session.user.image}
             alt="Profile Avatar"
             className="rounded-full"
-            style={{ width: "auto", height: 120 }}
+            style={{ width: "auto", height: 250 }}
           />
         </div>
-        <h1 className="text-2xl font-bold">{session.user.name}</h1>
+        <h1 className="text-2xl font-bold text-yellow-400">{session.user.name}</h1>
         <p className="text-lg text-gray-500">{session.user.email}</p>
-      </>
     </div>
   );
 }
-
-export default Profile;
