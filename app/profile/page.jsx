@@ -32,7 +32,7 @@ export default function Profile() {
             src={session.user.image}
             alt="Profile Avatar"
             className="rounded-full"
-            style={{ width: "auto", height: 250 }}
+            style={{ width: "auto", height: 200 }}
           />
         </div>
         <h1 className="text-4xl font-bold text-yellow-400">{session.user.name}</h1>

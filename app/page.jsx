@@ -26,13 +26,12 @@
 
 
 
-
 "use client";
 import { IconCloudDemo } from "./components/ui/IconCloudDemo";
 import Carousel from "./components/ui/Carousel";
 import Hero from "./components/ui/Hero";
 
-export default function Page() {
+export default function Home() {
   return (
     <main className="flex flex-col justify-center items-center min-h-screen p-4 overflow-hidden">
       <div id="hero" className="flex flex-col justify-center items-center gap-10 md:gap-20 w-full" style={{ height: 'calc(100vh - 9.5rem)' }}>

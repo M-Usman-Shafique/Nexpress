@@ -10,7 +10,7 @@ const Particles = () => {
       window.particlesJS('particles-js', {
         particles: {
           number: {
-            value: 274,
+            value: 200,
             density: { enable: true, value_area: 800 },
           },
           color: { value: '#ffffff' },
@@ -33,7 +33,7 @@ const Particles = () => {
           },
           move: {
             enable: true,
-            speed: 6,
+            speed: 3,
             direction: 'none',
           },
         },
