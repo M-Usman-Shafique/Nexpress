@@ -3,6 +3,7 @@ import { ImArrowUp2 } from "react-icons/im";
 import { FaFacebookF } from "react-icons/fa";
 import { CiLinkedin } from "react-icons/ci";
 import { FaXTwitter } from "react-icons/fa6";
+import { FaGithub } from "react-icons/fa";
 
 export default function Footer() {
   const handleScrollTop = () => {
@@ -22,7 +23,7 @@ export default function Footer() {
           About
         </Link>
         <Link className="link link-hover" href="#">
-          Contact us
+          Contact Us
         </Link>
         <Link className="link link-hover" href="#">
           Privacy Policy
@@ -31,7 +32,7 @@ export default function Footer() {
           Feedback
         </Link>
       </nav>
-      <nav className="flex justify-center items-center space-x-4 mb-4">
+      <nav className="flex justify-center items-center gap-5 mb-4">
         <Link href="#" className="fill-current text-gray-400 hover:text-white text-2xl">
         <FaFacebookF />
         </Link>
@@ -40,6 +41,9 @@ export default function Footer() {
         </Link>
         <Link href="#" className="fill-current text-gray-400 hover:text-white text-2xl">
         <FaXTwitter />
+        </Link>
+        <Link href="#" className="fill-current text-gray-400 hover:text-white text-3xl">
+        <FaGithub />
         </Link>
       </nav>
       <aside className="text-center text-gray-400">
