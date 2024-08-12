@@ -127,7 +127,6 @@ body {
   background: linear-gradient(30deg, #54a6bf, #033872);
 }
 
-/* styles/globals.css */
 #particles-js {
   position: absolute;
   width: 100%;
@@ -157,4 +156,43 @@ body {
 
 .js-count-particles {
   font-size: 1.1em;
+}
+
+@keyframes slow-spin {
+  from {
+    transform: rotate(0deg);
+  }
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+.spin {
+  animation: slow-spin 20s linear infinite;
+}
+
+.moving-cards {
+  width: 240px; /* Increased width for better balance */
+  height: 300px; /* Decreased height for better balance */
+}
+
+@media (min-width: 640px) { /* Small screens and up */
+  .moving-cards {
+    width: 350px; /* Adjusted width for small screens */
+    height: 350px; /* Adjusted height for small screens */
+  }
+}
+
+@media (min-width: 768px) { /* Medium screens and up */
+  .moving-cards {
+    width: 350px; /* Adjusted width for medium screens */
+    height: 400px; /* Adjusted height for medium screens */
+  }
+}
+
+@media (min-width: 1024px) { /* Large screens and up */
+  .moving-cards {
+    width: 350px; /* Adjusted width for large screens */
+    height: 350px; /* Adjusted height for large screens */
+  }
 }

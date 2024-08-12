@@ -23,7 +23,6 @@ import { FIREBASE_URL } from "@/services/commentsService";
 import PostSkeleton from "@/app/components/PostSkeleton";
 import { BackgroundGradient } from "@/app/components/ui/background-gradient";
 import OtherPosts from "@/app/components/OtherPosts";
-import Carousel from "@/app/components/ui/Carousel";
 
 export default function Post({ params }) {
   const postUri = params.uri;

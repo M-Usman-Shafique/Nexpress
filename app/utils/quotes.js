@@ -11,7 +11,7 @@ export const quotes = [
     img: "/conf.png",
     quote:
       "The pessimist sees difficulty in every opportunity. The optimist sees opportunity in every difficulty.",
-    author: "Kong Qiu Confucius",
+    author: "Confucius",
   },
   {
     id: "3",
