@@ -70,7 +70,7 @@ export default function Post({ params }) {
 
   const handleLike = async () => {
     if (!session) {
-      window.scrollTo({ top: 0, behavior: "smooth" });
+      // window.scrollTo({ top: 0, behavior: "smooth" });
       toast({
         variant: "destructive",
         title: "Oops!",
@@ -138,7 +138,7 @@ export default function Post({ params }) {
 
   const handleComment = () => {
     if (!session) {
-      window.scrollTo({ top: 0, behavior: "smooth" });
+      // window.scrollTo({ top: 0, behavior: "smooth" });
       toast({
         variant: "destructive",
         title: "Oops!",
@@ -178,7 +178,7 @@ export default function Post({ params }) {
                   .join(", ")}
               </div>
               <div dangerouslySetInnerHTML={{ __html: post.content }} />
-              <div className="flex justify-end gap-3">
+              <div className="flex justify-end gap-3 pt-2">
                 <div className="flex items-center text-gray-500">
                   <FaThumbsUp className="mr-1" />
                   <span>{likeCount}</span>
@@ -192,7 +192,7 @@ export default function Post({ params }) {
             <div className="flex flex-col sm:flex-row">
               <button
                 onClick={handleLike}
-                className="flex flex-1 items-center justify-center bg-gray-900 p-4 text-xl sm:rounded-bl-md font-bold hover:bg-gray-800"
+                className="flex flex-1 items-center justify-center bg-gray-900 p-4 text-xl sm:rounded-bl-md font-bold hover:bg-gray-800 border border-b border-gray-800 sm:border-r sm:border-gray-800"
               >
                 {liked ? (
                   <FaThumbsUp className="text-blue-500" />
