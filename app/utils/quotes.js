@@ -44,6 +44,6 @@ export const quotes = [
     id: "7",
     img: "/roose.png",
     quote: "The only thing we have to fear is fear itself.",
-    author: "Franklin D. Roosevelt",
+    author: "Franklin Roosevelt",
   },
 ];

@@ -46,17 +46,6 @@ body {
   border: 1px solid rgba(255, 255, 255, 0.421);
 }
 
-.btn-cmnt {
-  border-bottom: 1px solid rgba(255, 255, 255, 0.18);
-  border-right: 1px solid rgba(255, 255, 255, 0.18);
-}
-
-.btn-like {
-  border-right: 1px solid rgba(255, 255, 255, 0.18);
-  border-left: 1px solid rgba(255, 255, 255, 0.18);
-  border-bottom: 1px solid rgba(255, 255, 255, 0.18);
-}
-
 @media (max-width: 1024px) {
   .list-view {
     display: none !important;
@@ -151,7 +140,6 @@ body {
   padding-bottom: 2px;
   font-family: Helvetica, Arial, sans-serif;
   font-weight: bold;
-  
 }
 
 .js-count-particles {
@@ -172,27 +160,27 @@ body {
 }
 
 .moving-cards {
-  width: 240px; /* Increased width for better balance */
-  height: 300px; /* Decreased height for better balance */
+  width: 300px;
+  height: 350px;
 }
 
-@media (min-width: 640px) { /* Small screens and up */
+@media (min-width: 640px) {
   .moving-cards {
-    width: 350px; /* Adjusted width for small screens */
-    height: 350px; /* Adjusted height for small screens */
+    width: 350px;
+    height: 400px;
   }
 }
 
-@media (min-width: 768px) { /* Medium screens and up */
+@media (min-width: 768px) {
   .moving-cards {
-    width: 350px; /* Adjusted width for medium screens */
-    height: 400px; /* Adjusted height for medium screens */
+    width: 350px;
+    height: 400px;
   }
 }
 
-@media (min-width: 1024px) { /* Large screens and up */
+@media (min-width: 1024px) {
   .moving-cards {
-    width: 350px; /* Adjusted width for large screens */
-    height: 350px; /* Adjusted height for large screens */
+    width: 350px;
+    height: 350px;
   }
 }

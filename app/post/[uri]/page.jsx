@@ -39,9 +39,8 @@ export default function Post({ params }) {
   useEffect(() => {
     const fetchPostAndComments = async () => {
       try {
-        const { post, allPosts } = await getPostWithCommentsAndAllPosts(
-          postUri
-        );
+        const { post, allPosts } =
+          await getPostWithCommentsAndAllPosts(postUri);
         setPost(post);
         setComments(post.comments.nodes);
         setAllPosts(allPosts.filter((p) => p.uri !== post.uri));
@@ -120,9 +119,8 @@ export default function Post({ params }) {
 
   const handleCommentAdded = async () => {
     try {
-      const { post: updatedPost } = await getPostWithCommentsAndAllPosts(
-        postUri
-      );
+      const { post: updatedPost } =
+        await getPostWithCommentsAndAllPosts(postUri);
       setComments(updatedPost.comments.nodes);
       await incrementCommentCount(post.id);
       const updatedCommentCount = await getCommentCount(post.id);
@@ -157,22 +155,22 @@ export default function Post({ params }) {
 
   return (
     <main>
-      <div className="container max-w-[70%] mx-auto p-5">
+      <div className="container mx-auto max-w-[70%] p-5">
         <div className="mb-5">
           <BackgroundGradient>
-            <div className="post-container border border-[#30363d] rounded-b-none rounded-lg overflow-hidden shadow-md p-5 bg-gray-900">
+            <div className="overflow-hidden rounded-lg rounded-b-none border border-[#30363d] bg-gray-900 p-5 shadow-md">
               {post.featuredImage && post.featuredImage.node && (
-                <div className="relative aspect-w-16 aspect-h-9">
+                <div className="aspect-w-16 aspect-h-9 relative">
                   <img
                     src={post.featuredImage.node.sourceUrl}
                     alt={post.featuredImage.node.altText}
                     loading="lazy"
-                    className="object-cover w-full h-full"
+                    className="h-full w-full object-cover"
                   />
                 </div>
               )}
-              <h1 className="text-3xl font-bold mt-4">{post.title}</h1>
-              <div className="mt-2 mb-7 text-gray-400 text-base">
+              <h1 className="mt-4 text-3xl font-bold">{post.title}</h1>
+              <div className="mb-7 mt-2 text-base text-gray-400">
                 {format(new Date(post.date), "MMM d, yyyy")} — by{" "}
                 {post.author.node.name} in{" "}
                 {post.categories.nodes
@@ -180,7 +178,7 @@ export default function Post({ params }) {
                   .join(", ")}
               </div>
               <div dangerouslySetInnerHTML={{ __html: post.content }} />
-              <div className="flex gap-3 justify-end">
+              <div className="flex justify-end gap-3">
                 <div className="flex items-center text-gray-500">
                   <FaThumbsUp className="mr-1" />
                   <span>{likeCount}</span>
@@ -194,21 +192,17 @@ export default function Post({ params }) {
             <div className="flex flex-col sm:flex-row">
               <button
                 onClick={handleLike}
-                className="btn-like flex flex-1 justify-center items-center p-4 text-xl font-bold bg-gray-900 hover:bg-gray-800 rounded-bl-lg"
+                className="flex flex-1 items-center justify-center bg-gray-900 p-4 text-xl sm:rounded-bl-md font-bold hover:bg-gray-800"
               >
                 {liked ? (
-                  <FaThumbsUp
-                    className="text-blue-500"
-                  />
+                  <FaThumbsUp className="text-blue-500" />
                 ) : (
-                  <FaRegThumbsUp
-                    className="text-gray-400"
-                  />
+                  <FaRegThumbsUp className="text-gray-400" />
                 )}
               </button>
               <button
                 onClick={handleComment}
-                className="btn-cmnt flex flex-1 justify-center items-center p-4 text-xl font-bold bg-gray-900 hover:bg-gray-800 rounded-br-lg"
+                className="flex flex-1 items-center justify-center bg-gray-900 p-4 rounded-b-md sm:rounded-br-md md:rounded-b-none text-xl font-bold hover:bg-gray-800"
               >
                 <FaRegComment className="text-gray-400" />
               </button>

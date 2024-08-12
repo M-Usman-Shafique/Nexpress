@@ -5,11 +5,15 @@ import Hero from "./components/ui/Hero";
 
 export default function Home() {
   return (
-    <main className="flex flex-col justify-center items-center min-h-screen p-4 overflow-hidden">
-      <div id="hero" className="flex flex-col justify-center items-center gap-10 md:gap-20 w-full" style={{ height: 'calc(100vh - 9.5rem)' }}>
+    <main className="flex min-h-screen flex-col items-center justify-center overflow-hidden p-4">
+      <div
+        id="hero"
+        className="flex w-full flex-col items-center justify-center gap-10 md:gap-20"
+        style={{ height: "calc(100vh - 9.5rem)" }}
+      >
         <Hero />
       </div>
-      <div id="cloud" className="w-full flex justify-center overflow-hidden">
+      <div id="cloud" className="flex w-full justify-center overflow-hidden">
         <IconCloudDemo />
       </div>
       <div id="card" className="w-full overflow-hidden">

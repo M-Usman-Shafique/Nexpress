@@ -21,7 +21,7 @@ async function fetchDynamicPosts() {
       const likeCount = await getLikeCount(post.id);
       const commentCount = await getCommentCount(post.id); // Fetch comment count from Firebase
       return { ...post, likeCount, commentCount };
-    })
+    }),
   );
 
   return postsWithCounts;
@@ -59,8 +59,8 @@ export default function PostsContent({ posts: initialPosts }) {
   }
 
   return (
-    <div className="">
-      <div className="list-view flex justify-center mb-4">
+    <div>
+      <div className="list-view mb-4 flex justify-center">
         <FaListAlt
           className={`mr-2 cursor-pointer ${
             !isGrid ? "text-gray-300" : "text-gray-500"
@@ -77,23 +77,23 @@ export default function PostsContent({ posts: initialPosts }) {
         />
       </div>
       {isGrid ? (
-        <div className="container posts-card mx-auto px-4 sm:px-6 lg:px-10">
-          <div className="grid gap-7 mt-5 grid-cols-[repeat(auto-fit,minmax(290px,1fr))]">
+        <div className="posts-card container mx-auto px-4 sm:px-6 lg:px-10">
+          <div className="mt-5 grid grid-cols-[repeat(auto-fit,minmax(290px,1fr))] gap-7">
             {posts.map((post) => (
               <div
                 key={post.uri}
-                className="card rounded-md overflow-hidden shadow-md bg-gray-900 group"
+                className="card group overflow-hidden rounded-md bg-gray-900 shadow-md"
               >
                 <Link
                   href={`/post/${post.uri}`}
-                  className="no-underline text-[#E6EDF3]"
+                  className="text-[#E6EDF3] no-underline"
                 >
                   <div className="post-image relative overflow-hidden">
                     {post.featuredImage && post.featuredImage.node && (
                       <img
                         src={post.featuredImage.node.sourceUrl}
                         alt={post.featuredImage.node.altText}
-                        className="w-full h-auto object-cover transition-transform duration-500 transform group-hover:scale-110"
+                        className="h-auto w-full transform object-cover transition-transform duration-500 group-hover:scale-110"
                       />
                     )}
                   </div>
@@ -101,7 +101,7 @@ export default function PostsContent({ posts: initialPosts }) {
                     <div className="pt-4">
                       <h3 className="text-lg font-bold">{post.title}</h3>
                     </div>
-                    <div className="pb-3 pt-1 text-gray-400 text-base">
+                    <div className="pb-3 pt-1 text-base text-gray-400">
                       {format(new Date(post.date), "MMM d, yyyy")} — by{" "}
                       {post.author.node.name} in{" "}
                       {post.categories.nodes
@@ -115,9 +115,9 @@ export default function PostsContent({ posts: initialPosts }) {
                       }}
                     />
                   </div>
-                  <div className="flex justify-end gap-3 items-center text-gray-500 px-4 py-2">
+                  <div className="flex items-center justify-end gap-3 px-4 py-2 text-gray-500">
                     <div className="flex items-center">
-                      <FaThumbsUp className="text-lg mr-1" />
+                      <FaThumbsUp className="mr-1 text-lg" />
                       <span>{post.likeCount || 0}</span>
                     </div>
                     <div className="flex items-center">
@@ -132,21 +132,21 @@ export default function PostsContent({ posts: initialPosts }) {
         </div>
       ) : (
         <div className="list-view container mx-auto px-4 sm:px-6 lg:px-32">
-          <div className="grid gap-3 mt-5 grid-cols-1">
+          <div className="mt-5 grid grid-cols-1 gap-3">
             {posts.map((post) => (
               <div
                 key={post.uri}
-                className="hover:-translate-x-10 duration-700 transform transition-transform"
+                className="transform transition-transform duration-700 hover:-translate-x-10"
               >
                 <BackgroundGradient>
-                  <div className="border border-[#30363d] rounded-md overflow-hidden shadow-sm bg-gray-900">
+                  <div className="overflow-hidden rounded-md border border-[#30363d] bg-gray-900 shadow-sm">
                     <Link
                       href={`/post/${post.uri}`}
-                      className="no-underline text-[#E6EDF3]"
+                      className="text-[#E6EDF3] no-underline"
                     >
-                      <div className="flex flex-col md:flex-row items-center ml-5">
+                      <div className="ml-5 flex flex-col items-center md:flex-row">
                         {post.featuredImage && post.featuredImage.node && (
-                          <div className="md:w-1/5 flex-shrink-0">
+                          <div className="flex-shrink-0 md:w-1/5">
                             <img
                               src={post.featuredImage.node.sourceUrl}
                               alt={post.featuredImage.node.altText}
@@ -154,7 +154,7 @@ export default function PostsContent({ posts: initialPosts }) {
                             />
                           </div>
                         )}
-                        <div className="md:w-4/5 p-4 flex flex-col justify-between">
+                        <div className="flex flex-col justify-between p-4 md:w-4/5">
                           <h3 className="text-xl font-bold">{post.title}</h3>
                           <div className="text-gray-400">
                             {format(new Date(post.date), "MMM d, yyyy")} — by{" "}
@@ -166,17 +166,13 @@ export default function PostsContent({ posts: initialPosts }) {
                               __html: post.content.slice(0, 200) + "...",
                             }}
                           />
-                          <div className="flex justify-start gap-3 items-center text-gray-500 mt-4">
+                          <div className="mt-4 flex items-center justify-start gap-3 text-gray-500">
                             <div className="flex items-center">
-                              <FaThumbsUp
-                                className="mr-1"
-                              />
+                              <FaThumbsUp className="mr-1" />
                               <span>{post.likeCount || 0}</span>
                             </div>
                             <div className="flex items-center">
-                              <FaComment
-                                className="mr-1"
-                              />
+                              <FaComment className="mr-1" />
                               <span>{post.commentCount || 0}</span>
                             </div>
                           </div>
