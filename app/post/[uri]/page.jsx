@@ -3,6 +3,7 @@ import { useEffect, useState, useRef } from "react";
 import CommentForm from "@/app/components/CommentForm";
 import CommentList from "@/app/components/CommentList";
 import { useSession } from "next-auth/react";
+import { useAuth } from "@/app/outh/AuthProvider";
 import { getPostWithCommentsAndAllPosts } from "@/app/utils/graphqlRequest";
 import { FaRegComment } from "react-icons/fa";
 import { format } from "date-fns";
@@ -30,6 +31,8 @@ export default function Post({ params }) {
   const [comments, setComments] = useState([]);
   const [allPosts, setAllPosts] = useState([]);
   const { data: session } = useSession();
+  const { user } = useAuth();
+  const userId = session?.user?.id || user?.uid;
   const [liked, setLiked] = useState(false);
   const commentFormRef = useRef(null);
   const [likeCount, setLikeCount] = useState(0);
@@ -45,8 +48,8 @@ export default function Post({ params }) {
         setComments(post.comments.nodes);
         setAllPosts(allPosts.filter((p) => p.uri !== post.uri));
 
-        if (session) {
-          const likedPosts = await getLikeState(session.user.id);
+        if (session || user) {
+          const likedPosts = await getLikeState(userId);
           setLiked(likedPosts.includes(post.id));
         }
 
@@ -62,14 +65,14 @@ export default function Post({ params }) {
     };
 
     fetchPostAndComments();
-  }, [postUri, session]);
+  }, [postUri, session, user]);
 
   useEffect(() => {
     window.scrollTo(0, 0);
   }, [postUri]);
 
   const handleLike = async () => {
-    if (!session) {
+    if (!session || !user) {
       // window.scrollTo({ top: 0, behavior: "smooth" });
       toast({
         variant: "destructive",
@@ -80,8 +83,8 @@ export default function Post({ params }) {
       const newLikedState = !liked;
       setLiked(newLikedState);
 
-      const url = `${FIREBASE_URL}/likedPosts/${session.user.id}/${post.id}.json`;
-      const postLikesUrl = `${FIREBASE_URL}/postLikes/${post.id}/${session.user.id}.json`;
+      const url = `${FIREBASE_URL}/likedPosts/${userId}/${post.id}.json`;
+      const postLikesUrl = `${FIREBASE_URL}/postLikes/${post.id}/${userId}.json`;
 
       if (newLikedState) {
         await fetch(url, {
@@ -137,13 +140,15 @@ export default function Post({ params }) {
   };
 
   const handleComment = () => {
-    if (!session) {
+    if (!session || !user) {
       // window.scrollTo({ top: 0, behavior: "smooth" });
       toast({
+
         variant: "destructive",
         title: "Oops!",
         description: "Sign in first to comment on a post.",
       });
+      // return;
     } else {
       commentFormRef.current.focusTextarea();
     }
@@ -158,7 +163,7 @@ export default function Post({ params }) {
       <div className="container mx-auto max-w-[70%] p-5">
         <div className="mb-5">
           <BackgroundGradient>
-            <div className="overflow-hidden rounded-lg rounded-b-none border border-[#30363d] bg-gray-900 p-5 shadow-md">
+            <div className="overflow-hidden rounded-lg rounded-b-none border border-[#30363d] bg-gray-900 px-4 py-3 shadow-md">
               {post.featuredImage && post.featuredImage.node && (
                 <div className="aspect-w-16 aspect-h-9 relative">
                   <img
@@ -209,7 +214,7 @@ export default function Post({ params }) {
             </div>
           </BackgroundGradient>
         </div>
-        {session && (
+        {(session || user) && (
           <CommentForm
             postUri={post.id}
             ref={commentFormRef}

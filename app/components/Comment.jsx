@@ -1,6 +1,7 @@
 // app/components/Comment.jsx
 import { useState, useRef, useEffect } from "react";
 import { useSession } from "next-auth/react";
+import { useAuth } from "../outh/AuthProvider";
 import { formatDistanceToNow } from "date-fns";
 import { adjustDate } from "@/app/utils/adjustDate";
 import CommentForm from "./CommentForm";
@@ -15,7 +16,8 @@ function Comment({ comment, postId, onDelete, onCommentAdded, children }) {
   const [showReplyForm, setShowReplyForm] = useState(false);
   const commentFormRef = useRef(null);
   const { data: session } = useSession();
-  const isOwner = session && session.user.name === name;
+  const { user } = useAuth();
+  const isOwner = (session && session.user.name === name) || (user && user.displayName === name);
   const [isDialogOpen, setIsDialogOpen] = useState(false);
   const { toast } = useToast();
 
@@ -65,14 +67,26 @@ function Comment({ comment, postId, onDelete, onCommentAdded, children }) {
         cancelText: "Cancel",
       };
 
+      const getAvatar = () => {
+        if (session && session.user.name === name && session.user.image) {
+          return session.user.image;
+        } else if (user && user.displayName === name && user.photoURL) {
+          return user.photoURL;
+        } else if (comment.author.node.avatar.url) {
+          return comment.author.node.avatar.url;
+        } else {
+          return null;
+        }
+      };
+
       return (
         <div className="comment-card flex flex-col">
             <BackgroundGradient>
               <div className="border border-gray-700 rounded-lg p-5 shadow-sm bg-gray-900 break-words">
                 <div className="flex items-center mb-2">
-                  {avatar ? (
+                {getAvatar() ? (
                     <img
-                      src={avatar.url}
+                      src={getAvatar()}
                       alt={name}
                       className="rounded-full w-auto h-9 mr-2"
                     />
@@ -88,7 +102,7 @@ function Comment({ comment, postId, onDelete, onCommentAdded, children }) {
                 </div>
                 <div dangerouslySetInnerHTML={{ __html: comment.content }} />
                 <div className="flex gap-2 mt-3">
-                  {session && (
+                {(session || user) && (
                     <>
                       <button
                         onClick={handleReplyClick}

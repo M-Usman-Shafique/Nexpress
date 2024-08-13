@@ -10,6 +10,7 @@ import {
 import { createCommentMutation } from "@/app/utils/graphqlRequest";
 import { decodeBase64Id } from "@/app/utils/decodeUtils";
 import { useSession } from "next-auth/react";
+import { useAuth } from "@/app/outh/AuthProvider";
 import { BiLoaderCircle } from "react-icons/bi";
 import { FaPaperPlane } from "react-icons/fa6";
 import { useToast } from "@/app/components/ui/use-toast"
@@ -23,6 +24,9 @@ const CommentForm = forwardRef(
     const [error, setError] = useState(null);
     const textareaRef = useRef(null);
     const { data: session } = useSession();
+    const { user } = useAuth();
+    const name = session?.user?.name || user?.displayName;
+    const email = session?.user?.email || user?.email;
     const { toast } = useToast()
 
     useEffect(() => {
@@ -30,7 +34,7 @@ const CommentForm = forwardRef(
         const timer = setTimeout(() => {
           setError(null);
           setMessage(null);
-        }, 3000); // 3 seconds
+        }, 3000);
         return () => clearTimeout(timer);
       }
     }, [error, message]);
@@ -56,17 +60,27 @@ const CommentForm = forwardRef(
         toast({
           variant: "destructive",
           title: "Something went wrong!",
-          description: error,
-          // description: "Invalid post ID.",
+          description: "Invalid post ID.",
         })
         setLoading(false);
         return;
       }
 
+      // if (!name || !email) {
+      //   setError("User information is missing.");
+      //   toast({
+      //     variant: "destructive",
+      //     title: "Something went wrong!",
+      //     description: "User information is missing.",
+      //   });
+      //   setLoading(false);
+      //   return;
+      // }
+
       try {
         const response = await createCommentMutation(
-          session.user.name,
-          session.user.email,
+          name,
+          email,
           postId,
           comment,
           parentId
