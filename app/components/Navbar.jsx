@@ -64,6 +64,10 @@ export default function Navbar() {
     }
   };
 
+  const closeSheet = () => {
+    document.querySelector("[data-state=open]").click();
+  };
+
   return (
     <header
       id="navi"
@@ -106,10 +110,13 @@ export default function Navbar() {
                 {session?.user?.image || user?.photoURL ? (
                   <img
                     src={session?.user?.image || user?.photoURL}
-                    alt={session?.user?.name || user?.displayName || "User Avatar"}
+                    alt={
+                      session?.user?.name || user?.displayName || "User Avatar"
+                    }
                     className="h-full w-full object-cover"
                   />
-                ) : (
+                )
+                : (
                   <span className="text-xl font-semibold text-white">
                     {session?.user?.name?.[0] || user?.displayName?.[0]}
                   </span>
@@ -121,12 +128,16 @@ export default function Navbar() {
             </DropdownMenuTrigger>
             <DropdownMenuContent align="end">
               <Link href="/profile" prefetch={false}>
-                <div className="flex items-center gap-2 p-2 hover:bg-gray-600">
+                <div className="flex items-center gap-2 px-2 py-1 hover:bg-gray-800">
                   <Avatar className="h-8 w-8">
                     {session?.user?.image || user?.photoURL ? (
                       <img
                         src={session?.user?.image || user?.photoURL}
-                        alt={session?.user?.name || user?.displayName || "User Avatar"}
+                        alt={
+                          session?.user?.name ||
+                          user?.displayName ||
+                          "User Avatar"
+                        }
                         className="h-full w-full object-cover"
                       />
                     ) : (
@@ -168,17 +179,17 @@ export default function Navbar() {
                 ref={signInRef}
                 className="absolute right-5 top-16 rounded-md bg-gray-950 px-2 py-1 text-white shadow-lg ring-1 ring-gray-200 ring-opacity-80"
               >
-                <div>
+                <div className="p-1">
                   <button
                     onClick={() => handleProviderSignIn("google")}
-                    className="flex w-full items-center gap-2 py-2 text-left text-base hover:bg-gray-900"
+                    className="flex items-center gap-2 border-b border-gray-500 px-1 py-2 text-left text-base hover:bg-gray-900"
                   >
                     <FcGoogle className="h-auto w-6" />
                     Sign in with Google
                   </button>
                   <button
                     onClick={() => handleProviderSignIn("github")}
-                    className="flex w-full items-center gap-2 py-2 text-left text-base hover:bg-gray-900"
+                    className="flex items-center gap-2 px-1 py-2 text-left text-base hover:bg-gray-900"
                   >
                     <FaGithub className="h-auto w-6" />
                     Sign in with GitHub
@@ -201,6 +212,7 @@ export default function Navbar() {
             <div className="grid gap-5">
               <Link
                 href="/"
+                onClick={closeSheet}
                 className="bg-background hover:text-accent-foreground focus:bg-accent focus:text-accent-foreground data-[active]:bg-accent/50 data-[state=open]:bg-accent/50 inline-flex items-center justify-center rounded-md p-2 text-base font-medium transition-colors hover:bg-[#30363d] focus:outline-none disabled:pointer-events-none disabled:opacity-50"
                 prefetch={false}
               >
@@ -209,6 +221,7 @@ export default function Navbar() {
               </Link>
               <Link
                 href="/posts"
+                onClick={closeSheet}
                 className="bg-background hover:text-accent-foreground focus:bg-accent focus:text-accent-foreground data-[active]:bg-accent/50 data-[state=open]:bg-accent/50 inline-flex items-center justify-center rounded-md p-2 text-base font-medium transition-colors hover:bg-[#30363d] focus:outline-none disabled:pointer-events-none disabled:opacity-50"
                 prefetch={false}
               >
@@ -219,56 +232,68 @@ export default function Navbar() {
                 <DropdownMenu>
                   <DropdownMenuTrigger asChild>
                     <div className="flex cursor-pointer justify-center">
-                      <Avatar className="h-9 w-auto">
-                        {session?.user?.image || user?.photoURL ? (
-                          <img
-                            src={session?.user?.image || user?.photoURL}
-                            alt={session?.user?.name || user?.displayName || "User Avatar"}
-                            className="h-full w-full object-cover"
-                          />
-                        ) : (
-                          <span className="text-xl font-semibold text-white">
-                            {session?.user?.name?.[0] || user?.displayName?.[0]}
-                          </span>
-                        )}
-                        <AvatarFallback>
-                          {session?.user?.name?.[0] || user?.displayName?.[0]}
-                        </AvatarFallback>
-                      </Avatar>
+                    <Avatar className="h-9 w-auto">
+                {session?.user?.image || user?.photoURL ? (
+                  <img
+                    src={session?.user?.image || user?.photoURL}
+                    alt={
+                      session?.user?.name || user?.displayName || "User Avatar"
+                    }
+                    className="h-full w-full object-cover"
+                  />
+                )
+                : (
+                  <span className="text-xl font-semibold text-white">
+                    {session?.user?.name?.[0] || user?.displayName?.[0]}
+                  </span>
+                )}
+                <AvatarFallback>
+                  {session?.user?.name?.[0] || user?.displayName?.[0]}
+                </AvatarFallback>
+              </Avatar>
                     </div>
                   </DropdownMenuTrigger>
                   <DropdownMenuContent align="center">
-                    <div className="flex items-center gap-2 p-2 hover:bg-gray-600">
-                    <Link href="/profile" prefetch={false}>
-                <div className="flex items-center gap-2 p-2 hover:bg-gray-600">
-                  <Avatar className="h-8 w-8">
-                    {session?.user?.image || user?.photoURL ? (
-                      <img
-                        src={session?.user?.image || user?.photoURL}
-                        alt={session?.user?.name || user?.displayName || "User Avatar"}
-                        className="h-full w-full object-cover"
-                      />
-                    ) : (
-                      <span className="text-xl font-semibold text-white">
-                        {session?.user?.name?.[0] || user?.displayName?.[0]}
-                      </span>
-                    )}
-                  </Avatar>
-                  <div className="grid gap-0.5 leading-none">
-                    <div className="font-semibold">
-                      {session?.user?.name || user?.displayName}
-                    </div>
-                    <div className="text-muted-foreground text-sm">
-                      {session?.user?.email || user?.email}
-                    </div>
-                  </div>
-                </div>
-              </Link> 
+                    <div className="flex items-center gap-2 px-2 hover:bg-gray-800">
+                      <Link
+                        href="/profile"
+                        onClick={closeSheet}
+                        prefetch={false}
+                      >
+                        <div className="flex items-center gap-2 p-2 hover:bg-gray-800">
+                          <Avatar className="h-8 w-8">
+                            {session?.user?.image || user?.photoURL ? (
+                              <img
+                                src={session?.user?.image || user?.photoURL}
+                                alt={
+                                  session?.user?.name ||
+                                  user?.displayName ||
+                                  "User Avatar"
+                                }
+                                className="h-full w-full object-cover"
+                              />
+                            ) : (
+                              <span className="text-xl font-semibold text-white">
+                                {session?.user?.name?.[0] ||
+                                  user?.displayName?.[0]}
+                              </span>
+                            )}
+                          </Avatar>
+                          <div className="grid gap-0.5 leading-none">
+                            <div className="font-semibold">
+                              {session?.user?.name || user?.displayName}
+                            </div>
+                            <div className="text-muted-foreground text-sm">
+                              {session?.user?.email || user?.email}
+                            </div>
+                          </div>
+                        </div>
+                      </Link>
                     </div>
                     <DropdownMenuSeparator />
                     <DropdownMenuItem
                       onClick={handleSignOut}
-                      className="cursor-pointer hover:bg-red-600"
+                      className="cursor-pointer hover:bg-red-600 py-4"
                     >
                       <RiLogoutCircleLine className="mr-2" /> Sign Out
                     </DropdownMenuItem>
@@ -286,19 +311,19 @@ export default function Navbar() {
                   {isSignInOpen && (
                     <div
                       ref={signInRef}
-                      className="absolute left-10 top-48 rounded-md bg-gray-950 px-2 py-1 text-white shadow-lg ring-1 ring-gray-200 ring-opacity-80"
+                      className="absolute sm:left-24 left-10 top-48 rounded-md bg-gray-950 px-2 py-1 text-white shadow-lg ring-1 ring-gray-200 ring-opacity-80"
                     >
-                      <div>
+                      <div className="p-1">
                         <button
                           onClick={() => handleProviderSignIn("google")}
-                          className="flex w-full items-center gap-2 py-2 text-left text-base hover:bg-gray-900"
+                          className="flex items-center gap-2 border-b border-gray-700 px-1 py-2 text-left text-base hover:bg-gray-900"
                         >
                           <FcGoogle className="h-auto w-5" />
                           Sign in with Google
                         </button>
                         <button
                           onClick={() => handleProviderSignIn("github")}
-                          className="flex w-full items-center gap-2 py-2 text-left text-base hover:bg-gray-900"
+                          className="flex items-center gap-2 px-1 py-2 text-left text-base hover:bg-gray-900"
                         >
                           <FaGithub className="h-auto w-5" />
                           Sign in with GitHub
@@ -313,7 +338,7 @@ export default function Navbar() {
         </SheetContent>
       </Sheet>
     </header>
-  );  
+  );
 }
 
 function MenuIcon(props) {
