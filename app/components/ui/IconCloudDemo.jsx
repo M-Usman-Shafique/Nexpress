@@ -38,12 +38,12 @@ const slugs = [
   "postman",
   "bootstrap",
   "redux",
-  "netlify",
+  // "nextdotjs",
 ];
 
 export function IconCloudDemo() {
   return (
-    <div className="relative flex h-full w-full max-w-full min-h-screen mx-10 items-center justify-center overflow-hidden rounded-lg">
+    <div className="relative flex h-full w-full max-w-[35rem] items-center justify-center overflow-hidden rounded-lg bg-background px-20 pb-20 pt-8 ">
       <IconCloud iconSlugs={slugs} />
     </div>
   );

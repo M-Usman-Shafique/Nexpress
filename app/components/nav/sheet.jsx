@@ -1,7 +1,7 @@
 "use client";
 import * as React from "react"
 import * as SheetPrimitive from "@radix-ui/react-dialog"
-import { RxCross2 } from "react-icons/rx";
+// import { RxCross2 } from "react-icons/rx";
 import { cn } from "@/lib/utils"
 import { cva } from "class-variance-authority"
 

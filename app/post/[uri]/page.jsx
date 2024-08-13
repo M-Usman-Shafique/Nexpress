@@ -143,7 +143,6 @@ export default function Post({ params }) {
     if (!session || !user) {
       // window.scrollTo({ top: 0, behavior: "smooth" });
       toast({
-
         variant: "destructive",
         title: "Oops!",
         description: "Sign in first to comment on a post.",
@@ -160,10 +159,10 @@ export default function Post({ params }) {
 
   return (
     <main>
-      <div className="container mx-auto max-w-[70%] p-5">
+      <div className="container mx-auto max-w-[90%] p-5 lg:max-w-[75%]">
         <div className="mb-5">
           <BackgroundGradient>
-            <div className="overflow-hidden rounded-lg rounded-b-none border border-[#30363d] bg-gray-900 px-4 py-3 shadow-md">
+            <div className="overflow-hidden rounded-lg rounded-b-none border border-[#30363d] bg-gray-900 px-5 pb-3 pt-5 shadow-md">
               {post.featuredImage && post.featuredImage.node && (
                 <div className="aspect-w-16 aspect-h-9 relative">
                   <img
@@ -197,7 +196,7 @@ export default function Post({ params }) {
             <div className="flex flex-col sm:flex-row">
               <button
                 onClick={handleLike}
-                className="flex flex-1 items-center justify-center bg-gray-900 p-4 text-xl sm:rounded-bl-md font-bold hover:bg-gray-800 border border-b border-gray-800 sm:border-r sm:border-gray-800"
+                className="flex flex-1 items-center justify-center border border-b border-gray-800 bg-gray-900 p-4 text-xl font-bold hover:bg-gray-800 sm:rounded-bl-md sm:border-r sm:border-gray-800"
               >
                 {liked ? (
                   <FaThumbsUp className="text-blue-500" />
@@ -207,7 +206,7 @@ export default function Post({ params }) {
               </button>
               <button
                 onClick={handleComment}
-                className="flex flex-1 items-center justify-center bg-gray-900 p-4 rounded-b-md sm:rounded-br-md md:rounded-b-none text-xl font-bold hover:bg-gray-800"
+                className="flex flex-1 items-center justify-center rounded-b-md bg-gray-900 p-4 text-xl font-bold hover:bg-gray-800 sm:rounded-br-md md:rounded-b-none"
               >
                 <FaRegComment className="text-gray-400" />
               </button>

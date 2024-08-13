@@ -16,9 +16,9 @@ export default function Footer() {
   return (
     <footer
       id="foot"
-      className="footer bg-base-200 text-base-content p-4 sm:p-6 md:p-10 flex flex-col items-center"
+      className="footer bg-base-200 text-base-content flex flex-col items-center p-4 sm:p-6 md:p-10"
     >
-      <nav className="flex flex-wrap justify-center space-x-4 mb-4">
+      <nav className="mb-4 flex flex-wrap justify-center space-x-4">
         <Link className="link link-hover" href="#">
           About
         </Link>
@@ -32,28 +32,28 @@ export default function Footer() {
           Feedback
         </Link>
       </nav>
-      <nav className="flex justify-center items-center gap-3 md:gap-5 mb-4">
+      <nav className="mb-4 flex items-center justify-center gap-3 md:gap-5">
         <Link
           href="https://www.facebook.com/hafizusman619"
-          className="fill-current text-gray-400 hover:text-white text-xl md:text-2xl"
+          className="fill-current text-xl text-gray-400 hover:text-white md:text-2xl"
         >
           <FaFacebookF />
         </Link>
         <Link
           href="https://www.linkedin.com/in/musmanshafique"
-          className="fill-current text-gray-400 hover:text-white text-3xl md:text-4xl"
+          className="fill-current text-3xl text-gray-400 hover:text-white md:text-4xl"
         >
           <CiLinkedin />
         </Link>
         <Link
           href="https://twitter.com/UsmanShafiq619"
-          className="fill-current text-gray-400 hover:text-white text-xl md:text-2xl"
+          className="fill-current text-xl text-gray-400 hover:text-white md:text-2xl"
         >
           <FaXTwitter />
         </Link>
         <Link
           href="https://github.com/m-usman-shafique"
-          className="fill-current text-gray-400 hover:text-white text-2xl md:text-3xl"
+          className="fill-current text-2xl text-gray-400 hover:text-white md:text-3xl"
         >
           <FaGithub />
         </Link>
@@ -66,9 +66,7 @@ export default function Footer() {
       </aside>
       <div
         onClick={handleScrollTop}
-        smooth={true}
-        duration={900}
-        className="hidden lg:flex bg-slate-300 rounded-full text-black lg:absolute lg:bottom-62 lg:right-10 lg:m-4 lg:items-center lg:justify-center cursor-pointer p-1"
+        className="lg:bottom-62 hidden cursor-pointer rounded-full bg-slate-300 p-1 text-black lg:absolute lg:right-10 lg:m-4 lg:flex lg:items-center lg:justify-center"
       >
         <ImArrowUp2 className="text-2xl md:text-3xl" />
       </div>

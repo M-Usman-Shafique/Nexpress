@@ -29,7 +29,8 @@ export default function Profile() {
   const profileUser = session?.user || user;
 
   return (
-    <div className="z-10 bg-[#000121] flex flex-col items-center h-screen">
+    <div className="z-10 flex flex-col justify-center
+    items-center h-[60vh]">
       <Particles />
       <div className="profile-avatar">
         <img

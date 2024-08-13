@@ -27,6 +27,7 @@ export const cloudProps = {
     outlineColour: "#0000",
     maxSpeed: 0.04,
     minSpeed: 0.04,
+    // dragControl: false,
   },
 };
 
@@ -68,7 +69,6 @@ export default function IconCloud({
   }, [data, theme]);
 
   return (
-    // @ts-ignore
     (<Cloud {...cloudProps}>
       <>{renderedIcons}</>
     </Cloud>)

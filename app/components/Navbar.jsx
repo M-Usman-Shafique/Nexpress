@@ -67,7 +67,7 @@ export default function Navbar() {
   return (
     <header
       id="navi"
-      className="glass-navbar fixed top-0 left-0 right-0 z-50 flex h-16 w-full items-center justify-between md:px-6 lg:px-6 sm:px-8"
+      className="glass-navbar fixed left-0 right-0 top-0 z-50 flex h-16 w-full items-center justify-between sm:px-8 md:px-6 lg:px-6"
     >
       <Link href="/" className="flex items-center gap-1" prefetch={false}>
         <Image
@@ -78,7 +78,7 @@ export default function Navbar() {
           quality={100}
           className="h-8 w-auto"
         />
-        <h3 className="inline font-bold text-2xl">
+        <h3 className="inline text-2xl font-bold">
           <span className="text-cyan-700">Nex</span>
           <span className="text-slate-300">Press</span>
         </h3>
@@ -87,14 +87,14 @@ export default function Navbar() {
       <nav className="hidden items-center gap-5 lg:flex">
         <Link
           href="/"
-          className="inline-flex h-9 items-center justify-center rounded-md bg-background p-2 text-lg font-medium transition-colors hover:bg-[#30363d] hover:text-accent-foreground focus:bg-accent focus:text-accent-foreground focus:outline-none disabled:pointer-events-none disabled:opacity-50 data-[active]:bg-accent/50 data-[state=open]:bg-accent/50"
+          className="bg-background hover:text-accent-foreground focus:bg-accent focus:text-accent-foreground data-[active]:bg-accent/50 data-[state=open]:bg-accent/50 inline-flex h-9 items-center justify-center rounded-md p-2 text-lg font-medium transition-colors hover:bg-[#30363d] focus:outline-none disabled:pointer-events-none disabled:opacity-50"
           prefetch={false}
         >
           Home
         </Link>
         <Link
           href="/posts"
-          className="inline-flex h-9 items-center justify-center rounded-md bg-background p-2 text-lg font-medium transition-colors hover:bg-[#30363d] hover:text-accent-foreground focus:bg-accent focus:text-accent-foreground focus:outline-none disabled:pointer-events-none disabled:opacity-50 data-[active]:bg-accent/50 data-[state=open]:bg-accent/50"
+          className="bg-background hover:text-accent-foreground focus:bg-accent focus:text-accent-foreground data-[active]:bg-accent/50 data-[state=open]:bg-accent/50 inline-flex h-9 items-center justify-center rounded-md p-2 text-lg font-medium transition-colors hover:bg-[#30363d] focus:outline-none disabled:pointer-events-none disabled:opacity-50"
           prefetch={false}
         >
           Blog
@@ -103,17 +103,11 @@ export default function Navbar() {
           <DropdownMenu>
             <DropdownMenuTrigger asChild>
               <Avatar className="h-9 w-auto cursor-pointer">
-                {session?.user?.image ? (
+                {session?.user?.image || user?.photoURL ? (
                   <img
-                    src={session.user.image}
-                    alt={session.user.name}
-                    className="w-full h-full object-cover"
-                  />
-                ) : user?.photoURL ? (
-                  <img
-                    src={user.photoURL}
-                    alt={user.displayName || "User Avatar"}
-                    className="w-full h-full object-cover"
+                    src={session?.user?.image || user?.photoURL}
+                    alt={session?.user?.name || user?.displayName || "User Avatar"}
+                    className="h-full w-full object-cover"
                   />
                 ) : (
                   <span className="text-xl font-semibold text-white">
@@ -127,17 +121,13 @@ export default function Navbar() {
             </DropdownMenuTrigger>
             <DropdownMenuContent align="end">
               <Link href="/profile" prefetch={false}>
-                <div className="flex items-center gap-2 hover:bg-gray-600 p-2">
+                <div className="flex items-center gap-2 p-2 hover:bg-gray-600">
                   <Avatar className="h-8 w-8">
                     {session?.user?.image || user?.photoURL ? (
                       <img
                         src={session?.user?.image || user?.photoURL}
-                        alt={
-                          session?.user?.name ||
-                          user?.displayName ||
-                          "User Avatar"
-                        }
-                        className="w-full h-full object-cover"
+                        alt={session?.user?.name || user?.displayName || "User Avatar"}
+                        className="h-full w-full object-cover"
                       />
                     ) : (
                       <span className="text-xl font-semibold text-white">
@@ -149,7 +139,7 @@ export default function Navbar() {
                     <div className="font-semibold">
                       {session?.user?.name || user?.displayName}
                     </div>
-                    <div className="text-sm text-muted-foreground">
+                    <div className="text-muted-foreground text-sm">
                       {session?.user?.email || user?.email}
                     </div>
                   </div>
@@ -158,7 +148,7 @@ export default function Navbar() {
               <DropdownMenuSeparator />
               <DropdownMenuItem
                 onClick={handleSignOut}
-                className="flex items-center cursor-pointer hover:bg-red-600 text-base"
+                className="flex cursor-pointer items-center text-base hover:bg-red-600"
               >
                 <RiLogoutCircleLine className="mr-2" /> Sign out
               </DropdownMenuItem>
@@ -169,28 +159,28 @@ export default function Navbar() {
             <Button
               onClick={handleSignIn}
               variant="outline"
-              className="btn-signin text-white glass-button px-4 py-2 rounded-full active:scale-95"
+              className="btn-signin glass-button rounded-full px-4 py-2 text-white active:scale-95"
             >
               Sign in
             </Button>
             {isSignInOpen && (
               <div
                 ref={signInRef}
-                className="absolute top-16 right-5 rounded-md shadow-lg bg-gray-950 ring-1 ring-gray-200 ring-opacity-80 text-white px-2 py-1"
+                className="absolute right-5 top-16 rounded-md bg-gray-950 px-2 py-1 text-white shadow-lg ring-1 ring-gray-200 ring-opacity-80"
               >
                 <div>
                   <button
                     onClick={() => handleProviderSignIn("google")}
-                    className="flex items-center gap-2 py-2 text-base w-full text-left hover:bg-gray-900"
+                    className="flex w-full items-center gap-2 py-2 text-left text-base hover:bg-gray-900"
                   >
-                    <FcGoogle className="w-6 h-auto" />
+                    <FcGoogle className="h-auto w-6" />
                     Sign in with Google
                   </button>
                   <button
                     onClick={() => handleProviderSignIn("github")}
-                    className="flex items-center gap-2 py-2 text-base w-full text-left hover:bg-gray-900"
+                    className="flex w-full items-center gap-2 py-2 text-left text-base hover:bg-gray-900"
                   >
-                    <FaGithub className="w-6 h-auto" />
+                    <FaGithub className="h-auto w-6" />
                     Sign in with GitHub
                   </button>
                 </div>
@@ -211,66 +201,110 @@ export default function Navbar() {
             <div className="grid gap-5">
               <Link
                 href="/"
-                className="inline-flex items-center justify-center rounded-md bg-background p-2 text-base font-medium transition-colors hover:bg-[#30363d] hover:text-accent-foreground focus:bg-accent focus:text-accent-foreground focus:outline-none disabled:pointer-events-none disabled:opacity-50 data-[active]:bg-accent/50 data-[state=open]:bg-accent/50"
+                className="bg-background hover:text-accent-foreground focus:bg-accent focus:text-accent-foreground data-[active]:bg-accent/50 data-[state=open]:bg-accent/50 inline-flex items-center justify-center rounded-md p-2 text-base font-medium transition-colors hover:bg-[#30363d] focus:outline-none disabled:pointer-events-none disabled:opacity-50"
                 prefetch={false}
               >
-                <AiOutlineHome className="text-xl mr-1" />
+                <AiOutlineHome className="mr-1 text-xl" />
                 Home
               </Link>
               <Link
                 href="/posts"
-                className="inline-flex items-center justify-center rounded-md bg-background p-2 text-base font-medium transition-colors hover:bg-[#30363d] hover:text-accent-foreground focus:bg-accent focus:text-accent-foreground focus:outline-none disabled:pointer-events-none disabled:opacity-50 data-[active]:bg-accent/50 data-[state=open]:bg-accent/50"
+                className="bg-background hover:text-accent-foreground focus:bg-accent focus:text-accent-foreground data-[active]:bg-accent/50 data-[state=open]:bg-accent/50 inline-flex items-center justify-center rounded-md p-2 text-base font-medium transition-colors hover:bg-[#30363d] focus:outline-none disabled:pointer-events-none disabled:opacity-50"
                 prefetch={false}
               >
-                <RiBloggerLine className="text-xl mr-1" />
+                <RiBloggerLine className="mr-1 text-xl" />
                 Blog
               </Link>
               {session || user ? (
-                <>
-                  <Link
-                    href="/profile"
-                    prefetch={false}
-                    className="inline-flex items-center justify-center rounded-md bg-background p-2 text-base font-medium transition-colors hover:bg-[#30363d] hover:text-accent-foreground focus:bg-accent focus:text-accent-foreground focus:outline-none disabled:pointer-events-none disabled:opacity-50 data-[active]:bg-accent/50 data-[state=open]:bg-accent/50"
-                  >
-                    Profile
-                  </Link>
-                  <button
-                    onClick={handleSignOut}
-                    className="inline-flex items-center justify-center rounded-md bg-background p-2 text-base font-medium text-red-500 transition-colors hover:bg-red-600 focus:bg-red-600 focus:text-white focus:outline-none"
-                  >
-                    <RiLogoutCircleLine className="text-xl mr-1" />
-                    Sign out
-                  </button>
-                </>
+                <DropdownMenu>
+                  <DropdownMenuTrigger asChild>
+                    <div className="flex cursor-pointer justify-center">
+                      <Avatar className="h-9 w-auto">
+                        {session?.user?.image || user?.photoURL ? (
+                          <img
+                            src={session?.user?.image || user?.photoURL}
+                            alt={session?.user?.name || user?.displayName || "User Avatar"}
+                            className="h-full w-full object-cover"
+                          />
+                        ) : (
+                          <span className="text-xl font-semibold text-white">
+                            {session?.user?.name?.[0] || user?.displayName?.[0]}
+                          </span>
+                        )}
+                        <AvatarFallback>
+                          {session?.user?.name?.[0] || user?.displayName?.[0]}
+                        </AvatarFallback>
+                      </Avatar>
+                    </div>
+                  </DropdownMenuTrigger>
+                  <DropdownMenuContent align="center">
+                    <div className="flex items-center gap-2 p-2 hover:bg-gray-600">
+                    <Link href="/profile" prefetch={false}>
+                <div className="flex items-center gap-2 p-2 hover:bg-gray-600">
+                  <Avatar className="h-8 w-8">
+                    {session?.user?.image || user?.photoURL ? (
+                      <img
+                        src={session?.user?.image || user?.photoURL}
+                        alt={session?.user?.name || user?.displayName || "User Avatar"}
+                        className="h-full w-full object-cover"
+                      />
+                    ) : (
+                      <span className="text-xl font-semibold text-white">
+                        {session?.user?.name?.[0] || user?.displayName?.[0]}
+                      </span>
+                    )}
+                  </Avatar>
+                  <div className="grid gap-0.5 leading-none">
+                    <div className="font-semibold">
+                      {session?.user?.name || user?.displayName}
+                    </div>
+                    <div className="text-muted-foreground text-sm">
+                      {session?.user?.email || user?.email}
+                    </div>
+                  </div>
+                </div>
+              </Link> 
+                    </div>
+                    <DropdownMenuSeparator />
+                    <DropdownMenuItem
+                      onClick={handleSignOut}
+                      className="cursor-pointer hover:bg-red-600"
+                    >
+                      <RiLogoutCircleLine className="mr-2" /> Sign Out
+                    </DropdownMenuItem>
+                  </DropdownMenuContent>
+                </DropdownMenu>
               ) : (
                 <>
                   <Button
                     onClick={handleSignIn}
                     variant="outline"
-                    className="btn-signin text-white glass-button px-4 py-2 rounded-full transition-transform duration-150 ease-in-out active:scale-95"
+                    className="btn-signin glass-button rounded-full px-4 py-2 text-white active:scale-95"
                   >
                     Sign in
                   </Button>
                   {isSignInOpen && (
-                     <div
-                     ref={signInRef}
-                     className="absolute top-48 left-10 rounded-md shadow-lg bg-gray-950 ring-1 ring-gray-200 ring-opacity-80 text-white px-2 py-1"
-                   >
-                      <button
-                    onClick={() => handleProviderSignIn("google")}
-                    className="flex items-center gap-2 py-2 text-base w-full text-left hover:bg-gray-900"
-                  >
-                    <FcGoogle className="w-5 h-auto" />
-                    Sign in with Google
-                  </button>
-                  <button
-                    onClick={() => handleProviderSignIn("github")}
-                    className="flex items-center gap-2 py-2 text-base w-full text-left hover:bg-gray-900"
-                  >
-                    <FaGithub className="w-5 h-auto" />
-                    Sign in with GitHub
-                  </button>
+                    <div
+                      ref={signInRef}
+                      className="absolute left-10 top-48 rounded-md bg-gray-950 px-2 py-1 text-white shadow-lg ring-1 ring-gray-200 ring-opacity-80"
+                    >
+                      <div>
+                        <button
+                          onClick={() => handleProviderSignIn("google")}
+                          className="flex w-full items-center gap-2 py-2 text-left text-base hover:bg-gray-900"
+                        >
+                          <FcGoogle className="h-auto w-5" />
+                          Sign in with Google
+                        </button>
+                        <button
+                          onClick={() => handleProviderSignIn("github")}
+                          className="flex w-full items-center gap-2 py-2 text-left text-base hover:bg-gray-900"
+                        >
+                          <FaGithub className="h-auto w-5" />
+                          Sign in with GitHub
+                        </button>
                       </div>
+                    </div>
                   )}
                 </>
               )}
@@ -279,7 +313,7 @@ export default function Navbar() {
         </SheetContent>
       </Sheet>
     </header>
-  );
+  );  
 }
 
 function MenuIcon(props) {

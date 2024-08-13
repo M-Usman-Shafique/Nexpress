@@ -156,7 +156,7 @@ const CommentForm = forwardRef(
           className="btn-send absolute top-10 right-6 transform -translate-y-1/2 h-11 w-11 flex text-center items-center justify-center rounded-full bg-none text-slate-400 text-xl transition duration-300 ease-in-out font-bold hover:text-slate-300"
         >
           {loading ? (
-            <BiLoaderCircle spin />
+            <BiLoaderCircle className="animate-spin" />
           ) : (
             <FaPaperPlane />
           )}
