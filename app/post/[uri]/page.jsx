@@ -175,7 +175,7 @@ export default function Post({ params }) {
 
   return (
     <main>
-      <div className="container mx-auto max-w-[90%] p-5 lg:max-w-[75%]">
+      <div className="container mx-auto max-w-[90%] p-5 lg:max-w-[70%]">
         <div className="mb-5">
           <BackgroundGradient>
             <div className="overflow-hidden rounded-lg rounded-b-none border border-[#30363d] bg-gray-900 px-5 pb-3 pt-5 shadow-md">
