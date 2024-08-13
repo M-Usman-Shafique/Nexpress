@@ -30,8 +30,8 @@ export default function Post({ params }) {
   const [post, setPost] = useState(null);
   const [comments, setComments] = useState([]);
   const [allPosts, setAllPosts] = useState([]);
-  const { data: session } = useSession();
-  const { user } = useAuth();
+  const { data: session, status: sessionStatus } = useSession();
+  const { user, loading: userLoading } = useAuth();
   const userId = session?.user?.id || user?.uid;
   const [liked, setLiked] = useState(false);
   const commentFormRef = useRef(null);
@@ -48,7 +48,7 @@ export default function Post({ params }) {
         setComments(post.comments.nodes);
         setAllPosts(allPosts.filter((p) => p.uri !== post.uri));
 
-        if (session || user) {
+        if (userId) {
           const likedPosts = await getLikeState(userId);
           setLiked(likedPosts.includes(post.id));
         }
@@ -65,15 +65,14 @@ export default function Post({ params }) {
     };
 
     fetchPostAndComments();
-  }, [postUri, session, user]);
+  }, [postUri, userId]);
 
   useEffect(() => {
     window.scrollTo(0, 0);
   }, [postUri]);
 
   const handleLike = async () => {
-    if (!session || !user) {
-      // window.scrollTo({ top: 0, behavior: "smooth" });
+    if (!userId) {
       toast({
         variant: "destructive",
         title: "Oops!",
@@ -140,18 +139,20 @@ export default function Post({ params }) {
   };
 
   const handleComment = () => {
-    if (!session || !user) {
-      // window.scrollTo({ top: 0, behavior: "smooth" });
+    if (!userId) {
       toast({
         variant: "destructive",
         title: "Oops!",
         description: "Sign in first to comment on a post.",
       });
-      // return;
     } else {
       commentFormRef.current.focusTextarea();
     }
   };
+
+  if (sessionStatus === "loading" || userLoading) {
+    return <PostSkeleton />;
+  }
 
   if (!post) {
     return <PostSkeleton />;
