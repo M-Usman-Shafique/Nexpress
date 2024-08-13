@@ -45,7 +45,7 @@ export default function Navbar() {
 
   const handleSignOut = async () => {
     if (session) {
-      await signOut();
+      await signOut({ redirect: false });
     } else if (user) {
       await signOutUser();
     }

@@ -71,6 +71,21 @@ export default function Post({ params }) {
     window.scrollTo(0, 0);
   }, [postUri]);
 
+  useEffect(() => {
+    if (sessionStatus === "authenticated") {
+      const fetchLikeState = async () => {
+        if (userId && post) {
+          const likedPosts = await getLikeState(userId);
+          setLiked(likedPosts.includes(post.id));
+        }
+      };
+      fetchLikeState();
+    } else if (sessionStatus === "unauthenticated" || userLoading) {
+      setLiked(false);
+    }
+  }, [sessionStatus, userId, post]);
+  
+
   const handleLike = async () => {
     if (!userId) {
       toast({
