@@ -1,7 +1,6 @@
+// app/posts/PostsContent.jsx
 "use client";
 import { useState, useEffect } from "react";
-import { getPosts } from "@/app/utils/graphqlRequest";
-import { getLikeCount, getCommentCount } from "@/services/commentsService";
 import { FaListAlt } from "react-icons/fa";
 import { IoGrid } from "react-icons/io5";
 import { FaComment } from "react-icons/fa";
@@ -11,38 +10,16 @@ import Link from "next/link";
 import Loading from "@/app/components/Loading";
 import { BackgroundGradient } from "../components/ui/background-gradient";
 
-async function fetchDynamicPosts() {
-  const { posts } = await getPosts();
-  const postNodes = posts.nodes;
-
-  // Fetch like and comment counts for each post:
-  const postsWithCounts = await Promise.all(
-    postNodes.map(async (post) => {
-      const likeCount = await getLikeCount(post.id);
-      const commentCount = await getCommentCount(post.id); // Fetch comment count from Firebase
-      return { ...post, likeCount, commentCount };
-    }),
-  );
-
-  return postsWithCounts;
-}
-
-export default function PostsContent({ posts: initialPosts }) {
+export default function PostsContent({ initialPosts }) {
   const [posts, setPosts] = useState(initialPosts);
   const [isGrid, setIsGrid] = useState(true);
 
+  // Handle layout change without refetching posts
   useEffect(() => {
     const savedLayout = localStorage.getItem("layout");
     if (savedLayout) {
       setIsGrid(savedLayout === "grid");
     }
-
-    const loadPosts = async () => {
-      const postsData = await fetchDynamicPosts();
-      setPosts(postsData);
-    };
-
-    loadPosts();
   }, []);
 
   const handleLayoutChange = (layout) => {

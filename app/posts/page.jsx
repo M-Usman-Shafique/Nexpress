@@ -1,4 +1,4 @@
-// app/posts/page.jsx (SSR)
+// app/posts/page.jsx (ISR)
 import { getPosts } from '@/app/utils/graphqlRequest';
 import { getLikeCount, getCommentCount } from "@/services/commentsService";
 import PostsContent from '@/app/posts/PostsContent';
@@ -16,6 +16,8 @@ async function fetchInitialPosts() {
 
   return postsWithCounts;
 }
+
+export const revalidate = 60;
 
 export default async function PostsPage() {
   const posts = await fetchInitialPosts();
