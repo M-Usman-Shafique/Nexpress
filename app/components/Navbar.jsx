@@ -42,7 +42,7 @@ export default function Navbar() {
       document.removeEventListener("mousedown", handleClickOutside);
     };
   }, [signInRef]);
-
+  
   const handleSignOut = async () => {
     if (session) {
       await signOut({ redirect: false });

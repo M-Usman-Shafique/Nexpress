@@ -1,3 +1,4 @@
+// app/post/[uri]/page.jsx
 "use client";
 import { useEffect, useState, useRef } from "react";
 import CommentForm from "@/app/components/CommentForm";

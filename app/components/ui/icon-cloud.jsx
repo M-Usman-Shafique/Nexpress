@@ -1,8 +1,9 @@
 // app/components/ui/icon-cloud.jsx
-"use client";;
+"use client";
 import { useEffect, useMemo, useState } from "react";
 import { useTheme } from "next-themes";
 import { Cloud, fetchSimpleIcons, renderSimpleIcon } from "react-icon-cloud";
+import Loading from "../Loading";
 
 export const cloudProps = {
   containerProps: {
@@ -27,7 +28,6 @@ export const cloudProps = {
     outlineColour: "#0000",
     maxSpeed: 0.04,
     minSpeed: 0.04,
-    // dragControl: false,
   },
 };
 
@@ -51,9 +51,7 @@ export const renderCustomIcon = (icon, theme) => {
   });
 };
 
-export default function IconCloud({
-  iconSlugs
-}) {
+export default function IconCloud({ iconSlugs }) {
   const [data, setData] = useState(null);
   const { theme } = useTheme();
 
@@ -65,12 +63,17 @@ export default function IconCloud({
     if (!data) return null;
 
     return Object.values(data.simpleIcons).map((icon) =>
-      renderCustomIcon(icon, theme || "light"));
+      renderCustomIcon(icon, theme || "light"),
+    );
   }, [data, theme]);
 
+  if (!data) {
+    return <div className="loader"></div>;
+  }
+
   return (
-    (<Cloud {...cloudProps}>
+    <Cloud {...cloudProps}>
       <>{renderedIcons}</>
-    </Cloud>)
+    </Cloud>
   );
 }
