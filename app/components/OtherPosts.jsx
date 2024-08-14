@@ -4,7 +4,7 @@ import { format } from "date-fns";
 
 export default function OtherPosts({ posts }) {
   return (
-    <div className="container mx-auto p-5 max-w-[90%] lg:max-w-[70%]">
+    <div className="mx-auto p-5 max-w-[90%] lg:max-w-[70%]">
       <h2 className="text-2xl font-bold mb-5">Other Posts</h2>
       <div className="grid gap-5 mt-5 grid-cols-[repeat(auto-fit,minmax(250px,1fr))]">
         {posts.map((post) => (
