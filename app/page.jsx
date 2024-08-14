@@ -20,7 +20,7 @@ export default function Home() {
       <div id="cloud" className="flex w-full justify-center overflow-hidden">
         <IconCloudDemo />
       </div>
-      <div id="card" className="w-full overflow-hidden">
+      <div id="carousel" className="w-full overflow-hidden">
         <Carousel />
       </div>
     </main>
