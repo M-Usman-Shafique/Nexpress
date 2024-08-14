@@ -2,6 +2,7 @@
 import { IconCloudDemo } from "./components/ui/IconCloudDemo";
 import Carousel from "./components/ui/Carousel";
 import Hero from "./components/ui/Hero";
+import CardAnim from "./components/ui/CardAnim";
 
 export default function Home() {
   return (
@@ -12,6 +13,9 @@ export default function Home() {
         style={{ height: "calc(100vh - 9.5rem)" }}
       >
         <Hero />
+      </div>
+      <div id="card" className="flex w-full justify-center mt-32 mb-20">
+        <CardAnim />
       </div>
       <div id="cloud" className="flex w-full justify-center overflow-hidden">
         <IconCloudDemo />

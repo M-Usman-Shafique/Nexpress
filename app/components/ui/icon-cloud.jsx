@@ -3,7 +3,7 @@
 import { useEffect, useMemo, useState } from "react";
 import { useTheme } from "next-themes";
 import { Cloud, fetchSimpleIcons, renderSimpleIcon } from "react-icon-cloud";
-import Loading from "../Loading";
+import Loader from "../Loader";
 
 export const cloudProps = {
   containerProps: {
@@ -68,7 +68,7 @@ export default function IconCloud({ iconSlugs }) {
   }, [data, theme]);
 
   if (!data) {
-    return <div className="loader"></div>;
+    return <Loader />
   }
 
   return (
