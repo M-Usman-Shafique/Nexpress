@@ -16,7 +16,7 @@ export default function Footer() {
   return (
     <footer
       id="foot"
-      className="footer bg-base-200 text-base-content flex flex-col items-center p-4 sm:p-6 md:p-10"
+      className="footer glass-navbar bg-base-200 text-base-content flex flex-col items-center p-4 sm:p-6 md:p-10"
     >
       <nav className="mb-4 flex flex-wrap justify-center space-x-4">
         <Link className="link link-hover" href="#">
