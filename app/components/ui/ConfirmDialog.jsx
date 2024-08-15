@@ -1,7 +1,6 @@
 // app/components/ConfirmDialog.jsx
 'use client'
 import { Dialog, DialogBackdrop, DialogPanel, DialogTitle } from '@headlessui/react'
-import { ExclamationTriangleIcon } from '@heroicons/react/24/outline'
 
 export default function ConfirmDialog({ isOpen, onClose, onConfirm, message }) {
   return (
@@ -18,9 +17,6 @@ export default function ConfirmDialog({ isOpen, onClose, onConfirm, message }) {
           >
             <div className="bg-neutral-950 px-4 pb-4 pt-5 sm:p-6 sm:pb-4">
               <div className="sm:flex sm:items-start">
-                {/* <div className="mx-auto flex h-12 w-12 flex-shrink-0 items-center justify-center rounded-full bg-white sm:mx-0 sm:h-10 sm:w-10">
-                  <ExclamationTriangleIcon aria-hidden="true" className="h-6 w-6 text-red-600" />
-                </div> */}
                 <div className="py-2 text-center sm:ml-4 sm:mt-0 sm:text-left">
                   <DialogTitle as="h4" className="text-lg font-bold leading-6 text-white">
                     {message.title}

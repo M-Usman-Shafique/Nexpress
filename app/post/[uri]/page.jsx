@@ -4,7 +4,6 @@ import { useEffect, useState, useRef } from "react";
 import CommentForm from "@/app/components/CommentForm";
 import CommentList from "@/app/components/CommentList";
 import { useSession } from "next-auth/react";
-import { useAuth } from "@/app/outh/AuthProvider";
 import { getPostWithCommentsAndAllPosts } from "@/app/utils/graphqlRequest";
 import { FaRegComment } from "react-icons/fa";
 import { format } from "date-fns";
@@ -32,8 +31,7 @@ export default function Post({ params }) {
   const [comments, setComments] = useState([]);
   const [allPosts, setAllPosts] = useState([]);
   const { data: session, status: sessionStatus } = useSession();
-  const { user, loading: userLoading } = useAuth();
-  const userId = session?.user?.id || user?.uid;
+  const userId = session?.user?.id;
   const [liked, setLiked] = useState(false);
   const commentFormRef = useRef(null);
   const [likeCount, setLikeCount] = useState(0);
@@ -81,7 +79,7 @@ export default function Post({ params }) {
         }
       };
       fetchLikeState();
-    } else if (sessionStatus === "unauthenticated" || userLoading) {
+    } else if (sessionStatus === "unauthenticated") {
       setLiked(false);
     }
   }, [sessionStatus, userId, post]);
@@ -166,10 +164,6 @@ export default function Post({ params }) {
     }
   };
 
-  if (sessionStatus === "loading" || userLoading) {
-    return <PostSkeleton />;
-  }
-
   if (!post) {
     return <PostSkeleton />;
   }
@@ -230,7 +224,7 @@ export default function Post({ params }) {
             </div>
           </BackgroundGradient>
         </div>
-        {(session || user) && (
+        {session && (
           <CommentForm
             postUri={post.id}
             ref={commentFormRef}

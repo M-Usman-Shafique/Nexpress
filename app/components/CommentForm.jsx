@@ -10,7 +10,6 @@ import {
 import { createCommentMutation } from "@/app/utils/graphqlRequest";
 import { decodeBase64Id } from "@/app/utils/decodeUtils";
 import { useSession } from "next-auth/react";
-import { useAuth } from "@/app/outh/AuthProvider";
 import { BiLoaderCircle } from "react-icons/bi";
 import { FaPaperPlane } from "react-icons/fa6";
 import { useToast } from "@/app/components/ui/use-toast"
@@ -24,9 +23,6 @@ const CommentForm = forwardRef(
     const [error, setError] = useState(null);
     const textareaRef = useRef(null);
     const { data: session } = useSession();
-    const { user } = useAuth();
-    const name = session?.user?.name || user?.displayName;
-    const email = session?.user?.email || user?.email;
     const { toast } = useToast()
 
     useEffect(() => {
@@ -66,21 +62,10 @@ const CommentForm = forwardRef(
         return;
       }
 
-      // if (!name || !email) {
-      //   setError("User information is missing.");
-      //   toast({
-      //     variant: "destructive",
-      //     title: "Something went wrong!",
-      //     description: "User information is missing.",
-      //   });
-      //   setLoading(false);
-      //   return;
-      // }
-
       try {
         const response = await createCommentMutation(
-          name,
-          email,
+          session.user.name,
+          session.user.email,
           postId,
           comment,
           parentId

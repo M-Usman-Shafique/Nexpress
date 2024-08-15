@@ -1,3 +1,4 @@
+// app/components/ui/CardAnim.jsx
 import { FaBookReader } from "react-icons/fa";
 
 export default function CardAnim() {

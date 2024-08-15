@@ -3,20 +3,18 @@
 import { useState, useEffect } from "react";
 import Comment from "./Comment";
 import { useSession } from "next-auth/react";
-import { useAuth } from "../outh/AuthProvider";
 import { getDeletedCommentsWithKeys, deleteCommentGlobally, deleteCommentLocally, removeObsoleteDeletedComments, getCommentCount } from "@/services/commentsService";
 
-function CommentList({ comments, postId, onCommentAdded, onCommentDeleted }) {
+export default function CommentList({ comments, postId, onCommentAdded, onCommentDeleted }) {
   const { data: session } = useSession();
-  const { user } = useAuth();
-  const userId = session?.user?.id || user?.uid;
+  const userName = session?.user?.name;
   const [globalDeletedComments, setGlobalDeletedComments] = useState([]);
   const [localDeletedComments, setLocalDeletedComments] = useState([]);
 
   useEffect(() => {
     const fetchDeletedComments = async () => {
       const globalData = await getDeletedCommentsWithKeys("global");
-      const localData = await getDeletedCommentsWithKeys("local", userId);
+      const localData = await getDeletedCommentsWithKeys("local", userName);
       
       setGlobalDeletedComments(globalData.ids || []);
       setLocalDeletedComments(localData.ids || []);
@@ -33,12 +31,12 @@ function CommentList({ comments, postId, onCommentAdded, onCommentDeleted }) {
       // Find obsolete local deleted comment IDs
       const obsoleteLocalIds = localData.ids.filter(id => !fetchedCommentIds.includes(id));
       if (obsoleteLocalIds.length > 0) {
-        await removeObsoleteDeletedComments("local", obsoleteLocalIds, userId);
+        await removeObsoleteDeletedComments("local", obsoleteLocalIds, userName);
       }
     };
 
     fetchDeletedComments();
-  }, [session, user, comments]);
+  }, [session, comments]);
 
   const handleDelete = async (commentId, isOwner) => {
     if (isOwner) {
@@ -46,7 +44,7 @@ function CommentList({ comments, postId, onCommentAdded, onCommentDeleted }) {
       await deleteCommentGlobally(commentId);
     } else {
       setLocalDeletedComments((prev) => [...prev, commentId]);
-      await deleteCommentLocally(commentId, userId);
+      await deleteCommentLocally(commentId, userName);
     }
 
     if (onCommentDeleted) {
@@ -62,7 +60,7 @@ function CommentList({ comments, postId, onCommentAdded, onCommentDeleted }) {
         !globalDeletedComments.includes(comment.id) &&
         !(
           localDeletedComments.includes(comment.id) &&
-          userId !== comment.author.node.name
+          userName !== comment.author.node.name
         )
       ) {
         commentMap[comment.id] = { ...comment, children: [] };
@@ -75,7 +73,7 @@ function CommentList({ comments, postId, onCommentAdded, onCommentDeleted }) {
         !globalDeletedComments.includes(comment.id) &&
         !(
           localDeletedComments.includes(comment.id) &&
-          userId !== comment.author.node.name
+          userName !== comment.author.node.name
         )
       ) {
         if (comment.parentId && commentMap[comment.parentId]) {
@@ -113,5 +111,3 @@ function CommentList({ comments, postId, onCommentAdded, onCommentDeleted }) {
   </div>
   )
 }
-
-export default CommentList;

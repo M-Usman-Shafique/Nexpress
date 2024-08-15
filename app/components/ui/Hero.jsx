@@ -1,3 +1,4 @@
+// app/components/ui/Hero.jsx
 import Link from "next/link";
 
 export default function Hero() {
