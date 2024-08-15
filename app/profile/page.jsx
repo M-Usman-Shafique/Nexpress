@@ -5,20 +5,18 @@ import { useRouter } from "next/navigation";
 import { useEffect } from "react";
 import Loading from "../components/Loading";
 import Particles from "../components/ui/Particles";
-import { useAuth } from "../outh/AuthProvider";
 
 export default function Profile() {
   const { data: session, status } = useSession();
-  const { user } = useAuth();
   const router = useRouter();
 
   useEffect(() => {
-    if (status === "unauthenticated" && !user) {
+    if (status === "unauthenticated") {
       router.push("/");
     }
-  }, [status, user, router]);
+  }, [status, router]);
 
-  if ((!session || !session.user) && !user) {
+  if (!session || !session.user) {
     return (
       <div className="flex justify-center items-center">
         <Loading />
@@ -26,7 +24,7 @@ export default function Profile() {
     );
   }
 
-  const profileUser = session?.user || user;
+  const profileUser = session?.user;
 
   return (
     <div className="z-10 flex flex-col justify-center
@@ -34,14 +32,14 @@ export default function Profile() {
       <Particles />
       <div className="profile-avatar">
         <img
-          src={profileUser.image || profileUser.photoURL}
+          src={profileUser.image}
           alt="Profile Avatar"
           className="rounded-full"
           style={{ width: "auto", height: 200 }}
         />
       </div>
       <h1 className="text-4xl font-bold text-yellow-400">
-        {profileUser.name || profileUser.displayName}
+        {profileUser.name}
       </h1>
       <p className="text-lg text-gray-500">
         {profileUser.email}

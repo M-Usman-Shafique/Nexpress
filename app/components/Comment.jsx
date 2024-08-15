@@ -9,7 +9,7 @@ import { useToast } from "@/app/components/ui/use-toast";
 import { BackgroundGradient } from "./ui/background-gradient";
 
 export default function Comment({ comment, postId, onDelete, onCommentAdded, children }) {
-  const { id, name, avatar } = comment.author.node;
+  const { name, avatar } = comment.author.node;
   const adjustedDate = adjustDate(comment.date, 5);
   const formattedDate = formatDistanceToNow(adjustedDate, { addSuffix: true });
   const [showReplyForm, setShowReplyForm] = useState(false);

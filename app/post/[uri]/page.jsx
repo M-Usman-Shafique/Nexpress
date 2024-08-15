@@ -11,7 +11,6 @@ import { FaComment } from "react-icons/fa";
 import { FaThumbsUp } from "react-icons/fa6";
 import { FaRegThumbsUp } from "react-icons/fa";
 import { useToast } from "@/app/components/ui/use-toast";
-
 import {
   getLikeState,
   getLikeCount,
