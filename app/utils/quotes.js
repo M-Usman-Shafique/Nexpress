@@ -31,7 +31,7 @@ export const quotes = [
     id: "5",
     img: "/kalam.png",
     quote:
-      "All birds find shelter during a rain. But Eagle avoids rain by flying above the clouds.",
+      "All birds find shelter during rain. But Eagle avoids rain by flying above the clouds.",
     author: "Dr. Abdul Kalam",
   },
   {

@@ -95,7 +95,7 @@ body {
 }
 
 .title {
-  background: linear-gradient(20deg, #033872, #8acee3);
+  background: linear-gradient(80deg, #033872, #8acee3);
   -webkit-background-clip: text;
   color: transparent;
 }

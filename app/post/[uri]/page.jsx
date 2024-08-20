@@ -169,7 +169,7 @@ export default function Post({ params }) {
 
   return (
     <main>
-      <div className="mx-auto max-w-[90%] p-5 lg:max-w-[70%]">
+      <div className="mx-auto max-w-full md:p-5 lg:max-w-[70%]">
         <div className="mb-5">
           <BackgroundGradient>
             <div className="overflow-hidden rounded-lg rounded-b-none border border-[#30363d] bg-gray-900 px-5 pb-3 pt-5 shadow-md">
@@ -206,7 +206,7 @@ export default function Post({ params }) {
             <div className="flex flex-col sm:flex-row">
               <button
                 onClick={handleLike}
-                className="flex flex-1 items-center justify-center border border-b border-gray-800 bg-gray-900 p-4 text-xl font-bold hover:bg-gray-800 sm:rounded-bl-md sm:border-r sm:border-gray-800"
+                className="flex flex-1 items-center justify-center border-b border-gray-700 bg-gray-900 p-4 text-xl font-bold hover:bg-gray-800 sm:rounded-bl-md sm:border-r sm:border-gray-700"
               >
                 {liked ? (
                   <FaThumbsUp className="text-blue-500" />

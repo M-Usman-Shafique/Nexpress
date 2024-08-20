@@ -1,7 +1,7 @@
 "use client";
 import * as React from "react"
 import * as SheetPrimitive from "@radix-ui/react-dialog"
-// import { RxCross2 } from "react-icons/rx";
+import { RxCross2 } from "react-icons/rx";
 import { cn } from "@/lib/utils"
 import { cva } from "class-variance-authority"
 
@@ -28,7 +28,7 @@ const sheetVariants = cva(
     variants: {
       side: {
         top: "inset-x-0 top-0 border-b data-[state=closed]:animate-slide-out-to-top data-[state=open]:animate-slide-in-from-top",
-        right: "inset-y-20 right-0 pb-80 w-3/4 h-full border-l border-gray-600 data-[state=closed]:animate-slide-out-to-right data-[state=open]:animate-slide-in-from-right sm:max-w-sm",
+        right: "inset-y-20 right-0 pb-80 w-full md:w-1/2 h-full border-l border-gray-600 data-[state=closed]:animate-slide-out-to-right data-[state=open]:animate-slide-in-from-right sm:max-w-sm",
       },
     },
     defaultVariants: {
@@ -46,12 +46,12 @@ const SheetContent = React.forwardRef(({ side = "right", className, children, ..
       {...props}
     >
       {children}
-      {/* <SheetPrimitive.Close
+      <SheetPrimitive.Close
         className="absolute right-4 top-1 rounded-sm opacity-70 ring-offset-background transition-opacity hover:opacity-100 focus:outline-none focus:ring-1 focus:ring-slate-100 disabled:pointer-events-none data-[state=open]:bg-secondary"
       >
-        <RxCross2 className="h-4 w-4" />
+        <RxCross2 className="h-6 w-6" />
         <span className="sr-only">Close</span>
-      </SheetPrimitive.Close> */}
+      </SheetPrimitive.Close>
     </SheetPrimitive.Content>
   </SheetPortal>
 ))

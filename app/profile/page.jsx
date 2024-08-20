@@ -29,16 +29,15 @@ export default function Profile() {
   return (
     <div className="z-10 flex flex-col justify-center
     items-center h-[60vh]">
-      <Particles />
+      {/* <Particles /> */}
       <div className="profile-avatar">
         <img
           src={profileUser.image}
           alt="Profile Avatar"
-          className="rounded-full"
-          style={{ width: "auto", height: 200 }}
+          className="rounded-full w-auto h-36 md:h-64 lg:h-44"
         />
       </div>
-      <h1 className="text-4xl font-bold text-yellow-400">
+      <h1 className="text-2xl md:text-4xl lg:text-3xl font-bold text-[#0E7490]">
         {profileUser.name}
       </h1>
       <p className="text-lg text-gray-500">

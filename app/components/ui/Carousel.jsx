@@ -7,7 +7,7 @@ export default function Carousel() {
 
   return (
     <div className="h-[40rem] rounded-md flex flex-col antialiased items-center justify-center relative overflow-hidden">
-      <InfiniteMovingCards items={quotes} direction="right" speed="slow" />
+      <InfiniteMovingCards items={quotes} direction="right" speed="normal" />
     </div>
   );
 }

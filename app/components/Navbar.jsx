@@ -51,7 +51,7 @@ export default function Navbar() {
         />
         <h3 className="inline text-2xl font-bold">
           <span className="text-cyan-700">Nex</span>
-          <span className="text-slate-300">Press</span>
+          <span className="text-[#a4cbd7]">Press</span>
         </h3>
       </Link>
       {pathname === "/" && <Menu />}
@@ -127,30 +127,30 @@ export default function Navbar() {
         </SheetTrigger>
         <SheetContent side="right">
           <div className="w-full">
-            <div className="grid gap-5">
+            <div className="grid gap-12">
               <Link
                 href="/"
                 onClick={closeSheet}
-                className="bg-background hover:text-accent-foreground focus:bg-accent focus:text-accent-foreground data-[active]:bg-accent/50 data-[state=open]:bg-accent/50 inline-flex items-center justify-center rounded-md p-2 text-base font-medium transition-colors hover:bg-[#30363d] focus:outline-none disabled:pointer-events-none disabled:opacity-50"
+                className="bg-background hover:text-accent-foreground focus:bg-accent focus:text-accent-foreground data-[active]:bg-accent/50 data-[state=open]:bg-accent/50 inline-flex items-center justify-center rounded-md p-2 text-2xl font-medium transition-colors hover:bg-[#30363d] focus:outline-none disabled:pointer-events-none disabled:opacity-50"
                 prefetch={false}
               >
-                <AiOutlineHome className="mr-1 text-xl" />
+                <AiOutlineHome className="mr-1 text-3xl" />
                 Home
               </Link>
               <Link
                 href="/posts"
                 onClick={closeSheet}
-                className="bg-background hover:text-accent-foreground focus:bg-accent focus:text-accent-foreground data-[active]:bg-accent/50 data-[state=open]:bg-accent/50 inline-flex items-center justify-center rounded-md p-2 text-base font-medium transition-colors hover:bg-[#30363d] focus:outline-none disabled:pointer-events-none disabled:opacity-50"
+                className="bg-background hover:text-accent-foreground focus:bg-accent focus:text-accent-foreground data-[active]:bg-accent/50 data-[state=open]:bg-accent/50 inline-flex items-center justify-center rounded-md p-2 text-2xl font-medium transition-colors hover:bg-[#30363d] focus:outline-none disabled:pointer-events-none disabled:opacity-50"
                 prefetch={false}
               >
-                <RiBloggerLine className="mr-1 text-xl" />
+                <RiBloggerLine className="mr-1 text-3xl" />
                 Blog
               </Link>
               {session ? (
                 <DropdownMenu>
                   <DropdownMenuTrigger asChild>
                     <div className="flex cursor-pointer justify-center">
-                      <Avatar className="h-9 w-auto">
+                      <Avatar className="h-14 w-auto">
                         <img
                           src={session.user.image || "/placeholder-user.jpg"}
                           alt={session.user.name}
