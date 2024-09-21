@@ -39,8 +39,8 @@ const slugs = [
   "google",
   "mongodb",
   "mongoose",
-  "nextdotjs",
- "vercel",
+ //  "nextdotjs",
+ // "vercel",
 ];
 
 export function IconCloudDemo() {
