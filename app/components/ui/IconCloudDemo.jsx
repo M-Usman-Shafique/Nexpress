@@ -36,7 +36,9 @@ const slugs = [
   "postman",
   "bootstrap",
   "redux",
-  "chrome",
+  "google",
+  "mongodb",
+  "mongoose",
   // "nextdotjs",
  // "vercel",
 ];
