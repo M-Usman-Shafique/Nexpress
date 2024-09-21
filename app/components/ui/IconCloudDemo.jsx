@@ -2,7 +2,7 @@
 import IconCloud from "@/app/components/ui/icon-cloud";
 
 const slugs = [
-  // "typescript",
+  "typescript",
   "javascript",
   // "dart",
   // "java",
@@ -13,13 +13,11 @@ const slugs = [
   "css3",
   // "nodedotjs",
   // "express",
-  // "nextdotjs",
   // "prisma",
   // "amazonaws",
   // "postgresql",
   "firebase",
   // "nginx",
-  // "vercel",
   // "testinglibrary",
   // "jest",
   // "cypress",
@@ -38,7 +36,9 @@ const slugs = [
   "postman",
   "bootstrap",
   "redux",
+  "chrome",
   // "nextdotjs",
+ // "vercel",
 ];
 
 export function IconCloudDemo() {
