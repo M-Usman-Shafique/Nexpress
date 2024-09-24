@@ -192,7 +192,7 @@ export default function Post({ params }) {
                   .join(", ")}
               </div>
               <div dangerouslySetInnerHTML={{ __html: post.content }} />
-              <div className="flex justify-end gap-3 pt-2">
+              <div className="flex justify-between md:justify-end gap-3 pt-2">
                 <div className="flex items-center text-gray-500">
                   <FaThumbsUp className="mr-1" />
                   <span>{likeCount}</span>

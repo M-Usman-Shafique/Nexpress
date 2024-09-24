@@ -1,7 +1,7 @@
 // app/components/PostSkeleton.jsx
 const PostSkeleton = () => {
   return (
-    <div className="mx-auto max-w-[90%] p-5 lg:max-w-[75%]">
+    <div className="mx-auto max-w-full p-5 lg:max-w-[70%]">
       <div className="mb-5 overflow-hidden rounded-lg border border-[#30363d] bg-slate-950 p-5 shadow-md">
         <div className="mb-4 h-60 animate-pulse bg-gray-700"></div>
         <div className="mb-4 h-8 animate-pulse bg-gray-700"></div>
