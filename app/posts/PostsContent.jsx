@@ -36,7 +36,7 @@ export default function PostsContent({ initialPosts }) {
   }
 
   return (
-    <div>
+    <>
       <div className="list-view mb-4 flex justify-center">
         <FaListAlt
           className={`mr-2 cursor-pointer ${
@@ -54,7 +54,7 @@ export default function PostsContent({ initialPosts }) {
         />
       </div>
       {isGrid ? (
-        <div className="posts-card container mx-auto px-4 sm:px-6 lg:px-10">
+        <div className="posts-card container mx-auto px-4">
           <div className="mt-5 grid grid-cols-[repeat(auto-fit,minmax(290px,1fr))] gap-7">
             {posts.map((post) => (
               <div
@@ -163,6 +163,6 @@ export default function PostsContent({ initialPosts }) {
           </div>
         </div>
       )}
-    </div>
+    </>
   );
 }

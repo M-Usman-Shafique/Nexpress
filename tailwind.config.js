@@ -42,11 +42,11 @@ module.exports = {
   theme: {
     extend: {
       animation: {
-          'spin-slow': 'spin 9s linear infinite',  
-        'slide-in-from-right': 'slide-in-from-right 0.9s ease-in-out',
-        'slide-out-to-right': 'slide-out-to-right 0.9s ease-in-out',
-        'slide-in-from-top': 'slide-in-from-top 0.9s ease-in-out',
-        'slide-out-to-top': 'slide-out-to-top 0.9s ease-in-out',
+        'spin-slow': 'spin 9s linear infinite',  
+        'slide-in-from-right': 'slide-in-from-right 0.4s ease-in-out',
+        'slide-out-to-right': 'slide-out-to-right 0.4s ease-in-out',
+        'slide-in-from-top': 'slide-in-from-top 0.4s ease-in-out',
+        'slide-out-to-top': 'slide-out-to-top 0.4s ease-in-out',
       },
       keyframes: {
         'slide-in-from-right': {

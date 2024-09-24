@@ -8,7 +8,7 @@ import { Toaster } from "@/app/components/ui/toaster";
 export default function ClientLayout({ children }) {
   return (
     <SessionProvider>
-      <main className="min-h-screen flex flex-col dark:bg-black dark:bg-grid-white/[0.06] bg-grid-black/[0.2]">
+      <main className="min-h-screen flex flex-col bg-black bg-grid-white/[0.06]">
         <Navbar />
         <div className="flex-grow mt-16">
           {children}

@@ -1,4 +1,3 @@
-import React, { useState, useEffect, useRef } from "react";
 import Link from "next/link";
 import { RiLogoutCircleLine } from "react-icons/ri";
 import Image from "next/image";
@@ -38,7 +37,7 @@ export default function Navbar() {
   return (
     <header
       id="navi"
-      className="glass-navbar fixed left-0 right-0 top-0 z-50 flex h-16 w-full items-center justify-between sm:px-8 md:px-6 lg:px-6"
+      className="glass-navbar fixed left-0 right-0 top-0 z-50 flex h-16 w-full items-center justify-between px-3 md:px-6 lg:px-6"
     >
       <Link href="/" className="flex items-center gap-1" prefetch={false}>
         <Image
@@ -51,7 +50,7 @@ export default function Navbar() {
         />
         <h3 className="inline text-2xl font-bold">
           <span className="text-cyan-700">Nex</span>
-          <span className="text-[#a4cbd7]">Press</span>
+          <span className="text-slate-400">Press</span>
         </h3>
       </Link>
       {pathname === "/" && <Menu />}
@@ -127,7 +126,7 @@ export default function Navbar() {
         </SheetTrigger>
         <SheetContent side="right">
           <div className="w-full">
-            <div className="grid gap-12">
+            <div className="grid gap-6">
               <Link
                 href="/"
                 onClick={closeSheet}
@@ -202,7 +201,7 @@ export default function Navbar() {
                 <Button
                   onClick={handleSignIn}
                   variant="outline"
-                  className="btn-signin glass-button rounded-full px-4 py-2 text-white active:scale-95"
+                  className="btn-signin glass-button rounded-full px-4 py-2 text-white text-xl active:scale-95"
                 >
                   Sign in
                 </Button>
