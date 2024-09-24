@@ -15,7 +15,7 @@ export default function Hero() {
           <p className="max-w-2xl mb-6 font-light text-gray-500 lg:mb-8 md:text-lg lg:text-2xl dark:text-gray-400">
             Experience the Perfect Blend of Speed and Ease with Next.JS and Headless WordPress
           </p>
-          <Link href="/posts" className="cta-button">
+          <Link href="https://dev-nexpress.pantheonsite.io/wp-admin/index.php" className="cta-button">
             Get Started
           </Link>
         </div>
