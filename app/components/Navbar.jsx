@@ -83,7 +83,7 @@ export default function Navbar() {
             <DropdownMenuContent align="end">
               <Link href="/profile" prefetch={false}>
                 <div className="flex items-center gap-2 px-2 py-1 hover:bg-gray-800">
-                  <Avatar className="h-8 w-8">
+                  <Avatar className="h-8 w-auto">
                     <img
                       src={session.user.image || "/placeholder-user.jpg"}
                       alt={session.user.name}
@@ -166,7 +166,7 @@ export default function Navbar() {
                         prefetch={false}
                       >
                         <div className="flex items-center gap-2 p-2 hover:bg-gray-800">
-                          <Avatar className="h-8 w-8">
+                          <Avatar className="h-8 w-auto">
                             <img
                               src={
                                 session.user.image || "/placeholder-user.jpg"
