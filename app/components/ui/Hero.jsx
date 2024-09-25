@@ -16,7 +16,7 @@ export default function Hero() {
             Experience the Perfect Blend of Speed and Ease with Next.JS and Headless WordPress
           </p>
           <Link href="/posts" className="cta-button">
-            Get Started
+            Browse Posts
           </Link>
         </div>
       </div>
