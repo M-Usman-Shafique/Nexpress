@@ -18,7 +18,7 @@ const slugs = [
   // "postgresql",
   "firebase",
   // "nginx",
-  "testinglibrary",
+  // "testinglibrary",
   // "jest",
   // "cypress",
   // "docker",
@@ -39,13 +39,14 @@ const slugs = [
   "google",
   "mongodb",
   "mongoose",
- //  "nextdotjs",
- // "vercel",
+  // "nextdotjs",
+  // "vercel",
+  "netlify",
 ];
 
 export function IconCloudDemo() {
   return (
-    <div className="relative flex h-full w-full items-center justify-center overflow-hidden rounded-lg bg-background mt-8">
+    <div className="bg-background relative mt-8 flex h-full w-full items-center justify-center overflow-hidden rounded-lg">
       <IconCloud iconSlugs={slugs} />
     </div>
   );
