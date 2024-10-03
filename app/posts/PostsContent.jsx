@@ -74,9 +74,9 @@ export default function PostsContent({ initialPosts }) {
                   </div>
                   <div className="px-5">
                     <div className="pt-4">
-                      <h3 className="text-lg font-bold">{post.title}</h3>
+                      <h3 className="text-xl font-bold">{post.title}</h3>
                     </div>
-                    <div className="pb-3 pt-1 text-base text-gray-400">
+                    <div className="pb-3 pt-1 text-sm text-gray-400">
                       {format(new Date(post.date), "MMM d, yyyy")} — by{" "}
                       {post.author.node.name} in{" "}
                       {post.categories.nodes
@@ -86,7 +86,7 @@ export default function PostsContent({ initialPosts }) {
                     <div
                       className="text-base"
                       dangerouslySetInnerHTML={{
-                        __html: post.content.slice(0, 200) + "...",
+                        __html: post.content.slice(0,180) + "...",
                       }}
                     />
                     <div className="mt-4 flex items-center justify-end gap-3 text-gray-500">
@@ -127,14 +127,14 @@ export default function PostsContent({ initialPosts }) {
                         )}
                         <div className="flex flex-col justify-between p-4 md:w-4/5">
                           <h3 className="text-xl font-bold">{post.title}</h3>
-                          <div className="text-gray-400">
+                          <div className="text-gray-400 text-sm">
                             {format(new Date(post.date), "MMM d, yyyy")} — by{" "}
                             {post.author.node.name}
                           </div>
                           <div
                             className="mt-2 text-gray-300"
                             dangerouslySetInnerHTML={{
-                              __html: post.content.slice(0, 200) + "...",
+                              __html: post.content.slice(0, 180) + "...",
                             }}
                           />
                           <div className="mt-4 flex items-center justify-start gap-3 text-gray-500">
