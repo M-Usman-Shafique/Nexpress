@@ -1,10 +1,8 @@
 // app/posts/PostsContent.jsx
 "use client";
 import { useState, useEffect } from "react";
-import { FaListAlt } from "react-icons/fa";
+import { FaComment, FaListAlt } from "react-icons/fa";
 import { IoGrid } from "react-icons/io5";
-import { FaComment } from "react-icons/fa";
-import { FaThumbsUp } from "react-icons/fa6";
 import { format } from "date-fns";
 import Link from "next/link";
 import Loading from "@/app/components/Loading";
@@ -91,15 +89,11 @@ export default function PostsContent({ initialPosts }) {
                         __html: post.content.slice(0, 200) + "...",
                       }}
                     />
-                  </div>
-                  <div className="flex items-center justify-end gap-3 px-4 py-2 text-gray-500">
-                    <div className="flex items-center">
-                      <FaThumbsUp className="mr-1 text-lg" />
-                      <span>{post.likeCount || 0}</span>
-                    </div>
-                    <div className="flex items-center">
-                      <FaComment className="mr-1" />
-                      <span>{post.commentCount || 0}</span>
+                    <div className="mt-4 flex items-center justify-end gap-3 text-gray-500">
+                      <div className="flex items-center text-lg">
+                        <FaComment className="mr-1" />
+                        <span>{post.commentCount || 0}</span>
+                      </div>
                     </div>
                   </div>
                 </Link>
@@ -144,11 +138,7 @@ export default function PostsContent({ initialPosts }) {
                             }}
                           />
                           <div className="mt-4 flex items-center justify-start gap-3 text-gray-500">
-                            <div className="flex items-center">
-                              <FaThumbsUp className="mr-1" />
-                              <span>{post.likeCount || 0}</span>
-                            </div>
-                            <div className="flex items-center">
+                            <div className="flex items-center text-lg">
                               <FaComment className="mr-1" />
                               <span>{post.commentCount || 0}</span>
                             </div>

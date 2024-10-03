@@ -4,7 +4,6 @@ import { useSession } from "next-auth/react";
 import { formatDistanceToNow } from "date-fns";
 import { adjustDate } from "@/app/utils/adjustDate";
 import CommentForm from "./CommentForm";
-import ConfirmDialog from "@/app/components/ui/ConfirmDialog";
 import { useToast } from "@/app/components/ui/use-toast";
 import { BackgroundGradient } from "./ui/background-gradient";
 
@@ -15,8 +14,6 @@ export default function Comment({ comment, postId, onDelete, onCommentAdded, chi
   const [showReplyForm, setShowReplyForm] = useState(false);
   const commentFormRef = useRef(null);
   const { data: session } = useSession();
-  const isOwner = (session && session.user.name === name);
-  const [isDialogOpen, setIsDialogOpen] = useState(false);
   const { toast } = useToast();
 
   useEffect(() => {
@@ -35,36 +32,7 @@ export default function Comment({ comment, postId, onDelete, onCommentAdded, chi
 
   const handleDelete = () => {
     setIsDialogOpen(true);
-  };
-
-  const handleDeleteConfirm = () => {
-    onDelete(comment.id, isOwner);
-
-    toast({
-      variant: "success",
-      title: isOwner ? "Deleted:" : "Hidden:",
-      description: isOwner
-        ? "Comment deleted Successfully!"
-        : "Comment hidden successfully",
-    });
-
-    setIsDialogOpen(false);
-  };
-
-  const dialogMessage = isOwner
-    ? {
-        title: "Delete Comment",
-        body: "Are you sure you want to delete this comment?",
-        confirmText: "Delete",
-        cancelText: "Cancel",
-      }
-    : {
-        title: "Hide Comment",
-        body: "Are you sure you want to hide this comment?",
-        confirmText: "Hide",
-        cancelText: "Cancel",
-      };
-      
+  };  
 
   return (
     <div className="comment-card flex flex-col">
@@ -90,20 +58,12 @@ export default function Comment({ comment, postId, onDelete, onCommentAdded, chi
           <div dangerouslySetInnerHTML={{ __html: comment.content }} />
           <div className="flex gap-2 mt-3">
             {session && (
-              <>
                 <button
                   onClick={handleReplyClick}
                   className="text-blue-400 hover:text-blue-500 cursor-pointer"
                 >
                   {showReplyForm ? "Cancel" : "Reply"}
                 </button>
-                <button
-                  onClick={handleDelete}
-                  className="text-red-400 hover:text-red-500 cursor-pointer"
-                >
-                  Delete
-                </button>
-              </>
             )}
           </div>
           {showReplyForm && (
@@ -116,12 +76,6 @@ export default function Comment({ comment, postId, onDelete, onCommentAdded, chi
             />
           )}
           {children && <div className="ml-5 pl-5 mt-5">{children}</div>}
-          <ConfirmDialog
-            isOpen={isDialogOpen}
-            onClose={() => setIsDialogOpen(false)}
-            onConfirm={handleDeleteConfirm}
-            message={dialogMessage}
-          />
         </div>
       </BackgroundGradient>
     </div>

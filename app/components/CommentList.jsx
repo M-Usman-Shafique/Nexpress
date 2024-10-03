@@ -1,86 +1,28 @@
 // app/components/CommentList.jsx
-"use client"
+"use client";
 import { useState, useEffect } from "react";
 import Comment from "./Comment";
 import { useSession } from "next-auth/react";
-import { getDeletedCommentsWithKeys, deleteCommentGlobally, deleteCommentLocally, removeObsoleteDeletedComments, getCommentCount } from "@/services/commentsService";
 
-export default function CommentList({ comments, postId, onCommentAdded, onCommentDeleted }) {
+export default function CommentList({ comments, postId, onCommentAdded }) {
   const { data: session } = useSession();
   const userName = session?.user?.name;
-  const [globalDeletedComments, setGlobalDeletedComments] = useState([]);
-  const [localDeletedComments, setLocalDeletedComments] = useState([]);
 
-  useEffect(() => {
-    const fetchDeletedComments = async () => {
-      const globalData = await getDeletedCommentsWithKeys("global");
-      const localData = await getDeletedCommentsWithKeys("local", userName);
-      
-      setGlobalDeletedComments(globalData.ids || []);
-      setLocalDeletedComments(localData.ids || []);
-
-      // Get all comment IDs from backend
-      const fetchedCommentIds = comments.map(comment => comment.id);
-
-      // Find obsolete global deleted comment IDs
-      const obsoleteGlobalIds = globalData.ids.filter(id => !fetchedCommentIds.includes(id));
-      if (obsoleteGlobalIds.length > 0) {
-        await removeObsoleteDeletedComments("global", obsoleteGlobalIds);
-      }
-
-      // Find obsolete local deleted comment IDs
-      const obsoleteLocalIds = localData.ids.filter(id => !fetchedCommentIds.includes(id));
-      if (obsoleteLocalIds.length > 0) {
-        await removeObsoleteDeletedComments("local", obsoleteLocalIds, userName);
-      }
-    };
-
-    fetchDeletedComments();
-  }, [session, comments]);
-
-  const handleDelete = async (commentId, isOwner) => {
-    if (isOwner) {
-      setGlobalDeletedComments((prev) => [...prev, commentId]);
-      await deleteCommentGlobally(commentId);
-    } else {
-      setLocalDeletedComments((prev) => [...prev, commentId]);
-      await deleteCommentLocally(commentId, userName);
-    }
-
-    if (onCommentDeleted) {
-      await onCommentDeleted();
-    }
-  };
-
+  // Map comments by id and initialize empty children arrays
   const nestComments = (commentList) => {
     const commentMap = {};
 
     commentList.forEach((comment) => {
-      if (
-        !globalDeletedComments.includes(comment.id) &&
-        !(
-          localDeletedComments.includes(comment.id) &&
-          userName !== comment.author.node.name
-        )
-      ) {
-        commentMap[comment.id] = { ...comment, children: [] };
-      }
+      commentMap[comment.id] = { ...comment, children: [] };
     });
 
+    // Nest the comments based on parentId
     const nestedComments = [];
     commentList.forEach((comment) => {
-      if (
-        !globalDeletedComments.includes(comment.id) &&
-        !(
-          localDeletedComments.includes(comment.id) &&
-          userName !== comment.author.node.name
-        )
-      ) {
-        if (comment.parentId && commentMap[comment.parentId]) {
-          commentMap[comment.parentId].children.push(commentMap[comment.id]);
-        } else {
-          nestedComments.push(commentMap[comment.id]);
-        }
+      if (comment.parentId && commentMap[comment.parentId]) {
+        commentMap[comment.parentId].children.push(commentMap[comment.id]);
+      } else {
+        nestedComments.push(commentMap[comment.id]);
       }
     });
 
@@ -94,7 +36,6 @@ export default function CommentList({ comments, postId, onCommentAdded, onCommen
         comment={comment}
         postId={postId}
         onCommentAdded={onCommentAdded}
-        onDelete={handleDelete}
       >
         {comment.children &&
           comment.children.length > 0 &&
@@ -106,8 +47,8 @@ export default function CommentList({ comments, postId, onCommentAdded, onCommen
   const nestedComments = nestComments(comments);
 
   return (
-    <div className="flex flex-col mt-5">
-    <div className="space-y-6">{renderComments(nestedComments)}</div>
-  </div>
-  )
+    <div className="mt-5 flex flex-col">
+      <div className="space-y-6">{renderComments(nestedComments)}</div>
+    </div>
+  );
 }

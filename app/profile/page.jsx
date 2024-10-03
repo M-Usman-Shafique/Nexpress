@@ -4,7 +4,7 @@ import { useSession } from "next-auth/react";
 import { useRouter } from "next/navigation";
 import { useEffect } from "react";
 import Loading from "../components/Loading";
-import Particles from "../components/ui/Particles";
+// import Particles from "../components/ui/Particles";
 
 export default function Profile() {
   const { data: session, status } = useSession();
