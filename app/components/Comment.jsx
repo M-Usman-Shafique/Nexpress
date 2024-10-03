@@ -4,17 +4,15 @@ import { useSession } from "next-auth/react";
 import { formatDistanceToNow } from "date-fns";
 import { adjustDate } from "@/app/utils/adjustDate";
 import CommentForm from "./CommentForm";
-import { useToast } from "@/app/components/ui/use-toast";
 import { BackgroundGradient } from "./ui/background-gradient";
 
-export default function Comment({ comment, postId, onDelete, onCommentAdded, children }) {
+export default function Comment({ comment, postId, onCommentAdded, children }) {
   const { name, avatar } = comment.author.node;
   const adjustedDate = adjustDate(comment.date, 5);
   const formattedDate = formatDistanceToNow(adjustedDate, { addSuffix: true });
   const [showReplyForm, setShowReplyForm] = useState(false);
   const commentFormRef = useRef(null);
   const { data: session } = useSession();
-  const { toast } = useToast();
 
   useEffect(() => {
     if (showReplyForm && commentFormRef.current) {
@@ -28,10 +26,6 @@ export default function Comment({ comment, postId, onDelete, onCommentAdded, chi
 
   const handleFormClose = () => {
     setShowReplyForm(false);
-  };
-
-  const handleDelete = () => {
-    setIsDialogOpen(true);
   };  
 
   return (

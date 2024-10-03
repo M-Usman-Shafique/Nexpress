@@ -1,12 +1,8 @@
 // app/components/CommentList.jsx
 "use client";
-import { useState, useEffect } from "react";
 import Comment from "./Comment";
-import { useSession } from "next-auth/react";
 
 export default function CommentList({ comments, postId, onCommentAdded }) {
-  const { data: session } = useSession();
-  const userName = session?.user?.name;
 
   // Map comments by id and initialize empty children arrays
   const nestComments = (commentList) => {
