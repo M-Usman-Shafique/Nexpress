@@ -1,5 +1,4 @@
 import { Link } from "react-scroll";
-import { IoChevronDownSharp,  } from "react-icons/io5";
 
 export default function Menu() {
   return (
@@ -27,14 +26,6 @@ export default function Menu() {
         className="text-base font-bold"
       >
         Carousel
-      </Link>
-      <Link
-        to="foot"
-        smooth={true}
-        duration={900}
-        className="bg-slate-400 text-base font-bold text-black"
-      >
-        <IoChevronDownSharp className="text-xl" />
       </Link>
     </div>
   );
