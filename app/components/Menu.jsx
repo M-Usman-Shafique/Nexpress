@@ -1,9 +1,9 @@
 import { Link } from "react-scroll";
-import { TiArrowDown } from "react-icons/ti";
+import { IoChevronDownSharp,  } from "react-icons/io5";
 
 export default function Menu() {
   return (
-    <div className="hidden cursor-pointer items-center justify-center gap-4 font-medium lg:flex">
+    <div className="hidden cursor-pointer text-slate-400 items-center justify-center gap-4 font-medium lg:flex">
       <Link
         to="card"
         smooth={true}
@@ -32,9 +32,9 @@ export default function Menu() {
         to="foot"
         smooth={true}
         duration={900}
-        className="rounded-full bg-slate-200 text-base font-bold text-black"
+        className="bg-slate-400 text-base font-bold text-black"
       >
-        <TiArrowDown className="text-3xl" />
+        <IoChevronDownSharp className="text-xl" />
       </Link>
     </div>
   );
