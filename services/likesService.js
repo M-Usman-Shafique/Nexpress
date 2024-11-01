@@ -1,6 +1,5 @@
 // services/commentsService.js
-export const FIREBASE_URL =
-  "https://nexpress-7efe3-default-rtdb.asia-southeast1.firebasedatabase.app/";
+export const FIREBASE_URL = process.env.NEXT_PUBLIC_FIREBASE_URL;
 
 export const setLikeState = async (userId, postId, liked) => {
   try {
