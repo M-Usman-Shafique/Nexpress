@@ -6,17 +6,22 @@ import CommentList from "@/app/components/CommentList";
 import { useSession } from "next-auth/react";
 import { getPostWithCommentsAndAllPosts } from "@/app/utils/graphqlRequest";
 import { format } from "date-fns";
-import { FaComment } from "react-icons/fa";
+import { FaThumbsUp } from "react-icons/fa6";
+import { FaRegThumbsUp, FaComment, FaRegComment } from "react-icons/fa";
 import { useToast } from "@/app/components/ui/use-toast";
 import PostSkeleton from "@/app/components/PostSkeleton";
 import { BackgroundGradient } from "@/app/components/ui/background-gradient";
 import OtherPosts from "@/app/components/OtherPosts";
+import { getLikeState, getLikeCount } from "@/services/likesService";
+import { FIREBASE_URL } from "@/services/likesService";
 
 export default function Post({ params }) {
   const postUri = params.uri;
-  const [post, setPost] = useState(null);
-  const [comments, setComments] = useState([]);
   const [allPosts, setAllPosts] = useState([]);
+  const [post, setPost] = useState(null);
+  const [liked, setLiked] = useState(false);
+  const [likeCount, setLikeCount] = useState(0);
+  const [comments, setComments] = useState([]);
   const { data: session, status: sessionStatus } = useSession();
   const userId = session?.user?.id;
   const commentFormRef = useRef(null);
@@ -30,6 +35,14 @@ export default function Post({ params }) {
         setPost(post);
         setComments(post.comments.nodes);
         setAllPosts(allPosts.filter((p) => p.uri !== post.uri));
+
+        if (userId) {
+          const likedPosts = await getLikeState(userId);
+          setLiked(likedPosts.includes(post.id));
+        }
+
+        const likeCount = await getLikeCount(post.id);
+        setLikeCount(likeCount);
       } catch (error) {
         console.error("Error fetching post:", error);
       }
@@ -41,6 +54,68 @@ export default function Post({ params }) {
   useEffect(() => {
     window.scrollTo(0, 0);
   }, [postUri]);
+
+  useEffect(() => {
+    if (sessionStatus === "authenticated") {
+      const fetchLikeState = async () => {
+        if (userId && post) {
+          const likedPosts = await getLikeState(userId);
+          setLiked(likedPosts.includes(post.id));
+        }
+      };
+      fetchLikeState();
+    } else if (sessionStatus === "unauthenticated") {
+      setLiked(false);
+    }
+  }, [sessionStatus, userId, post]);
+
+  const handleLike = async () => {
+    if (!userId) {
+      toast({
+        variant: "destructive",
+        title: "Oops!",
+        description: "Sign in first to like a post.",
+      });
+    } else {
+      const newLikedState = !liked;
+      setLiked(newLikedState);
+
+      const url = `${FIREBASE_URL}/likedPosts/${userId}/${post.id}.json`;
+      const postLikesUrl = `${FIREBASE_URL}/postLikes/${post.id}/${userId}.json`;
+
+      if (newLikedState) {
+        await fetch(url, {
+          method: "PUT",
+          body: JSON.stringify(true),
+        });
+        await fetch(postLikesUrl, {
+          method: "PUT",
+          body: JSON.stringify(true),
+        });
+        setLikeCount(likeCount + 1);
+
+        toast({
+          variant: "success",
+          title: "Like:",
+          description: "You just liked a post.",
+        });
+      } else {
+        await fetch(url, {
+          method: "DELETE",
+        });
+        await fetch(postLikesUrl, {
+          method: "DELETE",
+        });
+        setLikeCount(likeCount - 1);
+
+        toast({
+          variant: "success",
+          title: "Unlike:",
+          description: "You just unliked a post.",
+        });
+      }
+    }
+  };
 
   const handleCommentAdded = async () => {
     try {
@@ -93,12 +168,39 @@ export default function Post({ params }) {
                   .join(", ")}
               </div>
               <div dangerouslySetInnerHTML={{ __html: post.content }} />
-              <div className="flex gap-3 pt-2 justify-end">
-                <div onClick={handleComment} className="flex items-center text-gray-500 cursor-pointer">
+              <div className="flex justify-end gap-3 pt-2">
+                <div className="flex items-center text-gray-500">
+                  <FaThumbsUp className="mr-1" />
+                  <span>{likeCount}</span>
+                </div>
+                <div className="flex items-center text-gray-500">
                   <FaComment className="mr-1" />
                   <span>{comments.length}</span>
                 </div>
+
+                {/* <div onClick={handleComment} className="flex items-center text-gray-500 cursor-pointer">
+                  <FaComment className="mr-1" />
+                  <span>{comments.length}</span>
+                </div> */}
               </div>
+            </div>
+            <div className="flex flex-col sm:flex-row">
+              <button
+                onClick={handleLike}
+                className="flex flex-1 items-center justify-center border-b border-gray-700 bg-gray-900 p-4 text-xl font-bold hover:bg-gray-800 sm:rounded-bl-md sm:border-r sm:border-gray-700"
+              >
+                {liked ? (
+                  <FaThumbsUp className="text-blue-500" />
+                ) : (
+                  <FaRegThumbsUp className="text-gray-400" />
+                )}
+              </button>
+              <button
+                onClick={handleComment}
+                className="flex flex-1 items-center justify-center rounded-b-md bg-gray-900 p-4 text-xl font-bold hover:bg-gray-800 sm:rounded-br-md md:rounded-b-none"
+              >
+                <FaRegComment className="text-gray-400" />
+              </button>
             </div>
           </BackgroundGradient>
         </div>
