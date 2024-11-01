@@ -2,6 +2,7 @@
 "use client";
 import { useState, useEffect } from "react";
 import { FaComment, FaListAlt } from "react-icons/fa";
+import { FaThumbsUp } from "react-icons/fa6";
 import { IoGrid } from "react-icons/io5";
 import { format } from "date-fns";
 import Link from "next/link";
@@ -90,6 +91,10 @@ export default function PostsContent({ initialPosts }) {
                       }}
                     />
                     <div className="mt-4 flex items-center justify-end gap-3 text-gray-500">
+                    <div className="flex items-center">
+                      <FaThumbsUp className="mr-1 text-lg" />
+                      <span>{post.likeCount || 0}</span>
+                    </div>
                       <div className="flex items-center text-lg">
                         <FaComment className="mr-1" />
                         <span>{post.commentCount || 0}</span>
@@ -138,6 +143,10 @@ export default function PostsContent({ initialPosts }) {
                             }}
                           />
                           <div className="mt-4 flex items-center justify-start gap-3 text-gray-500">
+                          <div className="flex items-center">
+                              <FaThumbsUp className="mr-1" />
+                              <span>{post.likeCount || 0}</span>
+                            </div>
                             <div className="flex items-center text-lg">
                               <FaComment className="mr-1" />
                               <span>{post.commentCount || 0}</span>
