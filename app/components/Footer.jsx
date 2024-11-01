@@ -46,14 +46,11 @@ export default function Footer() {
           <span className="text-sm">GitHub</span>
         </Link>
       </nav>
-      {/* <aside className="text-center text-gray-400">
-        <p>Decoupled Architecture: Next.JS and WordPress</p>
-      </aside> */}
       <div
         onClick={handleScrollTop}
-        className="lg:bottom-62 hidden cursor-pointer rounded-sm bg-slate-400 p-1 text-black lg:absolute lg:right-10 lg:m-4 lg:flex lg:items-center lg:justify-center"
+        className="lg:bottom-10 hidden cursor-pointer rounded-sm bg-slate-400 hover:bg-slate-300 p-1 text-black lg:absolute lg:right-10 lg:m-4 lg:flex lg:items-center lg:justify-center"
       >
-        <IoChevronUpSharp className="text-2xl md:text-xl" />
+        <IoChevronUpSharp className="text-xl" />
       </div>
     </footer>
   );
