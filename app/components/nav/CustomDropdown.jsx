@@ -22,14 +22,14 @@ export default function CustomDropdown({
 
   useEffect(() => {
     const updateAlignment = () => {
-      setAlign(window.innerWidth >= 1024 ? "end" : "center"); // Use 'end' on large screens, 'center' on small screens
+      setAlign(window.innerWidth >= 1024 ? "end" : "center");
     };
 
-    updateAlignment(); // Set on component mount
-    window.addEventListener("resize", updateAlignment); // Update on window resize
+    updateAlignment();
+    window.addEventListener("resize", updateAlignment);
 
     return () => {
-      window.removeEventListener("resize", updateAlignment); // Clean up listener
+      window.removeEventListener("resize", updateAlignment);
     };
   }, []);
 

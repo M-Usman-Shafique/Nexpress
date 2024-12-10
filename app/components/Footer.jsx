@@ -14,7 +14,7 @@ export default function Footer() {
   return (
     <footer
       id="foot"
-      className="footer glass-navbar bg-base-200 text-base-content flex flex-col items-center p-4 sm:p-6 md:p-10"
+      className="footer glass-navbar bg-base-200 border-t border-white/15 text-base-content flex flex-col items-center p-4 sm:p-6 md:px-10 md:py-8"
     >
       <nav className="mb-4 flex items-center justify-center flex-wrap gap-6 md:gap-10">
         <Link
@@ -48,7 +48,7 @@ export default function Footer() {
       </nav>
       <div
         onClick={handleScrollTop}
-        className="lg:bottom-10 hidden cursor-pointer rounded-sm bg-slate-400 hover:bg-slate-300 p-1 text-black lg:absolute lg:right-10 lg:m-4 lg:flex lg:items-center lg:justify-center"
+        className="lg:bottom-8 hidden cursor-pointer rounded-sm bg-slate-400 hover:bg-slate-300 p-1 text-black lg:absolute lg:right-10 lg:m-4 lg:flex lg:items-center lg:justify-center"
       >
         <IoChevronUpSharp className="text-xl" />
       </div>

@@ -8,6 +8,7 @@ import { format } from "date-fns";
 import Link from "next/link";
 import Loading from "@/app/components/Loading";
 import { BackgroundGradient } from "../components/ui/background-gradient";
+import Image from "next/image";
 
 export default function PostsContent({ initialPosts }) {
   const [posts, setPosts] = useState(initialPosts);
@@ -66,9 +67,11 @@ export default function PostsContent({ initialPosts }) {
                 >
                   <div className="post-image relative overflow-hidden">
                     {post.featuredImage && post.featuredImage.node && (
-                      <img
+                      <Image
                         src={post.featuredImage.node.sourceUrl}
                         alt={post.featuredImage.node.altText}
+                        width={200}
+                        height={200}
                         className="h-auto w-full transform object-cover transition-transform duration-500 group-hover:scale-110"
                       />
                     )}
@@ -87,14 +90,14 @@ export default function PostsContent({ initialPosts }) {
                     <div
                       className="text-base"
                       dangerouslySetInnerHTML={{
-                        __html: post.content.slice(0,180) + "...",
+                        __html: post.content.slice(0, 180) + "...",
                       }}
                     />
                     <div className="mt-4 flex items-center justify-end gap-3 text-gray-500">
-                    <div className="flex items-center">
-                      <FaThumbsUp className="mr-1 text-lg" />
-                      <span>{post.likeCount || 0}</span>
-                    </div>
+                      <div className="flex items-center">
+                        <FaThumbsUp className="mr-1 text-lg" />
+                        <span>{post.likeCount || 0}</span>
+                      </div>
                       <div className="flex items-center text-lg">
                         <FaComment className="mr-1" />
                         <span>{post.commentCount || 0}</span>
@@ -123,16 +126,18 @@ export default function PostsContent({ initialPosts }) {
                       <div className="ml-5 flex flex-col items-center md:flex-row">
                         {post.featuredImage && post.featuredImage.node && (
                           <div className="flex-shrink-0 md:w-1/5">
-                            <img
+                            <Image
                               src={post.featuredImage.node.sourceUrl}
                               alt={post.featuredImage.node.altText}
+                              width={200}
+                              height={200}
                               className="w-full object-cover"
                             />
                           </div>
                         )}
                         <div className="flex flex-col justify-between p-4 md:w-4/5">
                           <h3 className="text-xl font-bold">{post.title}</h3>
-                          <div className="text-gray-400 text-sm">
+                          <div className="text-sm text-gray-400">
                             {format(new Date(post.date), "MMM d, yyyy")} — by{" "}
                             {post.author.node.name}
                           </div>
@@ -143,7 +148,7 @@ export default function PostsContent({ initialPosts }) {
                             }}
                           />
                           <div className="mt-4 flex items-center justify-start gap-3 text-gray-500">
-                          <div className="flex items-center">
+                            <div className="flex items-center">
                               <FaThumbsUp className="mr-1" />
                               <span>{post.likeCount || 0}</span>
                             </div>

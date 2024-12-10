@@ -4,7 +4,6 @@ import { useSession } from "next-auth/react";
 import { useRouter } from "next/navigation";
 import { useEffect } from "react";
 import Loading from "../components/Loading";
-// import Particles from "../components/ui/Particles";
 
 export default function Profile() {
   const { data: session, status } = useSession();
@@ -29,7 +28,6 @@ export default function Profile() {
   return (
     <div className="z-10 flex flex-col justify-center
     items-center h-[60vh]">
-      {/* <Particles /> */}
       <div className="profile-avatar">
         <img
           src={profileUser.image}
