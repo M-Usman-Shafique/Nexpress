@@ -1,23 +1,22 @@
 import Link from "next/link";
 import { TbMenu2 } from "react-icons/tb";
 import Image from "next/image";
-import {
-  DropdownMenu,
-  DropdownMenuTrigger,
-  DropdownMenuContent,
-  DropdownMenuSeparator,
-  DropdownMenuItem,
-} from "@/app/components/nav/dropdown-menu";
 import { Button } from "@/app/components/nav/button";
-import { Avatar, AvatarFallback } from "@/app/components/nav/avatar";
-import { Sheet, SheetTrigger, SheetContent } from "@/app/components/nav/sheet";
+import {
+  Sheet,
+  SheetTrigger,
+  SheetContent,
+  SheetHeader,
+  SheetTitle,
+  SheetDescription,
+} from "@/app/components/nav/sheet";
 import { useSession, signOut, signIn } from "next-auth/react";
 import Logo from "@/public/logo.png";
 import { RiBloggerLine } from "react-icons/ri";
-import { LuLogOut } from "react-icons/lu";
 import { AiOutlineHome } from "react-icons/ai";
 import Menu from "./Menu";
 import { usePathname } from "next/navigation";
+import CustomDropdown from "./nav/CustomDropdown";
 
 export default function Navbar() {
   const { data: session } = useSession();
@@ -71,43 +70,13 @@ export default function Navbar() {
           Blog
         </Link>
         {session ? (
-          <DropdownMenu>
-            <DropdownMenuTrigger asChild>
-              <Avatar className="ml-2 h-7 w-auto cursor-pointer">
-                <img
-                  src={session.user.image || "/placeholder-user.jpg"}
-                  alt={session.user.name}
-                />
-                <AvatarFallback>{session.user.name[0]}</AvatarFallback>
-              </Avatar>
-            </DropdownMenuTrigger>
-            <DropdownMenuContent align="end">
-              <Link href="/profile" prefetch={false}>
-                <div className="flex items-center gap-2 rounded-md px-2 py-1 hover:bg-white/5">
-                  <Avatar className="h-8 w-auto">
-                    <img
-                      src={session.user.image || "/placeholder-user.jpg"}
-                      alt={session.user.name}
-                    />
-                    <AvatarFallback>{session.user.name[0]}</AvatarFallback>
-                  </Avatar>
-                  <div className="grid gap-0.5 leading-none">
-                    <div className="font-semibold">{session?.user?.name}</div>
-                    <div className="text-sm text-gray-500">
-                      {session?.user?.email}
-                    </div>
-                  </div>
-                </div>
-              </Link>
-              <DropdownMenuSeparator />
-              <DropdownMenuItem
-                onClick={handleSignOut}
-                className="cursor-pointer text-sm text-red-500 hover:bg-white/5"
-              >
-                <LuLogOut className="mr-2 text-base" /> Sign out
-              </DropdownMenuItem>
-            </DropdownMenuContent>
-          </DropdownMenu>
+          <CustomDropdown
+            user={session.user}
+            onSignOut={handleSignOut}
+            links={[
+              { label: "Profile", href: "/profile", icon: AiOutlineHome },
+            ]}
+          />
         ) : (
           <Button
             onClick={handleSignIn}
@@ -127,89 +96,48 @@ export default function Navbar() {
           </Button>
         </SheetTrigger>
         <SheetContent side="right">
-          <div className="w-full">
-            <div className="grid gap-6">
-              <Link
-                href="/"
-                onClick={closeSheet}
-                className="bg-background hover:text-accent-foreground focus:bg-accent focus:text-accent-foreground data-[active]:bg-accent/50 data-[state=open]:bg-accent/50 inline-flex items-center justify-center rounded-md p-2 text-2xl font-medium transition-colors hover:bg-[#30363d] focus:outline-none disabled:pointer-events-none disabled:opacity-50"
-                prefetch={false}
-              >
-                <AiOutlineHome className="mr-1 text-3xl" />
-                Home
-              </Link>
-              <Link
-                href="/posts"
-                onClick={closeSheet}
-                className="bg-background hover:text-accent-foreground focus:bg-accent focus:text-accent-foreground data-[active]:bg-accent/50 data-[state=open]:bg-accent/50 inline-flex items-center justify-center rounded-md p-2 text-2xl font-medium transition-colors hover:bg-[#30363d] focus:outline-none disabled:pointer-events-none disabled:opacity-50"
-                prefetch={false}
-              >
-                <RiBloggerLine className="mr-1 text-3xl" />
-                Blog
-              </Link>
-              {session ? (
-                <DropdownMenu>
-                  <DropdownMenuTrigger asChild>
-                    <div className="flex cursor-pointer justify-center">
-                      <Avatar className="h-14 w-auto">
-                        <img
-                          src={session.user.image || "/placeholder-user.jpg"}
-                          alt={session.user.name}
-                        />
-                        <AvatarFallback>{session.user.name[0]}</AvatarFallback>
-                      </Avatar>
-                    </div>
-                  </DropdownMenuTrigger>
-                  <DropdownMenuContent align="center">
-                    <div className="flex items-center gap-2 rounded-md px-2 hover:bg-white/5">
-                      <Link
-                        href="/profile"
-                        onClick={closeSheet}
-                        prefetch={false}
-                      >
-                        <div className="flex items-center gap-2 p-2">
-                          <Avatar className="h-8 w-auto">
-                            <img
-                              src={
-                                session.user.image || "/placeholder-user.jpg"
-                              }
-                              alt={session.user.name}
-                            />
-                            <AvatarFallback>
-                              {session.user.name[0]}
-                            </AvatarFallback>
-                          </Avatar>
-                          <div className="grid gap-0.5 leading-none">
-                            <div className="font-semibold">
-                              {session?.user?.name || user?.displayName}
-                            </div>
-                            <div className="text-muted-foreground text-sm">
-                              {session?.user?.email || user?.email}
-                            </div>
-                          </div>
-                        </div>
-                      </Link>
-                    </div>
-                    <DropdownMenuSeparator />
-                    <DropdownMenuItem
-                      onClick={handleSignOut}
-                      className="cursor-pointer py-3 text-sm font-medium text-red-600 hover:bg-white/5"
-                    >
-                      <LuLogOut className="mr-2 text-base" /> Sign Out
-                    </DropdownMenuItem>
-                  </DropdownMenuContent>
-                </DropdownMenu>
-              ) : (
-                <Button
-                  onClick={handleSignIn}
-                  variant="outline"
-                  className="btn-signin glass-button rounded-full px-4 py-2 text-xl text-white active:scale-95"
-                >
-                  Sign in
-                </Button>
-              )}
+          <SheetHeader>
+            <SheetTitle></SheetTitle>
+            <SheetDescription></SheetDescription>
+          </SheetHeader>
+          <Link
+            href="/"
+            onClick={closeSheet}
+            className="flex items-center justify-center rounded-md p-2 text-2xl font-medium transition-colors hover:bg-white/15 focus:outline-none disabled:pointer-events-none disabled:opacity-50"
+            prefetch={false}
+          >
+            <AiOutlineHome className="mr-2 text-3xl" />
+            Home
+          </Link>
+          <Link
+            href="/posts"
+            onClick={closeSheet}
+            className="flex items-center justify-center rounded-md p-2 text-2xl font-medium transition-colors hover:bg-white/15 focus:outline-none disabled:pointer-events-none disabled:opacity-50"
+            prefetch={false}
+          >
+            <RiBloggerLine className="mr-2 text-3xl" />
+            Blog
+          </Link>
+          {session ? (
+            <div className="flex justify-center">
+              <CustomDropdown
+                user={session.user}
+                onSignOut={handleSignOut}
+                closeSheet={closeSheet}
+                links={[
+                  { label: "Profile", href: "/profile", icon: AiOutlineHome },
+                ]}
+              />
             </div>
-          </div>
+          ) : (
+            <Button
+              onClick={handleSignIn}
+              variant="outline"
+              className="btn-signin glass-button rounded-full px-4 py-2 text-xl text-white active:scale-95"
+            >
+              Sign in
+            </Button>
+          )}
         </SheetContent>
       </Sheet>
     </header>
