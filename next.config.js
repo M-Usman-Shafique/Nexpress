@@ -6,7 +6,7 @@ const nextConfig = {
     return [
       {
         source: "/graphql",
-        destination: "https://dev-nexpress.pantheonsite.io/graphql",
+        destination: process.env.NEXT_PUBLIC_GRAPHQL_ENDPOINT,
       },
     ];
   },
@@ -14,7 +14,7 @@ const nextConfig = {
     remotePatterns: [
       {
         protocol: "https",
-        hostname: "dev-nexpress.pantheonsite.io",
+        hostname: process.env.NEXT_PUBLIC_WORDPRESS_HOSTNAME,
       },
     ],
   },
