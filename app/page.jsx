@@ -1,6 +1,6 @@
 "use client";
 import { IconCloudDemo } from "./components/ui/IconCloudDemo";
-import Carousel from "./components/ui/Carousel";
+import Testimonials from "./components/ui/Testimonials";
 import Hero from "./components/ui/Hero";
 import CardAnim from "./components/ui/CardAnim";
 
@@ -20,8 +20,8 @@ export default function Home() {
       <div id="cloud" className="flex w-full justify-center overflow-hidden">
         <IconCloudDemo />
       </div>
-      <div id="carousel" className="w-full overflow-hidden">
-        <Carousel />
+      <div id="testimonials" className="w-full overflow-hidden">
+        <Testimonials />
       </div>
     </main>
   );

@@ -2,12 +2,12 @@ import { Link } from "react-scroll";
 
 export default function Menu() {
   return (
-    <div className="hidden cursor-pointer text-slate-400 items-center justify-center gap-4 font-medium lg:flex">
+    <div className="hidden font-semibold text-sm cursor-pointer text-slate-400 items-center justify-center gap-2 lg:flex bg-white/10 border border-white/15 p-1 rounded-full">
       <Link
         to="card"
         smooth={true}
         duration={900}
-        className="text-base font-bold"
+        className="hover:text-slate-300 hover:bg-white/10 px-3 py-1 rounded-full"
       >
         Cards
       </Link>
@@ -15,17 +15,17 @@ export default function Menu() {
         to="cloud"
         smooth={true}
         duration={900}
-        className="text-base font-bold"
+        className="hover:text-slate-300 hover:bg-white/10 px-3 py-1 rounded-full"
       >
         IconCloud
       </Link>
       <Link
-        to="carousel"
+        to="testimonials"
         smooth={true}
         duration={900}
-        className="text-base font-bold"
+        className="hover:text-slate-300 hover:bg-white/10 px-3 py-1 rounded-full"
       >
-        Carousel
+        Testimonials
       </Link>
     </div>
   );
