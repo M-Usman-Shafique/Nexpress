@@ -1,5 +1,5 @@
 // app/components/PostSkeleton.jsx
-const PostSkeleton = () => {
+export default function PostSkeleton() {
   return (
     <div className="mx-auto max-w-full p-5 lg:max-w-[70%]">
       <div className="mb-5 overflow-hidden rounded-lg border border-[#30363d] bg-slate-950 p-5 shadow-md">
@@ -23,6 +23,4 @@ const PostSkeleton = () => {
       </div>
     </div>
   );
-};
-
-export default PostSkeleton;
+}

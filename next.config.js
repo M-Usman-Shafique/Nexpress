@@ -1,8 +1,7 @@
+// next.config.js
 const { withAtlasConfig } = require("@wpengine/atlas-next");
 
-/** @type {import('next').NextConfig} */
 const nextConfig = {
-  // Your existing Next.js config
   async rewrites() {
     return [
       {
@@ -10,6 +9,14 @@ const nextConfig = {
         destination: "https://dev-nexpress.pantheonsite.io/graphql",
       },
     ];
+  },
+  images: {
+    remotePatterns: [
+      {
+        protocol: "https",
+        hostname: "dev-nexpress.pantheonsite.io",
+      },
+    ],
   },
 };
 

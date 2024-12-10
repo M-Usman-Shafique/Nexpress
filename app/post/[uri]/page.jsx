@@ -14,6 +14,7 @@ import { BackgroundGradient } from "@/app/components/ui/background-gradient";
 import OtherPosts from "@/app/components/OtherPosts";
 import { getLikeState, getLikeCount } from "@/services/likesService";
 import { FIREBASE_URL } from "@/services/likesService";
+import Image from "next/image";
 
 export default function Post({ params }) {
   const postUri = params.uri;
@@ -151,10 +152,11 @@ export default function Post({ params }) {
             <div className="overflow-hidden rounded-lg rounded-b-none border border-[#30363d] bg-gray-900 px-5 pb-3 pt-5 shadow-md">
               {post.featuredImage && post.featuredImage.node && (
                 <div className="aspect-w-16 aspect-h-9 relative">
-                  <img
+                  <Image
                     src={post.featuredImage.node.sourceUrl}
                     alt={post.featuredImage.node.altText}
-                    loading="lazy"
+                    width={200}
+                    height={200}
                     className="h-full w-full object-cover"
                   />
                 </div>
