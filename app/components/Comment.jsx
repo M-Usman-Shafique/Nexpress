@@ -26,40 +26,40 @@ export default function Comment({ comment, postId, onCommentAdded, children }) {
 
   const handleFormClose = () => {
     setShowReplyForm(false);
-  };  
+  };
 
   return (
     <div className="comment-card flex flex-col">
       <BackgroundGradient>
-        <div className="border border-gray-700 rounded-lg p-5 shadow-sm bg-gray-900 break-words">
-          <div className="flex items-center mb-2">
+        <div className="break-words rounded-lg border border-gray-700 bg-gray-900 p-5 shadow-sm">
+          <div className="mb-2 flex items-center">
             {avatar?.url ? (
               <img
                 src={avatar?.url}
                 alt={name}
-                className="rounded-full w-auto h-9 mr-2"
+                className="mr-2 h-9 w-auto rounded-full"
               />
             ) : (
-              <div className="avatar-placeholder bg-blue-400 text-black flex items-center justify-center text-lg rounded-full h-8 w-8 mr-2">
-                <span>{name[0]}</span>
+              <div className="avatar-placeholder mr-2 flex h-8 w-8 items-center justify-center rounded-full bg-blue-400 text-lg text-black">
+                {name && <span>{name[0]}</span>}
               </div>
             )}
             <div>
               <p>
                 <strong>{name}</strong>
-                <span className="text-gray-400 text-sm"> {formattedDate}</span>
+                <span className="text-sm text-gray-400"> {formattedDate}</span>
               </p>
             </div>
           </div>
           <div dangerouslySetInnerHTML={{ __html: comment.content }} />
-          <div className="flex gap-2 mt-3">
+          <div className="mt-3 flex gap-2">
             {session && (
-                <button
-                  onClick={handleReplyClick}
-                  className="text-blue-400 hover:text-blue-500 cursor-pointer"
-                >
-                  {showReplyForm ? "Cancel" : "Reply"}
-                </button>
+              <button
+                onClick={handleReplyClick}
+                className="cursor-pointer text-blue-400 hover:text-blue-500"
+              >
+                {showReplyForm ? "Cancel" : "Reply"}
+              </button>
             )}
           </div>
           {showReplyForm && (
@@ -71,7 +71,7 @@ export default function Comment({ comment, postId, onCommentAdded, children }) {
               onFormClose={handleFormClose}
             />
           )}
-          {children && <div className="ml-5 pl-5 mt-5">{children}</div>}
+          {children && <div className="ml-5 mt-5 pl-5">{children}</div>}
         </div>
       </BackgroundGradient>
     </div>
