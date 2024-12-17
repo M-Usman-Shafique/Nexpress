@@ -33,14 +33,16 @@ export default function Comment({ comment, postId, onCommentAdded, children }) {
       <BackgroundGradient>
         <div className="border border-gray-700 rounded-lg p-5 shadow-sm bg-gray-900 break-words">
           <div className="flex items-center mb-2">
-            {avatar.url ? (
+            {avatar?.url ? (
               <img
-                src={avatar.url}
+                src={avatar?.url}
                 alt={name}
                 className="rounded-full w-auto h-9 mr-2"
               />
             ) : (
-              <div className="avatar-placeholder">{name[0]}</div>
+              <div className="avatar-placeholder bg-blue-400 text-black flex items-center justify-center text-lg rounded-full h-8 w-8 mr-2">
+                <span>{name[0]}</span>
+              </div>
             )}
             <div>
               <p>
