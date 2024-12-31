@@ -1,5 +1,6 @@
 // app/components/ui/IconCloudDemo.jsx
-import IconCloud from "@/app/components/ui/icon-cloud";
+
+import IconCloud from "./icon-cloud";
 
 const slugs = [
   "typescript",
@@ -25,11 +26,11 @@ const slugs = [
   "git",
   // "jira",
   "github",
-  "gitlab",
+  // "gitlab",
   // "visualstudiocode",
   // "androidstudio",
   // "sonarqube",
-  "figma",
+  // "figma",
   "tailwindcss",
   "graphql",
   "wordpress",
@@ -41,7 +42,7 @@ const slugs = [
   "mongoose",
   // "nextdotjs",
   // "vercel",
-  "netlify",
+  // "netlify",
 ];
 
 export function IconCloudDemo() {
