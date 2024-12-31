@@ -8,10 +8,11 @@ export default function Hero() {
       <div className="mx-auto grid max-w-screen-xl px-4 py-8 lg:grid-cols-12 lg:gap-8 lg:py-16 xl:gap-0">
         <div className="hero-img flex justify-center lg:order-2 lg:col-span-5 lg:mt-0 lg:flex lg:justify-center">
           <Image
-            src="/bglobe.png"
+            src="/globe.png"
             alt="globe"
             width={270}
             height={270}
+            priority
             className="spin md:w-4/5 lg:w-full"
           />
         </div>

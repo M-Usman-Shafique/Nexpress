@@ -1,9 +1,8 @@
-// app/components/ui/icon-cloud.jsx
 "use client";
-import { useEffect, useMemo, useState } from "react";
+import Loader from "@/app/components/Loader";
 import { useTheme } from "next-themes";
+import { useEffect, useMemo, useState } from "react";
 import { Cloud, fetchSimpleIcons, renderSimpleIcon } from "react-icon-cloud";
-import Loader from "../Loader";
 
 export const cloudProps = {
   containerProps: {
@@ -27,7 +26,8 @@ export const cloudProps = {
     tooltipDelay: 0,
     outlineColour: "#0000",
     maxSpeed: 0.04,
-    minSpeed: 0.04,
+    minSpeed: 0.02,
+    // dragControl: false,
   },
 };
 
@@ -51,12 +51,20 @@ export const renderCustomIcon = (icon, theme) => {
   });
 };
 
-export default function IconCloud({ iconSlugs }) {
+export default function IconCloud({
+  // Default to an empty array if not provided
+  iconSlugs = [],
+
+  imageArray,
+}) {
   const [data, setData] = useState(null);
   const { theme } = useTheme();
 
   useEffect(() => {
-    fetchSimpleIcons({ slugs: iconSlugs }).then(setData);
+    if (iconSlugs.length > 0) {
+      // Check if iconSlugs is not empty
+      fetchSimpleIcons({ slugs: iconSlugs }).then(setData);
+    }
   }, [iconSlugs]);
 
   const renderedIcons = useMemo(() => {
@@ -68,7 +76,7 @@ export default function IconCloud({ iconSlugs }) {
   }, [data, theme]);
 
   if (!data) {
-    return <Loader />
+    return <Loader />;
   }
 
   return (
