@@ -1,35 +1,121 @@
-This is a [Next.js](https://nextjs.org/) project bootstrapped with [`create-next-app`](https://github.com/vercel/next.js/tree/canary/packages/create-next-app).
+# Nexpress
 
-## Getting Started
+Nexpress is a Next.js application configured to integrate with a WordPress backend through GraphQL. It uses WP Engine Atlas tooling for the WordPress connection and includes Firebase and NextAuth dependencies for additional application capabilities.
 
-First, run the development server:
+## Tech stack
+
+- **Framework:** Next.js 14
+- **UI:** React 18
+- **Headless CMS:** WordPress
+- **WordPress integration:** WP Engine Atlas for Next.js
+- **API layer:** GraphQL
+- **Authentication:** NextAuth.js
+- **Additional services:** Firebase
+- **UI components:** Radix UI
+- **Animation:** Framer Motion
+- **Styling:** Tailwind CSS
+- **Utilities:** date-fns, next-themes, React Icons
+
+## Integration overview
+
+The project is configured to connect a Next.js frontend to a WordPress backend.
+
+The inspected configuration includes:
+
+- WordPress URL and hostname configuration
+- A configurable WordPress GraphQL endpoint
+- A Next.js rewrite for the `/graphql` route
+- Remote image hostname configuration for WordPress media
+- WP Engine Atlas integration
+
+This provides the foundation for a headless WordPress architecture: WordPress can serve as the content backend while Next.js provides the frontend experience.
+
+## Getting started
+
+### Prerequisites
+
+- Node.js
+- npm
+- A WordPress installation
+- A WordPress GraphQL endpoint
+- Firebase and OAuth credentials if the corresponding integrations are used
+
+### Installation
+
+```bash
+git clone https://github.com/M-Usman-Shafique/Nexpress.git
+cd Nexpress
+npm install
+```
+
+### Environment configuration
+
+Create a `.env.local` file in the project root. Use `.env.example` for the exact variable names.
+
+| Variable group | Purpose |
+|---|---|
+| `NEXT_PUBLIC_GRAPHQL_ENDPOINT` | WordPress GraphQL API endpoint |
+| `NEXT_PUBLIC_WORDPRESS_URL` | WordPress website URL |
+| `NEXT_PUBLIC_WORDPRESS_HOSTNAME` | Hostname used for remote WordPress images |
+| GitHub OAuth variables | GitHub authentication configuration |
+| NextAuth variables | Authentication configuration |
+| Firebase variables | Firebase client configuration |
+
+Do not place private credentials in public environment variables. Keep server-side secrets out of source control.
+
+### Run locally
 
 ```bash
 npm run dev
-# or
-yarn dev
-# or
-pnpm dev
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+Open [http://localhost:3000](http://localhost:3000).
 
-You can start editing the page by modifying `app/page.js`. The page auto-updates as you edit the file.
+### Build and run for production
 
-This project uses [`next/font`](https://nextjs.org/docs/basic-features/font-optimization) to automatically optimize and load Inter, a custom Google Font.
+```bash
+npm run build
+npm run start
+```
 
-## Learn More
+## GraphQL configuration
 
-To learn more about Next.js, take a look at the following resources:
+The Next.js configuration rewrites the `/graphql` path to the endpoint specified by:
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
+```env
+NEXT_PUBLIC_GRAPHQL_ENDPOINT=
+```
 
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js/) - your feedback and contributions are welcome!
+Make sure the WordPress GraphQL endpoint is reachable and correctly configured.
 
-## Deploy on Vercel
+## WordPress image configuration
 
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
+The Next.js image configuration uses the hostname supplied through:
 
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/deployment) for more details.
-# nextjs13-headlesswp-starter
+```env
+NEXT_PUBLIC_WORDPRESS_HOSTNAME=
+```
+
+Set this to the hostname serving your WordPress media assets.
+
+## Current frontend structure
+
+The inspected homepage renders several UI sections and components, including:
+
+- Hero
+- Animated cards
+- Icon cloud
+- Testimonials
+
+The repository also includes WordPress-related configuration, authentication dependencies, and Firebase dependencies.
+
+## Development notes
+
+- Verify the WordPress GraphQL endpoint is accessible before testing content integration.
+- Configure the permitted remote image hostname for WordPress media.
+- Ensure any required WordPress GraphQL plugin and schema are configured on the CMS side.
+- Configure authentication and Firebase credentials only for the integrations used by your deployment.
+
+## License
+
+No repository license has been confirmed.
